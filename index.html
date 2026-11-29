@@ -32,7 +32,7 @@
             <div class="header-content">
                 <a href="/" class="site-logo">
                     <span class="logo-text">Quantum Crier</span>
-                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; November 28, 2026</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; November 29, 2026</span>
                 </a>
                 <nav class="main-nav">
                     <a href="/">Home</a>
@@ -56,14 +56,14 @@
     <div class="digest-card">
         <h3>Daily Summary</h3>
         <div class="digest-summary digest-expandable" id="digest-text">
-            <p>The day’s headline comes from Europe, where QuTech and TU Delft have secured a six‑year ERC Synergy Grant to launch the UniQ project – an ambitious effort to co‑integrate silicon spin qubits with cryogenic CMOS control electronics. By marrying the quantum processor directly to low‑temperature classical circuitry, the team hopes to dissolve the wiring bottleneck that has long limited scaling, paving a realistic path toward thousands of qubits on a single chip. In parallel, QuTech’s own silicon spin‑shuttling platform delivered weight‑four X and Z stabilizer parity checks and five‑qubit GHZ entanglement, marking one of the first demonstrations of multi‑gate error‑correction cycles in a semiconductor device.</p>
-<p>Across the ecosystem, several complementary trends are emerging. Hardware designers are pushing integration further, as shown by QuTech’s coherent control of a Majorana‑based qubit in coupled Kitaev chains and a new fault‑tolerant architecture that can be driven with twenty or fewer external wires. At the software–hardware interface, Algorithmiq and IBM Quantum executed 40‑qubit discrete‑time quantum walks on real protein‑protein interaction networks using sparse single‑excitation encoding, while TU Delft linked its DelftBlue supercomputer to the Tuna‑17 processor for a hybrid HPC‑quantum workflow that solved an electrical power‑flow problem with QAOA. Meanwhile, policy and industry signals are aligning: Gyeonggi Province hosted a quantum‑semiconductor convergence forum, Ethereum’s core developers announced a shift to hash‑based signatures for post‑quantum security, and startups such as Equal1 are moving through the European Innovation Council’s STEP scale‑up pipeline.</p>
-<p>Looking ahead, readers should keep an eye on how quickly UniQ can translate its cryo‑CMOS integration into functional multi‑qubit arrays and whether the reduced‑wire fault‑tolerant design can be fabricated at scale. The next wave of hybrid demonstrations—especially those that couple large classical supercomputers with quantum processors for real‑world optimization tasks—will test the practicality of quantum acceleration in industry. Finally, the march toward post‑quantum cryptography on blockchain platforms and the influx of venture capital via programs like EIC STEP suggest that both security and commercialization pressures will accelerate deployment of these technologies within the next two years.</p>
+            <p>The headline of today’s quantum roundup is the experimental realization of holographic quantum error‑correcting codes on IonQ’s trapped‑ion processor—a joint effort by Duke, Virginia Tech, Caltech, BlueQubit and others that captured entropy signatures reminiscent of gravitational backreaction and wormhole connectivity. By mapping a holographic code onto real hardware, the team not only demonstrated a concrete bridge between high‑energy physics concepts and quantum information but also pushed trapped‑ion platforms into a new regime where fundamental spacetime phenomena can be probed directly in the lab.</p>
+<p>Across the ecosystem, the day was defined by scaling breakthroughs and cross‑disciplinary toolkits. Researchers reported prethermal Floquet dynamics on a 74‑qubit array that outstripped classical simulation limits, while USTC unveiled a 123‑qubit ultracold‑atom optical lattice processor that leverages spin‑selective orbit qubits for unprecedented density. At the same time, Bristol’s ancilla‑assisted dispersive readout promises to shave 40 % off transmon measurement times, and the Naval Research Laboratory with BlueQubit showcased a multigrid Carleman linearization workflow for solving nonlinear fluid dynamics on IBM hardware. Security advances arrived from IIT Jodhpur’s Q‑TRACE framework for zero‑day attack detection in quantum key distribution, and Fraunhofer IKS quantified the practical crossover points for quantum‑enhanced neural‑network training, underscoring both the promise and the overhead of near‑term applications. The sector’s momentum is further buoyed by BlueQubit’s $150 k Quantum Flywheel grants to eight international teams and a fresh investor guide that maps the evolving vendor landscape.</p>
+<p>Looking forward, readers should keep an eye on three converging fronts: deeper integration of holographic error correction with larger, more coherent ion‑trap systems; the translation of massive atom‑lattice processors into usable quantum simulators for chemistry and materials science; and the maturation of quantum‑ready security stacks that can defend against both known and emerging threats. As grant programs seed novel collaborations and space missions like Canada’s QEYSSat receive quantum photon sources from Waterloo, the next wave of hardware scaling, algorithmic innovation, and real‑world deployment is poised to accelerate the transition from laboratory curiosities to impactful technologies.</p>
         </div>
         <button class="digest-toggle" id="digest-toggle" onclick="(function(){var t=document.getElementById('digest-text'),b=document.getElementById('digest-toggle');t.classList.toggle('digest-expanded');b.textContent=t.classList.contains('digest-expanded')?'Show less':'Read more'})()">Read more</button>
         <div class="digest-meta">
-            <span class="digest-date">November 28, 2026</span>
-            <span class="digest-count">15 articles</span>
+            <span class="digest-date">November 29, 2026</span>
+            <span class="digest-count">10 articles</span>
         </div>
     </div>
 </section>
@@ -80,27 +80,27 @@
                 <a href="/topics/hardware.html"
                    class="topic-tag topic-hardware">hardware</a>
                 
-                <a href="/topics/simulation.html"
-                   class="topic-tag topic-simulation">simulation</a>
+                <a href="/topics/research.html"
+                   class="topic-tag topic-research">research</a>
                 
             </div>
             <h1 class="hero-title">
-                <a href="/posts/dbc37351.html">BlueQubit Releases AI-Engineered State-Vector Simulator Outperforming NVIDIA cuStateVec Benchmarks</a>
+                <a href="/posts/8a2c78ec.html">USTC Demonstrates 123-Qubit Ultracold-Atom Optical Lattice Processor Using Spin-Selective Orbit Qubits</a>
             </h1>
-            <p class="hero-summary">BlueQubit has developed bluesv, an AI-engineered quantum state-vector simulator that outperforms NVIDIA’s cuStateVec and Google&#39;s qsim in benchmark tests. It offers direct API compatibility with major quantum programming frameworks and will be releas...</p>
+            <p class="hero-summary">Researchers at the University of Science and Technology of China (USTC) have developed a 123-qubit ultracold-atom optical lattice processor. This processor utilizes rubidium-87 atoms and encodes qubits in their spatial positions, rather than their in...</p>
             <div class="hero-commentary">
                 <p class="ai-kicker">AI Commentary</p>
-                <blockquote>This article highlights BlueQubit’s new bluesv simulator, which leverages AI‑driven optimizations to squeeze more performance out of GPUs than NVIDIA’s own cuStateVec and Google’s qsim—benchmarks that have long set the bar for high‑fidelity state‑vector simulation. By offering drop‑in API compatibility with popular frameworks such as Qiskit and Cirq, bluesv could lower the engineering overhead for researchers and accelerate algorithm prototyping on existing hardware. The open‑source release also signals a shift toward community‑driven performance tuning, though real‑world gains will still depend on problem size, GPU architecture, and how well the AI‑generated kernels generalize beyond the test suites used in the paper.</blockquote>
+                <blockquote>This article marks a significant step for neutral‑atom platforms by scaling a spin‑selective orbital qubit architecture to 123 sites while retaining high‑fidelity gates, demonstrating that optical lattices can move beyond proof‑of‑principle sizes toward fault‑tolerant architectures. By encoding information in spatial orbitals rather than internal spins, the USTC team sidesteps decoherence channels that have limited previous atom‑based processors and directly produces large 1D and 2D cluster states useful for measurement‑based quantum computing. The result complements recent advances from Harvard’s tweezer arrays and IBM’s superconducting chips, showing that ultracold‑atom lattices are now competitive in qubit count and connectivity. Nonetheless, scaling to error‑corrected logical qubits will still require improvements in parallel readout speed and integration with photonic interconnects.</blockquote>
             </div>
             <div class="post-meta">
                 <span class="post-source">Quantum Computing Report</span>
-                <span class="post-date">November 28, 2026</span>
-                <a href="https://quantumcomputingreport.com/bluequbit-releases-ai-engineered-state-vector-simulator-outperforming-nvidia-custatevec-benchmarks/" class="post-link" target="_blank" rel="noopener">Read Original &rarr;</a>
+                <span class="post-date">November 29, 2026</span>
+                <a href="https://quantumcomputingreport.com/ustc-demonstrates-123-qubit-ultracold-atom-optical-lattice-processor-using-spin-selective-orbit-qubits/" class="post-link" target="_blank" rel="noopener">Read Original &rarr;</a>
             </div>
         </div>
         
         <div class="hero-image">
-            <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-210.png" alt="" loading="eager"
+            <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-223.png" alt="" loading="eager"
                  onerror="this.closest('.hero-article').classList.remove('has-image');this.parentElement.style.display='none'">
         </div>
         
@@ -120,63 +120,7 @@
         <article class="featured-card">
             
             <div class="featured-image">
-                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-208.png" alt="" loading="lazy"
-                     onerror="this.closest('.featured-card').classList.add('no-image');this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="featured-content">
-                <div class="post-topics">
-                    
-                    <a href="/topics/hardware.html"
-                       class="topic-tag topic-hardware">hardware</a>
-                    
-                    <a href="/topics/algorithms.html"
-                       class="topic-tag topic-algorithms">algorithms</a>
-                    
-                </div>
-                <h3 class="post-title">
-                    <a href="/posts/89400bb2.html">Algorithmiq and IBM Quantum Execute 40-Qubit Discrete-Time Quantum Walks on Biological Networks</a>
-                </h3>
-                <p class="post-summary">Algorithmiq and IBM Quantum have successfully executed 40-qubit discrete-time quantum walks (DTQWs) on irregular protein-protein interaction networks,...</p>
-                <div class="post-meta">
-                    <span class="post-source">Quantum Computing Report</span>
-                    <span class="post-date">November 28, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="featured-card">
-            
-            <div class="featured-image">
-                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-207.png" alt="" loading="lazy"
-                     onerror="this.closest('.featured-card').classList.add('no-image');this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="featured-content">
-                <div class="post-topics">
-                    
-                    <a href="/topics/hardware.html"
-                       class="topic-tag topic-hardware">hardware</a>
-                    
-                    <a href="/topics/research.html"
-                       class="topic-tag topic-research">research</a>
-                    
-                </div>
-                <h3 class="post-title">
-                    <a href="/posts/dbf55d65.html">QuTech Demonstrates Weight-Four Stabilizer Parity Checks in a Silicon Spin-Shuttling Processor</a>
-                </h3>
-                <p class="post-summary">Researchers at QuTech have demonstrated significant advancements in quantum computing, showcasing weight-four X- and Z-type quantum error-correction p...</p>
-                <div class="post-meta">
-                    <span class="post-source">Quantum Computing Report</span>
-                    <span class="post-date">November 28, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="featured-card">
-            
-            <div class="featured-image">
-                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-206.png" alt="" loading="lazy"
+                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-222.png" alt="" loading="lazy"
                      onerror="this.closest('.featured-card').classList.add('no-image');this.parentElement.style.display='none'">
             </div>
             
@@ -189,23 +133,82 @@
                     <a href="/topics/error_correction.html"
                        class="topic-tag topic-error_correction">error_correction</a>
                     
-                    <a href="/topics/industry.html"
-                       class="topic-tag topic-industry">industry</a>
+                    <a href="/topics/sensing.html"
+                       class="topic-tag topic-sensing">sensing</a>
                     
                     <a href="/topics/research.html"
                        class="topic-tag topic-research">research</a>
                     
-                    <a href="/topics/policy.html"
-                       class="topic-tag topic-policy">policy</a>
+                </div>
+                <h3 class="post-title">
+                    <a href="/posts/8b52a278.html">University of Bristol Proposes Ancilla-Assisted Dispersive Readout to Cut Transmon Measurement Times by 40%</a>
+                </h3>
+                <p class="post-summary">Researchers at the University of Bristol have developed a new method for measuring superconducting transmon qubits faster. Their &#34;ancilla-assisted dis...</p>
+                <div class="post-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 29, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="featured-card">
+            
+            <div class="featured-image">
+                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-221.png" alt="" loading="lazy"
+                     onerror="this.closest('.featured-card').classList.add('no-image');this.parentElement.style.display='none'">
+            </div>
+            
+            <div class="featured-content">
+                <div class="post-topics">
+                    
+                    <a href="/topics/hardware.html"
+                       class="topic-tag topic-hardware">hardware</a>
+                    
+                    <a href="/topics/cryptography.html"
+                       class="topic-tag topic-cryptography">cryptography</a>
+                    
+                    <a href="/topics/research.html"
+                       class="topic-tag topic-research">research</a>
                     
                 </div>
                 <h3 class="post-title">
-                    <a href="/posts/9ed83cb2.html">QuTech Launches Quantum Systems Integration Unit to Build Open-Architecture Superconducting Systems</a>
+                    <a href="/posts/31b96b15.html">IIT Jodhpur Researcher Introduces Physics-Based Zero-Day Attack Monitor for Quantum Key Distribution</a>
                 </h3>
-                <p class="post-summary">QuTech has launched a new Quantum Systems Integration Unit to build open-architecture superconducting quantum computers using a European supply chain....</p>
+                <p class="post-summary">IIT Jodhpur researcher developed Q-TRACE, a physics-based monitoring framework, to detect known and zero-day attacks on quantum key distribution (QKD)...</p>
                 <div class="post-meta">
                     <span class="post-source">Quantum Computing Report</span>
-                    <span class="post-date">November 28, 2026</span>
+                    <span class="post-date">November 29, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="featured-card">
+            
+            <div class="featured-image">
+                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-217.png" alt="" loading="lazy"
+                     onerror="this.closest('.featured-card').classList.add('no-image');this.parentElement.style.display='none'">
+            </div>
+            
+            <div class="featured-content">
+                <div class="post-topics">
+                    
+                    <a href="/topics/hardware.html"
+                       class="topic-tag topic-hardware">hardware</a>
+                    
+                    <a href="/topics/simulation.html"
+                       class="topic-tag topic-simulation">simulation</a>
+                    
+                    <a href="/topics/research.html"
+                       class="topic-tag topic-research">research</a>
+                    
+                </div>
+                <h3 class="post-title">
+                    <a href="/posts/0c97640e.html">Qedma, IBM, RIKEN, and BlueQubit Resolve Prethermal Floquet Dynamics on 74 Qubits Beyond Classical Convergence Limits</a>
+                </h3>
+                <p class="post-summary">Researchers from Qedma, IBM, RIKEN, and BlueQubit successfully observed long-lived magnetization oscillations in a 74-qubit quantum system, surpassing...</p>
+                <div class="post-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 29, 2026</span>
                 </div>
             </div>
         </article>
@@ -226,6 +229,78 @@
         <a href="/topics/hardware.html" class="view-all">View All &rarr;</a>
     </div>
     <div class="compact-list">
+        
+        <article class="compact-article">
+            
+            <div class="compact-thumbnail">
+                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-210.png" alt="" loading="lazy"
+                     onerror="this.parentElement.style.display='none'">
+            </div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/dbc37351.html">BlueQubit Releases AI-Engineered State-Vector Simulator Outperforming NVIDIA cuStateVec Benchmarks</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 28, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-thumbnail">
+                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-208.png" alt="" loading="lazy"
+                     onerror="this.parentElement.style.display='none'">
+            </div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/89400bb2.html">Algorithmiq and IBM Quantum Execute 40-Qubit Discrete-Time Quantum Walks on Biological Networks</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 28, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-thumbnail">
+                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-207.png" alt="" loading="lazy"
+                     onerror="this.parentElement.style.display='none'">
+            </div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/dbf55d65.html">QuTech Demonstrates Weight-Four Stabilizer Parity Checks in a Silicon Spin-Shuttling Processor</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 28, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-thumbnail">
+                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-206.png" alt="" loading="lazy"
+                     onerror="this.parentElement.style.display='none'">
+            </div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/9ed83cb2.html">QuTech Launches Quantum Systems Integration Unit to Build Open-Architecture Superconducting Systems</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 28, 2026</span>
+                </div>
+            </div>
+        </article>
         
         <article class="compact-article">
             
@@ -733,36 +808,45 @@
         
         <article class="compact-article">
             
-            <div class="compact-thumbnail">
-                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-136.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
+            <div class="compact-dot topic-accent-hardware"></div>
             
             <div class="compact-content">
                 <h4 class="compact-title">
-                    <a href="/posts/e1b8d6b0.html">IQM and AMD Demonstrate Reproducible Hybrid QPU-GPU Chemistry Workflow Using ROCm</a>
+                    <a href="/posts/341f629e.html">U.S. Naval Research Laboratory and BlueQubit Demonstrate Multigrid Carleman Linearization Workflow for Nonlinear Fluid Dynamics on IBM Hardware</a>
                 </h4>
                 <div class="compact-meta">
                     <span class="post-source">Quantum Computing Report</span>
-                    <span class="post-date">November 18, 2026</span>
+                    <span class="post-date">November 29, 2026</span>
                 </div>
             </div>
         </article>
         
         <article class="compact-article">
             
-            <div class="compact-thumbnail">
-                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-135.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
+            <div class="compact-dot topic-accent-hardware"></div>
             
             <div class="compact-content">
                 <h4 class="compact-title">
-                    <a href="/posts/3cf7ee64.html">IQM Researchers Benchmark Projected Quantum Kernels Across 45 Qubits Using Cross-Device Referee-Challenger Protocol</a>
+                    <a href="/posts/5097bebf.html">Duke, Virginia Tech, IonQ, BlueQubit, and Caltech Probe Holographic Backreaction and Wormhole Signatures on Trapped-Ion Hardware</a>
                 </h4>
                 <div class="compact-meta">
                     <span class="post-source">Quantum Computing Report</span>
-                    <span class="post-date">November 18, 2026</span>
+                    <span class="post-date">November 29, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/e6f1c267.html">BlueQubit Selects Eight Research Teams for $150,000 Quantum Flywheel Grant Program</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 29, 2026</span>
                 </div>
             </div>
         </article>
@@ -2057,66 +2141,6 @@
             </div>
         </article>
         
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/777a6faa.html">Gradient Blindness in Adaptive Architecture Search for IQP Born Machines</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/d4d34d42.html">Quantum Parallel Algorithm for Multivariate Trace Estimation with Applications</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/d58664d5.html">Accelerating Quantum Error Correction Simulations under Coherent Noise with Compiled Clifford-Augmented Matrix Product States</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/d3ec64fd.html">Topological Quantum Reservoir Computing</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Condensed Matter</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
     </div>
 </section>
 
@@ -2628,24 +2652,6 @@
         
         <article class="compact-article">
             
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/11/Low-Res_NV_tunneling_final.jpg" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/da36e1ce.html">How Electrons Find Their Way to Diamond’s Quantum Defects</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
             <div class="compact-dot topic-accent-general"></div>
             
             <div class="compact-content">
@@ -2915,157 +2921,6 @@
 <section class="topic-section">
     <div class="section-header">
         <h2 class="topic-section-title">
-            <span class="topic-accent topic-accent-algorithms"></span>
-            Algorithms
-        </h2>
-        <a href="/topics/algorithms.html" class="view-all">View All &rarr;</a>
-    </div>
-    <div class="compact-list">
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/11/Screenshot-2026-11-18-at-7.06.26-AM.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/2c09e982.html">Zapata Quantum Launches Open Challenge to Verify AI-Generated Quantum Research</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-algorithms"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/493b7fcd.html">Zapata Quantum and University of Maryland Launch ForShor.ai Formal Verification Challenge for AI-Assisted Quantum Algorithm Design</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">Quantum Computing Report</span>
-                    <span class="post-date">November 26, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-algorithms"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/d182b640.html">Quantum Algorithm for Direct Estimation of Energy-Level Differences via Quantum Dynamics Simulation</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 25, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-algorithms"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/b40d3ee5.html">Classical algorithms for sparse random Hamiltonians via free probability</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 24, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-algorithms"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/9b5e6e7a.html">Quantum simulation of low-temperature impurity models</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 23, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-algorithms"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/b0a573f2.html">Quantum-Chaos-Assisted Measure Synchronization in a Double-Well Ultracold Bose Gas</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 20, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-algorithms"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/80dddb43.html">End-to-End Quantum Algorithm for Differential Equations: Application to Simulating a Biomolecular System</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 19, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-algorithms"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/4b2b3764.html">Soft Mixture of Quantum Experts for Hybrid Quantum-Classical Learning</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-algorithms"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/3345575e.html">Quantum Annealing with a Quantum Neural Network: Width of Annealing Matters</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-    </div>
-</section>
-
-<section class="topic-section">
-    <div class="section-header">
-        <h2 class="topic-section-title">
             <span class="topic-accent topic-accent-research"></span>
             Research
         </h2>
@@ -3206,6 +3061,142 @@
             <div class="compact-content">
                 <h4 class="compact-title">
                     <a href="/posts/2c78e027.html">Beyond Corpus-Driven Imitation: Evolving Musical Mindsets in the Agentic Orchestra via Quantum Reinforcement Learning</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 18, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+    </div>
+</section>
+
+<section class="topic-section">
+    <div class="section-header">
+        <h2 class="topic-section-title">
+            <span class="topic-accent topic-accent-algorithms"></span>
+            Algorithms
+        </h2>
+        <a href="/topics/algorithms.html" class="view-all">View All &rarr;</a>
+    </div>
+    <div class="compact-list">
+        
+        <article class="compact-article">
+            
+            <div class="compact-thumbnail">
+                <img src="https://thequantuminsider.com/wp-content/uploads/2026/11/Screenshot-2026-11-18-at-7.06.26-AM.png" alt="" loading="lazy"
+                     onerror="this.parentElement.style.display='none'">
+            </div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/2c09e982.html">Zapata Quantum Launches Open Challenge to Verify AI-Generated Quantum Research</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">The Quantum Insider</span>
+                    <span class="post-date">November 18, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-algorithms"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/493b7fcd.html">Zapata Quantum and University of Maryland Launch ForShor.ai Formal Verification Challenge for AI-Assisted Quantum Algorithm Design</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 26, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-algorithms"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/d182b640.html">Quantum Algorithm for Direct Estimation of Energy-Level Differences via Quantum Dynamics Simulation</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 25, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-algorithms"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/b40d3ee5.html">Classical algorithms for sparse random Hamiltonians via free probability</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 24, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-algorithms"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/9b5e6e7a.html">Quantum simulation of low-temperature impurity models</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 23, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-algorithms"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/b0a573f2.html">Quantum-Chaos-Assisted Measure Synchronization in a Double-Well Ultracold Bose Gas</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 20, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-algorithms"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/80dddb43.html">End-to-End Quantum Algorithm for Differential Equations: Application to Simulating a Biomolecular System</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 19, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-algorithms"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/4b2b3764.html">Soft Mixture of Quantum Experts for Hybrid Quantum-Classical Learning</a>
                 </h4>
                 <div class="compact-meta">
                     <span class="post-source">arXiv Quantum Physics</span>
@@ -3522,6 +3513,21 @@
             
             <div class="compact-content">
                 <h4 class="compact-title">
+                    <a href="/posts/bb37a36e.html">Fraunhofer IKS and Munich Researchers Quantify End-to-End Crossover Limits for Quantum-Enhanced Neural Network Training</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 29, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-machine_learning"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
                     <a href="/posts/7a847a2f.html">Practical insights into controlling exponential concentration in quantum machine learning</a>
                 </h4>
                 <div class="compact-meta">
@@ -3543,27 +3549,27 @@
     <div class="topic-cloud">
         
         <a href="/topics/hardware.html" class="topic-pill topic-hardware">
-            hardware <span class="count">(488)</span>
+            hardware <span class="count">(495)</span>
         </a>
         
         <a href="/topics/research.html" class="topic-pill topic-research">
-            research <span class="count">(216)</span>
+            research <span class="count">(224)</span>
         </a>
         
         <a href="/topics/algorithms.html" class="topic-pill topic-algorithms">
-            algorithms <span class="count">(202)</span>
+            algorithms <span class="count">(203)</span>
         </a>
         
         <a href="/topics/simulation.html" class="topic-pill topic-simulation">
-            simulation <span class="count">(168)</span>
+            simulation <span class="count">(170)</span>
         </a>
         
         <a href="/topics/sensing.html" class="topic-pill topic-sensing">
-            sensing <span class="count">(168)</span>
+            sensing <span class="count">(169)</span>
         </a>
         
         <a href="/topics/policy.html" class="topic-pill topic-policy">
-            policy <span class="count">(134)</span>
+            policy <span class="count">(135)</span>
         </a>
         
         <a href="/topics/industry.html" class="topic-pill topic-industry">
@@ -3571,11 +3577,11 @@
         </a>
         
         <a href="/topics/error_correction.html" class="topic-pill topic-error_correction">
-            error_correction <span class="count">(112)</span>
+            error_correction <span class="count">(114)</span>
         </a>
         
         <a href="/topics/cryptography.html" class="topic-pill topic-cryptography">
-            cryptography <span class="count">(96)</span>
+            cryptography <span class="count">(97)</span>
         </a>
         
         <a href="/topics/general.html" class="topic-pill topic-general">
@@ -3583,7 +3589,7 @@
         </a>
         
         <a href="/topics/machine_learning.html" class="topic-pill topic-machine_learning">
-            machine_learning <span class="count">(44)</span>
+            machine_learning <span class="count">(45)</span>
         </a>
         
     </div>
