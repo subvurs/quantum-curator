@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum computation of nuclear observables using LCU techniques | Quantum Crier</title>
+    <meta name="description" content="We present a quantum computing framework for calculating the reduced matrix elements of the electric quadrupole ($\mathcal{M}_{E2}$) and magnetic dipole ($\math">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Quantum computation of nuclear observables using LCU techniques">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; November 30, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/algorithms.html" class="topic-tag topic-algorithms">algorithms</a>
+            
+            <a href="/topics/simulation.html" class="topic-tag topic-simulation">simulation</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+        </div>
+        <h1>Quantum computation of nuclear observables using LCU techniques</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">November 27, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article demonstrates a practical route to measuring detailed nuclear observables—electric quadrupole and magnetic dipole matrix elements—on near‑term quantum processors by marrying the linear‑combination‑of‑unitaries framework with a single‑qubit Hadamard test, cutting circuit depth by up to two orders of magnitude. By integrating Grover–Rudolph state preparation, Möttönen decomposition and unary iteration, the authors show that realistic shell‑model calculations for light nuclei such as ⁶He and ¹⁸O become feasible without costly post‑selection, a clear step forward from earlier proof‑of‑concept simulations that required far larger gate counts. The work not only provides a benchmark for quantum hardware in nuclear physics but also illustrates how clever algorithmic engineering can bridge the gap between VQE ground‑state preparation and the extraction of experimentally relevant excited‑state properties.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>We present a quantum computing framework for calculating the reduced matrix elements of the electric quadrupole ($\mathcal{M}_{E2}$) and magnetic dipole ($\mathcal{M}_{M1}$) moments within the nuclear shell model. The operators are expanded as weighted sums of Pauli strings, and their expectation values are obtained using the Hadamard test of linear combination of unitaries (HoLCU); this method combines the linear combination of unitaries (LCU) with a Hadamard test. HoLCU requires a single circuit and the measurement of a single qubit, without post-selection on the ancilla register. The state-preparation part of the LCU uses the Grover--Rudolph algorithm, decomposed with the Möttönen decomposition, and the selection part uses unary iteration, so that all multi-controlled gates are replaced by 1- and 2-qubit gates. This comes at the cost of a few auxiliary qubits, but it reduces the circuit depth and the number of 2-qubit gates by up to two orders of magnitude. We use this method to evaluate the reduced matrix elements for two lighter two-nucleon systems: $^6$He and $^{18}$O. We further use another method, HoLCU-div, primarily for the noisy simulations of $^{18}$O, in which the circuit size is reduced by grouping Pauli strings with the same weights, but it requires running multiple quantum circuits. We apply these methods to the first excited state ($2^+$) of these two nuclei, obtained by following a variational quantum eigensolver (VQE) method. After initial testing with a noiseless simulator, the circuits were executed on a noisy simulator (\texttt{FakeFez}) followed by error-mitigation techniques including zero-noise extrapolation (ZNE) and readout-error mitigation (REM). Finally, we executed the $^6$He circuits for both observables on IBM hardware (\textit{ibm\_fez}) followed by error mitigation techniques.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2611.37604v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Quantum%20computation%20of%20nuclear%20observables%20using%20LCU%20techniques&url=https://quantumcrier.com/posts/ff34badb.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/ff34badb.html&title=Quantum%20computation%20of%20nuclear%20observables%20using%20LCU%20techniques" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

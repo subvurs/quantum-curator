@@ -32,7 +32,7 @@
             <div class="header-content">
                 <a href="/" class="site-logo">
                     <span class="logo-text">Quantum Crier</span>
-                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; November 29, 2026</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; November 30, 2026</span>
                 </a>
                 <nav class="main-nav">
                     <a href="/">Home</a>
@@ -56,14 +56,14 @@
     <div class="digest-card">
         <h3>Daily Summary</h3>
         <div class="digest-summary digest-expandable" id="digest-text">
-            <p>The headline of today’s quantum roundup is the experimental realization of holographic quantum error‑correcting codes on IonQ’s trapped‑ion processor—a joint effort by Duke, Virginia Tech, Caltech, BlueQubit and others that captured entropy signatures reminiscent of gravitational backreaction and wormhole connectivity. By mapping a holographic code onto real hardware, the team not only demonstrated a concrete bridge between high‑energy physics concepts and quantum information but also pushed trapped‑ion platforms into a new regime where fundamental spacetime phenomena can be probed directly in the lab.</p>
-<p>Across the ecosystem, the day was defined by scaling breakthroughs and cross‑disciplinary toolkits. Researchers reported prethermal Floquet dynamics on a 74‑qubit array that outstripped classical simulation limits, while USTC unveiled a 123‑qubit ultracold‑atom optical lattice processor that leverages spin‑selective orbit qubits for unprecedented density. At the same time, Bristol’s ancilla‑assisted dispersive readout promises to shave 40 % off transmon measurement times, and the Naval Research Laboratory with BlueQubit showcased a multigrid Carleman linearization workflow for solving nonlinear fluid dynamics on IBM hardware. Security advances arrived from IIT Jodhpur’s Q‑TRACE framework for zero‑day attack detection in quantum key distribution, and Fraunhofer IKS quantified the practical crossover points for quantum‑enhanced neural‑network training, underscoring both the promise and the overhead of near‑term applications. The sector’s momentum is further buoyed by BlueQubit’s $150 k Quantum Flywheel grants to eight international teams and a fresh investor guide that maps the evolving vendor landscape.</p>
-<p>Looking forward, readers should keep an eye on three converging fronts: deeper integration of holographic error correction with larger, more coherent ion‑trap systems; the translation of massive atom‑lattice processors into usable quantum simulators for chemistry and materials science; and the maturation of quantum‑ready security stacks that can defend against both known and emerging threats. As grant programs seed novel collaborations and space missions like Canada’s QEYSSat receive quantum photon sources from Waterloo, the next wave of hardware scaling, algorithmic innovation, and real‑world deployment is poised to accelerate the transition from laboratory curiosities to impactful technologies.</p>
+            <p>The headline of today’s quantum roundup is a pair of breakthroughs in autonomous quantum error correction that finally push logical bosonic qubits past the “break‑even” point. Two independent research teams in China have demonstrated AQEC inside three‑dimensional superconducting microwave cavities, extending the coherence time of a logical qubit beyond that of any physical qubit on the same chip. By engineering continuous microwave drives that automatically correct photon loss and dephasing, they have shown that error correction can be made truly self‑stabilising—a milestone that brings fault‑tolerant architectures from theory to experimental reality.</p>
+<p>Beyond this landmark, a suite of complementary advances paints a picture of rapid convergence between hardware, entanglement engineering, and algorithmic sophistication. In the realm of quantum networking, “entanglement pumping” protocols are being refined for solid‑state registers even when control is severely limited, while an analog approach now enables the direct preparation of absolutely maximally entangled states—key resources for error‑correcting codes and multiparty teleportation. On the hardware front, KTaO₃ double quantum dots have finally reached the single‑electron regime, opening a new pathway for spin‑based processors, and a modular linear‑optics collision model offers a unified description of homodyne and heterodyne readout chains. Meanwhile, algorithmic progress spans from LCU‑based calculations of nuclear electric quadrupole and magnetic dipole moments to near‑optimal embedding of arbitrary circuits into graph states, and even quantum simulations of scalar Møller scattering on ion traps. An AI‑driven closed‑loop agent has also identified chemical modifications that prolong molecular qubit lifetimes at room temperature, underscoring the growing synergy between machine learning and quantum materials design.</p>
+<p>Looking ahead, the community will be watching how autonomous error correction scales to multi‑qubit logical registers and integrates with the newly engineered AME states for robust bosonic codes. The single‑electron KTaO₃ dots suggest a fresh semiconductor platform that could dovetail with 3D cavity networks, while the modular optics framework may streamline high‑fidelity readout across disparate hardware. On the software side, the convergence of differentiable quantum architecture search, graph‑state embeddings, and LCU techniques points toward increasingly automated pipelines for chemistry, nuclear physics, and even quantum field theory simulations. Together, these threads hint at a near‑term landscape where error‑corrected qubits, high‑quality entanglement resources, and AI‑optimized hardware coalesce into practical, scalable quantum processors.</p>
         </div>
         <button class="digest-toggle" id="digest-toggle" onclick="(function(){var t=document.getElementById('digest-text'),b=document.getElementById('digest-toggle');t.classList.toggle('digest-expanded');b.textContent=t.classList.contains('digest-expanded')?'Show less':'Read more'})()">Read more</button>
         <div class="digest-meta">
-            <span class="digest-date">November 29, 2026</span>
-            <span class="digest-count">10 articles</span>
+            <span class="digest-date">November 30, 2026</span>
+            <span class="digest-count">46 articles</span>
         </div>
     </div>
 </section>
@@ -80,27 +80,30 @@
                 <a href="/topics/hardware.html"
                    class="topic-tag topic-hardware">hardware</a>
                 
+                <a href="/topics/error_correction.html"
+                   class="topic-tag topic-error_correction">error_correction</a>
+                
                 <a href="/topics/research.html"
                    class="topic-tag topic-research">research</a>
                 
             </div>
             <h1 class="hero-title">
-                <a href="/posts/8a2c78ec.html">USTC Demonstrates 123-Qubit Ultracold-Atom Optical Lattice Processor Using Spin-Selective Orbit Qubits</a>
+                <a href="/posts/a3bdb29c.html">Two Research Teams Achieve Beyond-Break-Even Autonomous Quantum Error Correction in 3D Microwave Cavities</a>
             </h1>
-            <p class="hero-summary">Researchers at the University of Science and Technology of China (USTC) have developed a 123-qubit ultracold-atom optical lattice processor. This processor utilizes rubidium-87 atoms and encodes qubits in their spatial positions, rather than their in...</p>
+            <p class="hero-summary">Two independent research teams in China have successfully demonstrated autonomous quantum error correction (AQEC) in 3D superconducting microwave cavities. They extended the coherence lifetime of a logical bosonic qubit beyond the best physical qubit...</p>
             <div class="hero-commentary">
                 <p class="ai-kicker">AI Commentary</p>
-                <blockquote>This article marks a significant step for neutral‑atom platforms by scaling a spin‑selective orbital qubit architecture to 123 sites while retaining high‑fidelity gates, demonstrating that optical lattices can move beyond proof‑of‑principle sizes toward fault‑tolerant architectures. By encoding information in spatial orbitals rather than internal spins, the USTC team sidesteps decoherence channels that have limited previous atom‑based processors and directly produces large 1D and 2D cluster states useful for measurement‑based quantum computing. The result complements recent advances from Harvard’s tweezer arrays and IBM’s superconducting chips, showing that ultracold‑atom lattices are now competitive in qubit count and connectivity. Nonetheless, scaling to error‑corrected logical qubits will still require improvements in parallel readout speed and integration with photonic interconnects.</blockquote>
+                <blockquote>This article marks the first time autonomous quantum error correction has pushed a logical bosonic qubit’s lifetime past the break‑even point of its underlying physical qubits, demonstrating that engineered dissipation can replace costly active feedback loops in superconducting hardware. By using 3D microwave cavities and continuous microwave drives, the two teams show a scalable path toward fault‑tolerant processors that integrate naturally with existing circuit QED architectures—a crucial step given recent advances in bosonic codes and surface‑code experiments. The results still rely on highly controlled laboratory conditions, but they provide concrete evidence that hardware‑native error suppression can meaningfully extend coherence, bringing practical quantum advantage a little closer.</blockquote>
             </div>
             <div class="post-meta">
                 <span class="post-source">Quantum Computing Report</span>
-                <span class="post-date">November 29, 2026</span>
-                <a href="https://quantumcomputingreport.com/ustc-demonstrates-123-qubit-ultracold-atom-optical-lattice-processor-using-spin-selective-orbit-qubits/" class="post-link" target="_blank" rel="noopener">Read Original &rarr;</a>
+                <span class="post-date">November 30, 2026</span>
+                <a href="https://quantumcomputingreport.com/two-research-teams-achieve-beyond-break-even-autonomous-quantum-error-correction-in-3d-microwave-cavities/" class="post-link" target="_blank" rel="noopener">Read Original &rarr;</a>
             </div>
         </div>
         
         <div class="hero-image">
-            <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-223.png" alt="" loading="eager"
+            <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-224.png" alt="" loading="eager"
                  onerror="this.closest('.hero-article').classList.remove('has-image');this.parentElement.style.display='none'">
         </div>
         
@@ -116,6 +119,34 @@
         <a href="/archive/" class="view-all">View All &rarr;</a>
     </div>
     <div class="featured-grid">
+        
+        <article class="featured-card">
+            
+            <div class="featured-image">
+                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-223.png" alt="" loading="lazy"
+                     onerror="this.closest('.featured-card').classList.add('no-image');this.parentElement.style.display='none'">
+            </div>
+            
+            <div class="featured-content">
+                <div class="post-topics">
+                    
+                    <a href="/topics/hardware.html"
+                       class="topic-tag topic-hardware">hardware</a>
+                    
+                    <a href="/topics/research.html"
+                       class="topic-tag topic-research">research</a>
+                    
+                </div>
+                <h3 class="post-title">
+                    <a href="/posts/8a2c78ec.html">USTC Demonstrates 123-Qubit Ultracold-Atom Optical Lattice Processor Using Spin-Selective Orbit Qubits</a>
+                </h3>
+                <p class="post-summary">Researchers at the University of Science and Technology of China (USTC) have developed a 123-qubit ultracold-atom optical lattice processor. This proc...</p>
+                <div class="post-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 29, 2026</span>
+                </div>
+            </div>
+        </article>
         
         <article class="featured-card">
             
@@ -182,37 +213,6 @@
             </div>
         </article>
         
-        <article class="featured-card">
-            
-            <div class="featured-image">
-                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-217.png" alt="" loading="lazy"
-                     onerror="this.closest('.featured-card').classList.add('no-image');this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="featured-content">
-                <div class="post-topics">
-                    
-                    <a href="/topics/hardware.html"
-                       class="topic-tag topic-hardware">hardware</a>
-                    
-                    <a href="/topics/simulation.html"
-                       class="topic-tag topic-simulation">simulation</a>
-                    
-                    <a href="/topics/research.html"
-                       class="topic-tag topic-research">research</a>
-                    
-                </div>
-                <h3 class="post-title">
-                    <a href="/posts/0c97640e.html">Qedma, IBM, RIKEN, and BlueQubit Resolve Prethermal Floquet Dynamics on 74 Qubits Beyond Classical Convergence Limits</a>
-                </h3>
-                <p class="post-summary">Researchers from Qedma, IBM, RIKEN, and BlueQubit successfully observed long-lived magnetization oscillations in a 74-qubit quantum system, surpassing...</p>
-                <div class="post-meta">
-                    <span class="post-source">Quantum Computing Report</span>
-                    <span class="post-date">November 29, 2026</span>
-                </div>
-            </div>
-        </article>
-        
     </div>
 </section>
 
@@ -229,6 +229,24 @@
         <a href="/topics/hardware.html" class="view-all">View All &rarr;</a>
     </div>
     <div class="compact-list">
+        
+        <article class="compact-article">
+            
+            <div class="compact-thumbnail">
+                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-217.png" alt="" loading="lazy"
+                     onerror="this.parentElement.style.display='none'">
+            </div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/0c97640e.html">Qedma, IBM, RIKEN, and BlueQubit Resolve Prethermal Floquet Dynamics on 74 Qubits Beyond Classical Convergence Limits</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">Quantum Computing Report</span>
+                    <span class="post-date">November 29, 2026</span>
+                </div>
+            </div>
+        </article>
         
         <article class="compact-article">
             
@@ -754,60 +772,6 @@
         
         <article class="compact-article">
             
-            <div class="compact-thumbnail">
-                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/11/image-138.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/f992cd4e.html">Alice &amp; Bob Accelerates Modular Cat-Qubit Roadmap to 200 Logical Qubits from 3,600 Physical Qubits by 2030</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">Quantum Computing Report</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/11/Alice-Bob-Roadmap-Acceleration.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/8e925416.html">Alice &amp; Bob’s Updated Roadmap Targets 200 Logical Qubits From 3,600 Physical Qubits by 2030</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://scx1.b-cdn.net/csz/news/tmb/2026/using-a-microwave-link.jpg" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/8c325d6c.html">Using a microwave link to transfer a three-level quantum state</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">Phys.org Quantum</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
             <div class="compact-dot topic-accent-hardware"></div>
             
             <div class="compact-content">
@@ -862,6 +826,291 @@
                 <div class="compact-meta">
                     <span class="post-source">Quantum Computing Report</span>
                     <span class="post-date">November 28, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/3c7af151.html">Replica-based holographic measurement schemes for Rényi entanglement entropies on classical and quantum computers</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/a05ce110.html">Facets and detection efficiency of prepare-and-measure correlations</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/d2eea643.html">El Agente en acción: Closed-loop prediction of longer molecular qubit lifetimes</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/abdedfd8.html">Product Formulae with Exponentially Improved Overhead</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/71488a05.html">Modular linear-optics collision model for quantum readout</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/ea172ae0.html">Perturbative Scalar Møller Scattering Simulation on an Ion-Trap Quantum Computer</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/a38dc3c0.html">Analog preparation of absolutely maximally entangled states</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/21676c28.html">Fractionalized chiral edge dynamics from initial product states</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/7fe6de9d.html">Near-Optimal Embedding of Quantum Circuits into Graph State</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/7aebbbdc.html">Extinction spectroscopy of a single colloidal perovskite quantum dot coupled to a tunable microcavity</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Condensed Matter</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/ff34badb.html">Quantum computation of nuclear observables using LCU techniques</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/faf07669.html">Distribution of entangled photons from an AlGaAs Bragg-reflection waveguide over an actively stabilized 28 km urban telecom fiber link</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/5b35473c.html">Estimating the Quantum Hockey-Stick Divergence on Near-Term Quantum Hardware</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/fdba29cc.html">Entanglement pumping under limited control in solid-state quantum registers</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/c0c93692.html">Advancing Differentiable Quantum Architecture Search via Topological Constraints, Gate Memory and Surrogate Neural Networks</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/0dc7d85a.html">Classical Gravity Cannot Locally Mediate Quantum Teleportation</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/615de85c.html">Topological protection in the collisional gates using qubit doublons</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/b04cdf0d.html">An operational genuine multipartite entanglement measure incorporating the Kempe invariant</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-hardware"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/ba8ae1c5.html">KTaO$_3$-based Double Quantum Dots in the single-electron limit</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Condensed Matter</span>
+                    <span class="post-date">November 27, 2026</span>
                 </div>
             </div>
         </article>
@@ -1976,171 +2225,6 @@
             </div>
         </article>
         
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/65b13866.html">On Reaction Depth and Fast Fault-Tolerant Boolean Logic</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/7b318297.html">A provably efficient classical algorithm for simulating OTOC$^{(1)}$ in 1D</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/de7e0ec0.html">Instanton tunnelling as a verifiable benchmark for digital quantum simulation: circuit structure, classical simulability and hardware reproducibility</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/103dc915.html">No-Go Theorems for Ordered Universal Entanglement Purification</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/1268c6d4.html">Gutzwiller Quantum-Classical Embedding for Dynamics Simulations of Correlated Electron Systems</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/0ca7fc56.html">On a local hidden-variable model for postselected EPR correlations</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/30631cd0.html">Bound entanglement as a trigonometric moment problem</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/ec3c0f9b.html">Efficient simulation of variational quantum circuits: representation, accuracy and CPU/GPU allocation</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/e9d5df43.html">QuFrame: Pauli Frame Tracking for Fault-Tolerant Quantum Control</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/a8c19a97.html">Quantifying extractable imaginarity with qubit triangles</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-hardware"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/572d0f57.html">In-memory measurement-device-independent quantum key distribution</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
     </div>
 </section>
 
@@ -2372,42 +2456,6 @@
         
         <article class="compact-article">
             
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/11/2026-11-18_17-53.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/9effd5cf.html">SEALSQ Signs Letter of Intent to Acquire QuintessenceLabs</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/11/2026-11-18_17-42.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/eeeec432.html">Hybrid QKD and PQC Network Connects Chicago and Europe Across 8,000 km</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
             <div class="compact-dot topic-accent-cryptography"></div>
             
             <div class="compact-content">
@@ -2477,36 +2525,6 @@
                 <div class="compact-meta">
                     <span class="post-source">arXiv Quantum Physics</span>
                     <span class="post-date">November 19, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-cryptography"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/9d5f0658.html">From BBM92 Measurements to Secure Keys: Challenges in a Practical Implementation</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-cryptography"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/3ba417b7.html">Doppler effect on dual-downlink time-bin quantum key distribution and a proposed ephemeris-assisted witness-field correction</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
                 </div>
             </div>
         </article>
@@ -2646,6 +2664,21 @@
                 <div class="compact-meta">
                     <span class="post-source">The Quantum Insider</span>
                     <span class="post-date">November 18, 2026</span>
+                </div>
+            </div>
+        </article>
+        
+        <article class="compact-article">
+            
+            <div class="compact-dot topic-accent-general"></div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/cad3e6ee.html">Non-Optimality of Fermionic Gaussian Entanglement of Formation</a>
+                </h4>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">November 27, 2026</span>
                 </div>
             </div>
         </article>
@@ -2897,24 +2930,6 @@
             </div>
         </article>
         
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/11/EvolutionQ-logo-on-blue-tech-background.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/37e774c7.html">Bradesco and evolutionQ Begin Quantum Communication Tests to Assess New Data Protection Models</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
     </div>
 </section>
 
@@ -3054,21 +3069,6 @@
             </div>
         </article>
         
-        <article class="compact-article">
-            
-            <div class="compact-dot topic-accent-research"></div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/2c78e027.html">Beyond Corpus-Driven Imitation: Evolving Musical Mindsets in the Agentic Orchestra via Quantum Reinforcement Learning</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
-        
     </div>
 </section>
 
@@ -3081,24 +3081,6 @@
         <a href="/topics/algorithms.html" class="view-all">View All &rarr;</a>
     </div>
     <div class="compact-list">
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/11/Screenshot-2026-11-18-at-7.06.26-AM.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/2c09e982.html">Zapata Quantum Launches Open Challenge to Verify AI-Generated Quantum Research</a>
-                </h4>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">November 18, 2026</span>
-                </div>
-            </div>
-        </article>
         
         <article class="compact-article">
             
@@ -3549,23 +3531,23 @@
     <div class="topic-cloud">
         
         <a href="/topics/hardware.html" class="topic-pill topic-hardware">
-            hardware <span class="count">(495)</span>
+            hardware <span class="count">(515)</span>
         </a>
         
         <a href="/topics/research.html" class="topic-pill topic-research">
-            research <span class="count">(224)</span>
+            research <span class="count">(226)</span>
         </a>
         
         <a href="/topics/algorithms.html" class="topic-pill topic-algorithms">
-            algorithms <span class="count">(203)</span>
+            algorithms <span class="count">(209)</span>
         </a>
         
         <a href="/topics/simulation.html" class="topic-pill topic-simulation">
-            simulation <span class="count">(170)</span>
+            simulation <span class="count">(176)</span>
         </a>
         
         <a href="/topics/sensing.html" class="topic-pill topic-sensing">
-            sensing <span class="count">(169)</span>
+            sensing <span class="count">(175)</span>
         </a>
         
         <a href="/topics/policy.html" class="topic-pill topic-policy">
@@ -3577,7 +3559,7 @@
         </a>
         
         <a href="/topics/error_correction.html" class="topic-pill topic-error_correction">
-            error_correction <span class="count">(114)</span>
+            error_correction <span class="count">(116)</span>
         </a>
         
         <a href="/topics/cryptography.html" class="topic-pill topic-cryptography">
@@ -3585,11 +3567,11 @@
         </a>
         
         <a href="/topics/general.html" class="topic-pill topic-general">
-            general <span class="count">(64)</span>
+            general <span class="count">(65)</span>
         </a>
         
         <a href="/topics/machine_learning.html" class="topic-pill topic-machine_learning">
-            machine_learning <span class="count">(45)</span>
+            machine_learning <span class="count">(46)</span>
         </a>
         
     </div>
