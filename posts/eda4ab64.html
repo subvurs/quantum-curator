@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Detection versus Zero-Noise Extrapolation for Logical CCZ Magic in the [[8,3,2]] Code on Heavy-Hex and Trapped-Ion Processors | Quantum Crier</title>
+    <meta name="description" content="We establish when single-block Pauli readouts and two-copy Bell measurements certify logical non-stabilizerness (magic) of a CCZ gate in the [[8,3,2]] 3D color ">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Error Detection versus Zero-Noise Extrapolation for Logical CCZ Magic in the [[8,3,2]] Code on Heavy-Hex and Trapped-Ion Processors">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 03, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+            <a href="/topics/industry.html" class="topic-tag topic-industry">industry</a>
+            
+        </div>
+        <h1>Error Detection versus Zero-Noise Extrapolation for Logical CCZ Magic in the [[8,3,2]] Code on Heavy-Hex and Trapped-Ion Processors</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 02, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article demonstrates the first un‑post‑selected certification of logical CCZ “magic” in a small 3D color code on both superconducting heavy‑hex and trapped‑ion platforms, showing that error‑detection can reliably reveal non‑stabilizer resources without the overhead of zero‑noise extrapolation. By extending linear‑programming bounds across all syndrome sectors, the authors prove a universal 83 % win‑rate ceiling and achieve magic certification rates above 87 %, highlighting how modest error‑detecting codes may already outperform ZNE for logical non‑Clifford operations. The results provide concrete evidence that near‑term hardware can begin to harness fault‑tolerant primitives such as magic‑state generation, a key step toward scalable quantum advantage, while reminding readers that the demonstrated performance still relies on small code distances and careful circuit interleaving.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>We establish when single-block Pauli readouts and two-copy Bell measurements certify logical non-stabilizerness (magic) of a CCZ gate in the [[8,3,2]] 3D color code, and benchmark [[8,3,2]] error detection against gate-folded zero-noise extrapolation (ZNE) across 12 hardware jobs on IBM Heron r2 (ibm_fez, ibm_kingston) and IonQ Forte Enterprise. Our central result is un-post-selected single-block certification of encoded magic on IBM Heron r2 (verbatim identical transpiled preparation circuits submitted in 4 interleaved blocks across {XXX, XZZ, ZXZ, ZZX}, 4,096 shots/context; all +/- intervals are 95% CIs). Extending our LP and nonlinear stabilizer bounds across all 32 syndrome sectors of the 8-qubit decoder (32 x 1,080 vertices), we prove that the 5/6 = 83.33% win-rate ceiling holds in every sector despite differing physical Z_L representatives. With 100% acceptance (zero post-selection), raw 8-qubit readout certifies magic at 87.92 +/- 0.58% (+15.6 SE) on ibm_fez and 87.66 +/- 0.58% (+14.6 SE) on ibm_kingston, with held-out 32-sector LP margins +0.422 +/- 0.057 and +0.532 +/- 0.080. A 9-qubit Z-hook flag configuration (89.7%/89.1% uniform acceptance, chi^2 p=0.865, 0.931) reaches 88.15 +/- 0.60% and 89.40 +/- 0.58%. Second, we construct an exact separable-stabilizer counterexample (8 three-vertex graph-state pairs) reproducing all 64 Bell outcomes of |G_CCZ&gt;^2 (W_2 = log2(32/11) = 1.5406 bits, swap expectation 1), and prove via Holder&#39;s inequality that any factorized product of stabilizer mixtures satisfies W_2 &lt; 0.4422 bits. Third, our fixed-layout IBM v2 ZNE benchmark (12,288 shots, exact 3.000x CZ folding) and all-to-all IonQ Forte Enterprise 32-CNOT run (63.3% acceptance, swap 0.979 +/- 0.029, W_2 = 1.678 +/- 0.291 bits) quantify noise-scaling sensitivity and routing overhead.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.04259v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Error%20Detection%20versus%20Zero-Noise%20Extrapolation%20for%20Logical%20CCZ%20Magic%20in%20the%20%5B%5B8%2C3%2C2%5D%5D%20Code%20on%20Heavy-Hex%20and%20Trapped-Ion%20Processors&url=https://quantumcrier.com/posts/eda4ab64.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/eda4ab64.html&title=Error%20Detection%20versus%20Zero-Noise%20Extrapolation%20for%20Logical%20CCZ%20Magic%20in%20the%20%5B%5B8%2C3%2C2%5D%5D%20Code%20on%20Heavy-Hex%20and%20Trapped-Ion%20Processors" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
