@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Is training worth it? Matched-budget search over untrained circuits as a baseline for sparse dictionary learning with parameterized quantum-circuit atoms | Quantum Crier</title>
+    <meta name="description" content="Variational quantum models are usually judged by whether training improves them, but a sharper test is whether training beats the cheapest alternative that uses">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Is training worth it? Matched-budget search over untrained circuits as a baseline for sparse dictionary learning with parameterized quantum-circuit atoms">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 04, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/algorithms.html" class="topic-tag topic-algorithms">algorithms</a>
+            
+        </div>
+        <h1>Is training worth it? Matched-budget search over untrained circuits as a baseline for sparse dictionary learning with parameterized quantum-circuit atoms</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 03, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article shows that a simple matched‑budget search over many untrained shallow circuits can beat variational training for sparse dictionary learning when both use the same quantum resources, challenging the assumption that training always adds value. By benchmarking against this baseline on four‑ to eight‑qubit simulations (and a small hardware test), it underscores recent calls for more rigorous performance comparisons in NISQ algorithms. The finding suggests that near‑term applications may profit more from clever sampling strategies than from costly gradient updates, though the study is limited to modest qubit counts and fixed optimizer settings. Readers should note that no quantum advantage or generalization guarantee is claimed, so further scaling studies are needed.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>Variational quantum models are usually judged by whether training improves them, but a sharper test is whether training beats the cheapest alternative that uses the same quantum resources: drawing many untrained circuits and keeping the best one by a locally measurable cost. We apply this test to sparse dictionary learning whose atoms are shallow parameterized quantum circuits, trained with overlap-based sparse coding and a per-atom quantum natural gradient update, without tomography of the atoms. On exactly simulated instances with four, six and eight qubits, training improves fidelity over the trainer&#39;s own untrained start (eight qubits: +0.374, 95% bootstrap interval 0.331 to 0.417, 100 seeds). However, when the search arm is given the same circuit-execution budget, search is ahead of the trainer: by 0.019 at eight qubits (interval 0.008 to 0.031, 100 seeds), by 0.012 at six qubits (100 seeds) and by 0.047 at four qubits (45 held-out seeds). A plain-gradient trainer trails search by 0.156 at eight qubits and 0.055 at six. Optimizer settings were fixed at four qubits and not retuned. The eight-qubit run is a post-hoc extension that was pre-registered before it was run. A pilot table covering seven circuit families uses five seeds per row and supports no comparison with search. One hardware check at four qubits retains 0.558 of the noiseless training gain over untrained atoms. We claim no quantum advantage and no generalization guarantee; we propose matched-budget search over untrained circuits as a baseline for future quantum dictionary learning.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.06036v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Is%20training%20worth%20it%3F%20Matched-budget%20search%20over%20untrained%20circuits%20as%20a%20baseline%20for%20sparse%20dictionary%20learning%20with%20parameterized%20quantum-circuit%20atoms&url=https://quantumcrier.com/posts/d1f249e9.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/d1f249e9.html&title=Is%20training%20worth%20it%3F%20Matched-budget%20search%20over%20untrained%20circuits%20as%20a%20baseline%20for%20sparse%20dictionary%20learning%20with%20parameterized%20quantum-circuit%20atoms" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

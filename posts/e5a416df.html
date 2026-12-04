@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Qubit Readout to DRBG Seed: A Per-Backend, Held-Out Entropy Account of a Cloud Quantum Randomness Service on Superconducting Hardware | Quantum Crier</title>
+    <meta name="description" content="We report an engineering case study of a randomness service that measures qubits on IBM Heron processors, conditions the readout, and seeds SP 800-90A generator">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="From Qubit Readout to DRBG Seed: A Per-Backend, Held-Out Entropy Account of a Cloud Quantum Randomness Service on Superconducting Hardware">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 04, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+        </div>
+        <h1>From Qubit Readout to DRBG Seed: A Per-Backend, Held-Out Entropy Account of a Cloud Quantum Randomness Service on Superconducting Hardware</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 03, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article provides a rare end‑to‑end entropy accounting for quantum random number generation on IBM’s superconducting cloud processors, showing that individual qubit readouts can deliver up to 0.85 bits of entropy per sample and still meet NIST SP 800‑90B criteria after conditioning. By rigorously validating bias estimates, health tests, and independence across all 135 channels, the authors demonstrate that a 384‑bit seed can be guaranteed at least 383.7 bits of min‑entropy—enough to securely feed AES‑256‑based DRBGs. The work ties directly into the growing demand for certified quantum randomness services that can replace or augment classical entropy sources in cryptographic systems. Its conclusions depend on per‑backend calibration and specific independence assumptions, so similar validation will be needed before other hardware platforms can claim comparable guarantees.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>We report an engineering case study of a randomness service that measures qubits on IBM Heron processors, conditions the readout, and seeds SP 800-90A generators with it. We follow the entropy from the qubit to the seed and state at each step what is measured, what is assumed and what it costs. IBM&#39;s record of the executed program, re-simulated exactly, explains the per-qubit bias of two 135-qubit characterization jobs. On one production channel of ibm_marrakesh, NIST&#39;s SP 800-90B tools assess 0.853 bit/sample (1,701,800 samples; ideal controls 0.857-0.867). A pre-registered assessment of all 135 channels on ibm_fez gives a median of 0.839 bit/sample on 10^6 samples per channel (controls 0.820-0.886); the hypothesis that calibration predicts per-qubit bias is not supported. Every conditioning credit is estimated on one backend and validated on held-out data of the same backend; no channel fails a pre-specified most-common-value or predictor check. For SHA-256 conditioning of 512-sample blocks, 134 of 135 channels earn a full-entropy output. Bounding the cost of the health tests and the validation gate as selection events (at most 0.15 bit) and testing channel independence on 9,045 pairs, we prove that each 384-bit seed has min-entropy of at least 383.7 bits under SP 800-90B&#39;s source model and stated independence assumptions; AES-256 CTR-DRBG needs 256. Assessed-entropy cutoffs catch faults the deployed defaults miss (1,000-trial seeded injection). Reseed and refusal invariants held in more than 24,000 requests on SQLite and Postgres, including kill -9 and database failure; four defects were found, three fixed. Signed ledgers reject any rewrite made without the keys. The bound covers the vetted path of a revised code version that is tested but not deployed, not the deployed Von Neumann path. There is no restart test, no adversary with side information, and no certification.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.06168v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=From%20Qubit%20Readout%20to%20DRBG%20Seed%3A%20A%20Per-Backend%2C%20Held-Out%20Entropy%20Account%20of%20a%20Cloud%20Quantum%20Randomness%20Service%20on%20Superconducting%20Hardware&url=https://quantumcrier.com/posts/e5a416df.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/e5a416df.html&title=From%20Qubit%20Readout%20to%20DRBG%20Seed%3A%20A%20Per-Backend%2C%20Held-Out%20Entropy%20Account%20of%20a%20Cloud%20Quantum%20Randomness%20Service%20on%20Superconducting%20Hardware" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
