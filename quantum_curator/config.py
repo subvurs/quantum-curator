@@ -255,6 +255,22 @@ QUANTUM_KEYWORDS = [
     "xanadu",
     "pasqal",
     "atom computing",
+    # Post-quantum cryptography (added 2026-12-05 with the NIST / IACR
+    # sources; these items are quantum-relevant to the Q-day Clock and
+    # Qwashed even when the word "quantum" appears only as "post-quantum")
+    "post-quantum",
+    "post-quantum cryptography",
+    "pqc",
+    "ml-kem",
+    "ml-dsa",
+    "kyber",
+    "dilithium",
+    "quantum-safe",
+    "quantum-resistant",
+    "harvest now, decrypt later",
+    "cryptographically relevant quantum computer",
+    "crqc",
+    "lattice-based cryptography",
     # Research
     "arxiv quant-ph",
     "quantum research",

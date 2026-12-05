@@ -5,9 +5,9 @@
 {% if digest %}
 <section class="daily-digest">
     <div class="digest-card">
-        <h3>Daily Summary</h3>
+        <h3>Daily Summary <a class="digest-archive-link" href="{{ base_path }}/digests/">all summaries &rarr;</a></h3>
         <div class="digest-summary digest-expandable" id="digest-text">
-            {{ digest.summary | clean_text | safe }}
+            {{ digest | digest_html | safe }}
         </div>
         <button class="digest-toggle" id="digest-toggle" onclick="(function(){var t=document.getElementById('digest-text'),b=document.getElementById('digest-toggle');t.classList.toggle('digest-expanded');b.textContent=t.classList.contains('digest-expanded')?'Show less':'Read more'})()">Read more</button>
         <div class="digest-meta">

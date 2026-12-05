@@ -65,6 +65,21 @@ BUILTIN_SOURCES: list[dict[str, Any]] = [
         "fetch_interval_hours": 12,
     },
 
+    {
+        # Added 2026-12-05. cs.CR (cryptography and security) is where
+        # quantum cryptanalysis / PQC-attack papers are often primary;
+        # cs.ET (emerging technologies) carries architecture and
+        # compilation work. Curated arXiv posts since Oct 15 2026 showed
+        # 0 of either because they were never fetched; quant-ph
+        # cross-lists catch some but not all. Same relevance floor
+        # applies, so classical-only papers are dropped at fetch.
+        "name": "arXiv CS (cs.CR, cs.ET)",
+        "source_type": SourceType.ARXIV,
+        "url": "https://arxiv.org",
+        "arxiv_categories": ["cs.CR", "cs.ET"],
+        "fetch_interval_hours": 12,
+    },
+
     # --- Major Quantum Companies ---
     {
         "name": "Qiskit Blog (IBM)",
@@ -81,11 +96,16 @@ BUILTIN_SOURCES: list[dict[str, Any]] = [
         "fetch_interval_hours": 6,
     },
     {
+        # 2026-12-05: cloudblogs.microsoft.com/quantum/feed/ has returned
+        # 403 on every daily run since Oct 20 2026 (1 article ever). The
+        # live Microsoft quantum feed is the Azure blog category feed
+        # (200, 10 items on Dec 5). Name kept so the DB row updates in
+        # place via register_builtin_sources.
         "name": "Microsoft Quantum Blog",
         "source_type": SourceType.RSS,
-        "url": "https://cloudblogs.microsoft.com/quantum/",
-        "feed_url": "https://cloudblogs.microsoft.com/quantum/feed/",
-        "fetch_interval_hours": 6,
+        "url": "https://azure.microsoft.com/en-us/blog/quantum/",
+        "feed_url": "https://azure.microsoft.com/en-us/blog/quantum/feed/",
+        "fetch_interval_hours": 12,
     },
     {
         "name": "AWS Quantum Computing Blog",
@@ -126,7 +146,63 @@ BUILTIN_SOURCES: list[dict[str, Any]] = [
         "enabled": False,
     },
 
+    {
+        # Added 2026-12-05. Second vendor first-party feed (IonQ was the
+        # only one), balancing the IonQ share of "industry" items.
+        # Neutral atoms, optical clocks, sensing. 200 / 10 items on Dec 5.
+        "name": "Infleqtion Newsroom",
+        "source_type": SourceType.RSS,
+        "url": "https://infleqtion.com/newsroom/",
+        "feed_url": "https://infleqtion.com/newsroom/feed/",
+        "fetch_interval_hours": 12,
+    },
+
+    # --- Peer-reviewed, quantum-only ---
+    {
+        # Added 2026-12-05. Open-access, quantum-only, peer reviewed;
+        # the highest signal-to-noise candidate probed. ~19 items/feed.
+        "name": "Quantum journal",
+        "source_type": SourceType.RSS,
+        "url": "https://quantum-journal.org",
+        "feed_url": "https://quantum-journal.org/feed/",
+        "fetch_interval_hours": 12,
+    },
+
+    # --- Standards, policy, cryptanalysis (Q-day Clock axes 3 and 5) ---
+    {
+        # Added 2026-12-05. All-NIST news feed; the relevance filter keeps
+        # the PQC / quantum items. The Clock's pqc_migration axis missed
+        # NIST IR 8547 (final PQC transition timeline, Oct 28 2026)
+        # because no registered source carried it on the day.
+        "name": "NIST News",
+        "source_type": SourceType.RSS,
+        "url": "https://www.nist.gov/news-events/news",
+        "feed_url": "https://www.nist.gov/news-events/news/rss.xml",
+        "fetch_interval_hours": 12,
+    },
+    {
+        # Added 2026-12-05. Cryptology ePrint Archive — where both 2026
+        # lattice-algorithm claims (AWS/Simon DCP, Aug 3; Anthropic
+        # structured lattices, Dec) were posted. High-volume classical
+        # crypto; only quantum-relevant preprints pass the relevance
+        # floor. Feeds the Clock's resource_estimate / pqc_migration axes.
+        "name": "IACR ePrint",
+        "source_type": SourceType.RSS,
+        "url": "https://eprint.iacr.org",
+        "feed_url": "https://eprint.iacr.org/rss/rss.xml",
+        "fetch_interval_hours": 12,
+    },
+
     # --- Quantum News Sites ---
+    {
+        # Added 2026-12-05. Industry news with a different editorial
+        # mix from TQI / QCR (which together supply ~45% of intake).
+        "name": "Inside Quantum Technology",
+        "source_type": SourceType.RSS,
+        "url": "https://www.insidequantumtechnology.com",
+        "feed_url": "https://www.insidequantumtechnology.com/feed/",
+        "fetch_interval_hours": 6,
+    },
     {
         "name": "Quantum Computing Report",
         "source_type": SourceType.RSS,
@@ -144,11 +220,15 @@ BUILTIN_SOURCES: list[dict[str, Any]] = [
 
     # --- Science Publications ---
     {
+        # 2026-12-05: disabled. Zero articles ever passed the relevance
+        # filter from this feed (its quantum coverage is rare and the feed
+        # is mostly maths/biology). Costs a fetch per run for nothing.
         "name": "Quanta Magazine",
         "source_type": SourceType.RSS,
         "url": "https://www.quantamagazine.org",
         "feed_url": "https://www.quantamagazine.org/feed/",
         "fetch_interval_hours": 6,
+        "enabled": False,
     },
     {
         "name": "Phys.org Quantum",
@@ -201,11 +281,13 @@ BUILTIN_SOURCES: list[dict[str, Any]] = [
         "fetch_interval_hours": 6,
     },
     {
+        # 2026-12-05: disabled. One article ever (Jul 14 2026).
         "name": "Wired Science",
         "source_type": SourceType.RSS,
         "url": "https://www.wired.com/category/science/",
         "feed_url": "https://www.wired.com/feed/category/science/latest/rss",
         "fetch_interval_hours": 6,
+        "enabled": False,
     },
 
     # --- Additional Science Sources ---
@@ -226,11 +308,16 @@ BUILTIN_SOURCES: list[dict[str, Any]] = [
 
     # --- NewsAPI (if configured) ---
     {
+        # 2026-12-05: disabled. NEWS_API_KEY is not set in the K11
+        # .env.daily, the source has returned 0 articles since inception
+        # and logs "Empty sources this run" daily. Re-enable by setting
+        # the key and flipping this flag.
         "name": "Quantum News (NewsAPI)",
         "source_type": SourceType.NEWS_API,
         "url": "https://newsapi.org",
         "news_query": '"quantum computing" OR "quantum computer" OR "qubit"',
         "fetch_interval_hours": 6,
+        "enabled": False,
     },
 ]
 

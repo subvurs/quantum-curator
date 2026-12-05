@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Daily Summary {{ digest.date | date }} | {{ config.site_name }}{% endblock %}
+{% block description %}Quantum computing daily summary for {{ digest.date | date }} by {{ config.curator_name }}{% endblock %}
+
+{% block content %}
+<section class="archive-month-page digest-page">
+    <header class="page-header">
+        <nav class="breadcrumb">
+            <a href="{{ base_path }}/">Home</a> &raquo; <a href="{{ base_path }}/digests/">Daily Summaries</a>
+        </nav>
+        <h1>Daily Summary &mdash; {{ digest.date | date }}</h1>
+        <p class="page-subtitle">{{ posts | length }} curated articles that day</p>
+    </header>
+
+    <div class="digest-card">
+        <div class="digest-summary">{{ digest | digest_html | safe }}</div>
+    </div>
+
+    <div class="digest-posts">
+        <h2>Articles covered</h2>
+        <div class="posts-list">
+            {% for post in posts %}
+            <article class="post-item">
+                <div class="post-date">{{ (post.published_at or post.curated_at).strftime('%H:%M') if (post.published_at or post.curated_at) else '' }}</div>
+                <div class="post-content">
+                    <h2><a href="{{ base_path }}/posts/{{ post.id[:8] }}.html">{{ post.title }}</a></h2>
+                    <div class="post-meta">
+                        <span class="source">{{ post.source_name }}</span>
+                        <a href="{{ post.original_url }}" class="original-link" target="_blank" rel="noopener">Read Original</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+
+    <nav class="digest-nav">
+        <span>{% if older %}<a href="{{ base_path }}/digests/{{ older.date.strftime('%Y-%m-%d') }}.html">&larr; {{ older.date | date }}</a>{% endif %}</span>
+        <span>{% if newer %}<a href="{{ base_path }}/digests/{{ newer.date.strftime('%Y-%m-%d') }}.html">{{ newer.date | date }} &rarr;</a>{% endif %}</span>
+    </nav>
+</section>
+{% endblock %}

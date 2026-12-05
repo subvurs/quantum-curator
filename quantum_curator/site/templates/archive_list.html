@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} | Archive | {{ config.site_name }}{% endblock %}
+{% block description %}{{ subtitle }}{% endblock %}
+
+{% block content %}
+<section class="archive-month-page">
+    <header class="page-header">
+        <nav class="breadcrumb">
+            <a href="{{ base_path }}/">Home</a>
+            {% for label, href in crumbs %} &raquo; <a href="{{ href }}">{{ label }}</a>{% endfor %}
+        </nav>
+        <h1>{{ heading }}</h1>
+        <p class="page-subtitle">{{ subtitle }}</p>
+    </header>
+
+    {% if source_counts %}
+    <ul class="archive-sources">
+        {% for name, count in source_counts %}
+        <li><a href="{{ base_path }}/archive/sources/{{ name | source_slug }}.html">{{ name }}</a><span class="article-count">{{ count }}</span></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if posts %}
+    <div class="posts-list">
+        {% for post in posts %}
+        <article class="post-item">
+            <div class="post-date">
+                {{ (post.published_at or post.curated_at).strftime('%Y-%m-%d') if (post.published_at or post.curated_at) else '' }}
+            </div>
+            <div class="post-content">
+                <div class="post-topics">
+                    {% for topic in post.topics %}
+                    <a href="{{ base_path }}/topics/{{ topic.value | topic_class }}.html" class="topic-tag topic-{{ topic.value | topic_class }}">{{ topic.value }}</a>
+                    {% endfor %}
+                </div>
+                <h2><a href="{{ base_path }}/posts/{{ post.id[:8] }}.html">{{ post.title }}</a></h2>
+                <p class="post-summary">{{ post.summary[:200] }}{% if post.summary|length > 200 %}...{% endif %}</p>
+                <div class="post-meta">
+                    <span class="source">{{ post.source_name }}</span>
+                    <a href="{{ post.original_url }}" class="original-link" target="_blank" rel="noopener">Read Original</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <nav class="archive-nav">
+        <a href="{{ base_path }}/archive/">&larr; Back to Archive</a>
+    </nav>
+</section>
+{% endblock %}

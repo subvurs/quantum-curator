@@ -15,6 +15,23 @@ from . import db
 from .sources import get_source_fetcher
 
 
+# Title / URL patterns that mark a publisher's own test or trashed post.
+# WordPress moves deleted posts to a "__trashed" slug; CMS test posts say
+# so in the title. Case-insensitive; matched against title and URL.
+_TEST_POST_TITLE_RE = re.compile(
+    r"\b(delete me|linking test|test post|do not publish|lorem ipsum)\b",
+    re.IGNORECASE,
+)
+_TEST_POST_URL_RE = re.compile(r"__trashed", re.IGNORECASE)
+
+
+def is_publisher_test_post(article: RawArticle) -> bool:
+    """True when an article is a publisher test/trashed post, not news."""
+    title = article.title or ""
+    url = article.url or ""
+    return bool(_TEST_POST_TITLE_RE.search(title) or _TEST_POST_URL_RE.search(url))
+
+
 class Aggregator:
     """Aggregate articles from multiple sources with deduplication and scoring."""
 
@@ -110,6 +127,16 @@ class Aggregator:
                         "error_type": "UnexpectedReturnType",
                         "error": f"got {type(result).__name__}",
                     })
+
+        # Drop publisher test / trashed posts before anything else sees
+        # them. "TQI linking test v15 (delete me)" (thequantuminsider.com/
+        # 2026/11/21/__trashed-5/) was fetched, curated with LLM commentary,
+        # auto-published and shared on 2026-11-21 and sat on both public
+        # sites until 2026-12-05.
+        before = len(articles)
+        articles = [a for a in articles if not is_publisher_test_post(a)]
+        if before - len(articles):
+            print(f"Dropped {before - len(articles)} publisher test/trashed post(s)")
 
         # Deduplicate
         unique_articles = self._deduplicate(articles)

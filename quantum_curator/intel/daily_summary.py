@@ -94,6 +94,21 @@ _sleep = time.sleep
 # _mask_forbidden() for marketing phrases.
 _CITATION_RE = re.compile(r"\[#(\d+)\]")
 
+# Any bracketed numeric token, with or without "#": "[#2000002]", "[2000010]".
+# These are internal entry/seed ids. They mean nothing to a Bluesky reader
+# and were appearing in every public post (Dec 3–5 2026: "[#2000002]
+# [#2000007]"). Stripped on the Bluesky surfaces only; the email and the
+# JSON payload keep them for traceability.
+_PUBLIC_CITATION_RE = re.compile(r"\s*\[#?\d{1,9}\]")
+
+
+def strip_public_citations(text: str) -> str:
+    """Remove internal citation tokens for reader-facing (Bluesky) text."""
+    out = _PUBLIC_CITATION_RE.sub("", str(text))
+    out = re.sub(r"  +", " ", out)
+    out = re.sub(r"\s+([.,;:!?])", r"\1", out)
+    return out.strip()
+
 
 # Marketing language we don't want bleeding into qrater.org / Bluesky.
 # Soft-mask, not a kill — see module docstring.
@@ -136,8 +151,11 @@ Produce a calibrated daily summary as a single JSON object with these keys:
 
 * "implications" (2-4 strings): each one bullet (<= 35 words) on how \
   today's entries shift, confirm, or contradict patterns visible in the \
-  prior historical corpus. If nothing in today's entries materially \
-  changes the prior picture, say so explicitly (one bullet).
+  prior historical corpus. An implication must state the change relative \
+  to prior work ("extends", "contradicts", "third group to report", \
+  "first field deployment of"); it must NOT restate a tldr fact. If \
+  nothing in today's entries materially changes the prior picture, say \
+  so explicitly (one bullet).
 
 * "attention" (1-3 strings): each one bullet (<= 30 words) recommending \
   what the researcher should actually look at next. Be concrete \
@@ -466,7 +484,8 @@ def render_bluesky(payload: dict, max_chars: int = 300) -> str:
     if not payload:
         return "Quantum Intel: summary unavailable today. https://qrater.org"
 
-    bullets = [str(b) for b in (payload.get("tldr") or []) if b]
+    bullets = [strip_public_citations(b) for b in (payload.get("tldr") or []) if b]
+    bullets = [b for b in bullets if b]
     tags = " ".join(f"#{t}" for t in (payload.get("tags") or [])[:3])
     cta = "https://qrater.org"
 
@@ -532,9 +551,12 @@ def render_bluesky_thread(
     # and every attention bullet, we're done.
     single = render_bluesky(payload, max_chars=max_chars)
 
-    tldr = [str(b) for b in (payload.get("tldr") or []) if b]
-    implications = [str(b) for b in (payload.get("implications") or []) if b]
-    attention = [str(b) for b in (payload.get("attention") or []) if b]
+    tldr = [strip_public_citations(b) for b in (payload.get("tldr") or []) if b]
+    implications = [strip_public_citations(b) for b in (payload.get("implications") or []) if b]
+    attention = [strip_public_citations(b) for b in (payload.get("attention") or []) if b]
+    tldr = [b for b in tldr if b]
+    implications = [b for b in implications if b]
+    attention = [b for b in attention if b]
     tags_list = list((payload.get("tags") or [])[:3])
 
     # If no overflow content (no implications, no attention) AND every

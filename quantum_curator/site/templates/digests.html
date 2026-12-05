@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Daily Summaries | {{ config.site_name }}{% endblock %}
+{% block description %}Every daily quantum computing summary published by {{ config.curator_name }}{% endblock %}
+
+{% block content %}
+<section class="archive-page digest-archive">
+    <header class="page-header">
+        <nav class="breadcrumb">
+            <a href="{{ base_path }}/">Home</a> &raquo; <a href="{{ base_path }}/archive/">Archive</a>
+        </nav>
+        <h1>Daily Summaries</h1>
+        <p class="page-subtitle">{{ digests | length }} daily summaries, newest first. Each links to the articles it covers.</p>
+    </header>
+
+    <ul class="digest-list">
+        {% for digest in digests %}
+        <li>
+            <span class="digest-date"><a href="{{ base_path }}/digests/{{ digest.date.strftime('%Y-%m-%d') }}.html">{{ digest.date | date }}</a> <span class="article-count">({{ digest.post_ids | length }} articles)</span></span>
+            <div class="digest-summary">{{ digest | digest_html | safe }}</div>
+        </li>
+        {% else %}
+        <li class="no-articles">No summaries yet.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

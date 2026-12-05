@@ -1,61 +1,42 @@
 {% extends "base.html" %}
 
 {% block title %}Archive | {{ config.site_name }}{% endblock %}
-{% block description %}Browse all quantum computing articles curated by {{ config.curator_name }}{% endblock %}
+{% block description %}Every quantum computing article curated by {{ config.curator_name }}, by year, month and source{% endblock %}
 
 {% block content %}
 <section class="archive-page">
     <header class="page-header">
         <h1>Article Archive</h1>
-        <p class="page-subtitle">Browse all curated quantum computing articles by month</p>
+        <p class="page-subtitle">Every curated article, by month. Also browse <a href="{{ base_path }}/archive/sources/">by source</a>, read the <a href="{{ base_path }}/digests/">daily summaries</a>, or <a href="{{ base_path }}/search.html">search the whole archive</a>.</p>
+        <p class="archive-totals">{{ total }} articles across {{ years | length }} year{{ 's' if years | length != 1 }} and {{ month_posts | length }} months</p>
     </header>
 
     <div class="archive-list">
-        {% if months and months|length <= 2 %}
-        {# Sparse archive: while the site spans <= 2 months, show one flowing list instead of a month grid #}
-        {% set oldest = months[-1] %}
-        {% set total = month_posts.values() | map('length') | sum %}
-        <div class="archive-month">
-            <p class="archive-flat-heading">Since {{ month_posts[oldest][0].published_at.strftime('%B %Y') }} &mdash; {{ total }} article{{ 's' if total != 1 }}</p>
-            <ul class="month-articles">
-                {% for month in months %}
-                {% for post in month_posts[month] %}
+        {% for year, months in years.items() %}
+        <div class="archive-year">
+            <h2>{{ year }}</h2>
+            <ul class="archive-months">
+                {% for month_key, count in months %}
+                {% set month_date = month_posts[month_key][0].published_at or month_posts[month_key][0].curated_at %}
                 <li>
-                    <a href="{{ base_path }}/posts/{{ post.id[:8] }}.html">{{ post.title }}</a>
-                    <span class="article-source">{{ post.source_name }}</span>
+                    <a href="{{ base_path }}/archive/{{ month_key }}.html">{{ month_date.strftime('%B') }}</a>
+                    <span class="article-count">{{ count }}</span>
                 </li>
                 {% endfor %}
-                {% endfor %}
-            </ul>
-        </div>
-        {% else %}
-        {% for month in months %}
-        {% set month_date = month_posts[month][0].published_at %}
-        <div class="archive-month">
-            <h2>
-                <a href="{{ base_path }}/archive/{{ month }}.html">
-                    {{ month_date.strftime('%B %Y') }}
-                </a>
-                <span class="article-count">({{ month_posts[month] | length }} articles)</span>
-            </h2>
-            <ul class="month-articles">
-                {% for post in month_posts[month][:5] %}
-                <li>
-                    <a href="{{ base_path }}/posts/{{ post.id[:8] }}.html">{{ post.title }}</a>
-                    <span class="article-source">{{ post.source_name }}</span>
-                </li>
-                {% endfor %}
-                {% if month_posts[month] | length > 5 %}
-                <li class="more-link">
-                    <a href="{{ base_path }}/archive/{{ month }}.html">View all {{ month_posts[month] | length }} articles &rarr;</a>
-                </li>
-                {% endif %}
             </ul>
         </div>
         {% else %}
         <p class="no-articles">No archived articles yet.</p>
         {% endfor %}
-        {% endif %}
+    </div>
+
+    <div class="archive-year">
+        <h2>By source</h2>
+        <ul class="archive-sources">
+            {% for name, count in source_counts %}
+            <li><a href="{{ base_path }}/archive/sources/{{ name | source_slug }}.html">{{ name }}</a><span class="article-count">{{ count }}</span></li>
+            {% endfor %}
+        </ul>
     </div>
 </section>
 {% endblock %}

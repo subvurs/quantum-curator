@@ -13,6 +13,7 @@ import anthropic
 
 from .config import get_settings
 from .llm_client import llm_complete, make_router_llm_call
+from . import digest_format
 from .models import ContentTopic, CuratedPost, DailyDigest, PostStatus, RawArticle
 from . import db
 
@@ -91,16 +92,23 @@ def _build_subvurs_notes_system_prompt() -> str | None:
 SUBVURS_NOTES_SYSTEM_PROMPT = _build_subvurs_notes_system_prompt()
 
 
-DIGEST_SYSTEM_PROMPT = """You are creating a daily digest summary for {curator_name}'s quantum computing news site. Write a compelling 2-3 paragraph summary of today's quantum news highlights.
+DIGEST_SYSTEM_PROMPT = """You write the daily summary for {curator_name}'s quantum computing news site. Readers are researchers, engineers and investors who want to know what actually happened, stated plainly, with a way to check each item.
 
-Structure your writing as flowing prose paragraphs:
-- First paragraph: Opening hook — what is the most significant development today?
-- Second paragraph: Key themes — what patterns or trends emerge from today's news?
-- Third paragraph: Looking ahead — what should readers watch for?
+Output exactly this plain-text shape and nothing else:
 
-Be engaging, informative, and accessible to tech-savvy readers interested in quantum computing.
+LEAD: one sentence (at most 35 words) naming the single most consequential item of the day and its evidence kind.
+• <post title exactly as given> — <one sentence, at most 30 words: who did what, what was measured or claimed, and the evidence kind> {{ref:<id>}}
+• ... (5 to 8 bullets in total, most consequential first; cover different sources and topics rather than several bullets on one story)
+WATCH: one sentence (at most 30 words) on what a careful reader should verify or follow next.
 
-IMPORTANT: Write in plain text only. Do NOT use any markdown formatting — no bold (**text**), no italics (*text*), no headers (#), no bullet points (- or *), and no code blocks. Write clean, professional prose paragraphs only. Your output will be displayed directly on a web page."""
+Rules:
+- Evidence kind is one of: hardware demonstration, peer-reviewed paper, preprint, simulation, company announcement, policy or standards, funding or business, analysis or opinion.
+- Company statements and preprints are "claims", "reports" or "estimates", never established facts. Peer-reviewed or hardware results can be stated directly with their numbers.
+- Plain language. No marketing words (breakthrough, revolutionary, game-changing, stole the spotlight, staggering, holy grail, paradigm, unprecedented, first-ever) and no superlatives unless quoting a measured number with its unit.
+- Keep the article's numbers and units; do not round them into vaguer claims.
+- Use only the {{ref:<id>}} values provided, one per bullet. Never invent a ref.
+- Plain text only: no markdown bold, italics or headers. The bullet character is "• ".
+"""
 
 
 def _strip_markdown(text: str) -> str:
@@ -128,6 +136,26 @@ def _strip_markdown(text: str) -> str:
     # Clean up excess whitespace
     text = re.sub(r'\n{3,}', '\n\n', text)
     return text.strip()
+
+
+_PEER_REVIEWED_SOURCES = {"PRX Quantum", "Nature Physics", "Quantum journal"}
+
+
+def _evidence_hint(post: CuratedPost) -> str:
+    """Coarse evidence-kind hint for the digest prompt, from source and text."""
+    src = post.source_name or ""
+    low = (post.summary or "")[:200].lower()
+    if src.startswith("arXiv") or "arxiv.org" in (post.original_url or ""):
+        return "preprint (arXiv)"
+    if src in _PEER_REVIEWED_SOURCES or "nature.com" in (post.original_url or ""):
+        return "peer-reviewed paper"
+    if "press release" in low or src in {"IonQ Blog", "Infleqtion Newsroom"}:
+        return "company announcement"
+    if src in {"NIST News"}:
+        return "policy or standards"
+    if src == "IACR ePrint":
+        return "preprint (cryptology ePrint)"
+    return "news report"
 
 
 class Curator:
@@ -614,19 +642,24 @@ Return 1-3 sentences identifying a specific connection, or exactly "None" if no 
             curator_name=self.settings.curator_name
         )
 
-        # Build article summaries
-        article_list = "\n\n".join([
-            f"**{p.title}** ({p.source_name})\n{p.summary[:300]}..."
-            for p in posts[:10]  # Top 10 for context
-        ])
+        # Offer the model every post of the day (titles for all, summaries
+        # for the top 25 by relevance) with its slug as a {ref:...} token.
+        ranked = sorted(posts, key=lambda p: p.relevance_score, reverse=True)[:60]
+        lines = []
+        for i, p in enumerate(ranked):
+            kind = _evidence_hint(p)
+            line = f"{{ref:{p.id[:8]}}} | {p.title} | {p.source_name} | {kind}"
+            if i < 25 and p.summary:
+                line += f"\n    {p.summary[:280].strip()}"
+            lines.append(line)
+        article_list = "\n".join(lines)
+        valid_refs = {p.id[:8].lower() for p in ranked}
 
-        user_prompt = f"""Create a daily digest summary for {date.strftime('%B %d, %Y')}.
-
-Today's quantum computing articles:
+        user_prompt = f"""Daily summary for {date.strftime('%B %d, %Y')}. {len(posts)} curated posts today; {len(ranked)} listed below (ref | title | source | evidence hint, then summary for the top 25).
 
 {article_list}
 
-Write a 2-3 paragraph digest summary highlighting the key developments."""
+Write the LEAD line, 5 to 8 bullets, and the WATCH line in the required shape."""
 
         try:
             text = await asyncio.to_thread(
@@ -634,14 +667,22 @@ Write a 2-3 paragraph digest summary highlighting the key developments."""
                 system=system_prompt,
                 user=user_prompt,
                 model=self.settings.claude_model,
-                max_tokens=500,
+                max_tokens=900,
                 allow_escalation=True,
                 settings=self.settings,
             )
-            return _strip_markdown(text.strip())
         except Exception as e:
             print(f"Digest summary generation error: {e}")
             return self._generate_fallback_digest(posts, date)
+
+        text = _strip_markdown(text.strip())
+        text = digest_format.drop_unknown_refs(text, valid_refs)
+        text = digest_format.scrub_marketing(text)
+        if digest_format.parse(text) is None:
+            # Model ignored the shape: keep its prose rather than lose the
+            # day, but make the failure visible in the run log.
+            print("Digest did not follow the structured shape; storing prose")
+        return text
 
     def _generate_fallback_digest(
         self,

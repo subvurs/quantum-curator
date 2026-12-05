@@ -14,6 +14,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from ..config import get_settings
 from ..models import ContentTopic, CuratedPost, DailyDigest, PostStatus, SiteConfig
 from .. import db
+from .. import digest_format
 
 
 class SiteBuilder:
@@ -42,7 +43,14 @@ class SiteBuilder:
         self.env.filters["topic_class"] = self._topic_class
         self.env.filters["has_image"] = lambda post: bool(post.image_url)
         self.env.filters["clean_text"] = self._clean_text
+        self.env.filters["digest_html"] = self._digest_html
+        self.env.filters["source_slug"] = self._source_slug
         self.env.tests["has_image"] = lambda post: bool(post.image_url)
+
+        # Slugs of every published post, so digest bullets link only to
+        # pages this build actually writes. Filled lazily by
+        # _get_all_published().
+        self._published_slugs: set[str] = set()
 
         # Base path for internal links — empty for custom domains (root-relative)
         from urllib.parse import urlparse
@@ -73,6 +81,7 @@ class SiteBuilder:
         self._build_index(site_config)
         self._build_posts(site_config)
         self._build_archive(site_config)
+        self._build_digests(site_config)
         self._build_topics(site_config)
         self._build_about(site_config)
         self._build_rss_feed(site_config)
@@ -91,6 +100,10 @@ class SiteBuilder:
     def _get_fresh_posts(self, limit: int = 1000) -> list[CuratedPost]:
         """Return published posts within the freshness window.
 
+        Used for the HOME page, topic landing pages and the RSS feed —
+        the surfaces that mean "what is new". Everything else (post
+        pages, archive, digests, search) uses _get_all_published().
+
         Note: Default limit increased to 1000 to ensure all articles
         within the 60-day freshness window are included.
         """
@@ -99,6 +112,19 @@ class SiteBuilder:
             since=self.freshness_cutoff,
             limit=limit,
         )
+
+    def _get_all_published(self) -> list[CuratedPost]:
+        """Every published post, newest first — the site's archive.
+
+        Until 2026-12-05 the 60-day freshness window was applied to post
+        pages, the archive, topic pages and the search index as well as
+        the home page. The archive page said "Browse all" but held three
+        months; 1,583 of 2,600 published posts had no page at all and
+        their previously shared /posts/<id>.html URLs returned 404.
+        """
+        posts = db.list_curated_posts(status=PostStatus.PUBLISHED, limit=100000)
+        self._published_slugs = {p.id[:8] for p in posts}
+        return posts
 
     def _get_site_config(self) -> SiteConfig:
         """Get site configuration."""
@@ -181,7 +207,7 @@ class SiteBuilder:
         posts_dir = self.output_dir / "posts"
         posts_dir.mkdir(exist_ok=True)
 
-        posts = self._get_fresh_posts(limit=2000)
+        posts = self._get_all_published()
         template = self.env.get_template("post.html")
 
         for post in posts:
@@ -195,33 +221,48 @@ class SiteBuilder:
             (posts_dir / f"{slug}.html").write_text(html)
 
     def _build_archive(self, config: SiteConfig):
-        """Build archive pages organized by month."""
+        """Build the archive: year → month index, month pages, source pages.
+
+        Covers ALL published posts (not the 60-day window). Layout:
+          /archive/              years, each with its months and counts
+          /archive/YYYY-MM.html  every post of that month, newest first
+          /archive/sources/      one page per source, all posts, newest first
+        """
         archive_dir = self.output_dir / "archive"
         archive_dir.mkdir(exist_ok=True)
 
-        # Get posts within freshness window
-        posts = self._get_fresh_posts(limit=2000)
+        posts = self._get_all_published()
 
-        # Group by month
+        # Group by month, keyed "YYYY-MM"
         months: dict[str, list[CuratedPost]] = {}
         for post in posts:
-            if post.published_at:
-                key = post.published_at.strftime("%Y-%m")
-                if key not in months:
-                    months[key] = []
-                months[key].append(post)
+            when = post.published_at or post.curated_at
+            if when:
+                months.setdefault(when.strftime("%Y-%m"), []).append(post)
 
-        # Build archive index
+        # Year → ordered list of (month_key, count)
+        years: dict[str, list[tuple[str, int]]] = {}
+        for key in sorted(months.keys(), reverse=True):
+            years.setdefault(key[:4], []).append((key, len(months[key])))
+
+        # Sources → posts
+        by_source: dict[str, list[CuratedPost]] = {}
+        for post in posts:
+            by_source.setdefault(post.source_name or "Unknown", []).append(post)
+        source_counts = sorted(((name, len(v)) for name, v in by_source.items()),
+                               key=lambda x: (-x[1], x[0]))
+
         template = self.env.get_template("archive.html")
         html = template.render(
             config=config,
-            months=sorted(months.keys(), reverse=True),
+            years=years,
             month_posts=months,
+            total=len(posts),
+            source_counts=source_counts,
             now=datetime.utcnow(),
         )
         (archive_dir / "index.html").write_text(html)
 
-        # Build monthly pages
         month_template = self.env.get_template("archive_month.html")
         for month_key, month_posts in months.items():
             month_date = datetime.strptime(month_key, "%Y-%m")
@@ -232,6 +273,57 @@ class SiteBuilder:
                 now=datetime.utcnow(),
             )
             (archive_dir / f"{month_key}.html").write_text(html)
+
+        sources_dir = archive_dir / "sources"
+        sources_dir.mkdir(exist_ok=True)
+        list_template = self.env.get_template("archive_list.html")
+        for name, source_posts in by_source.items():
+            html = list_template.render(
+                config=config,
+                heading=name,
+                subtitle=f"{len(source_posts)} curated articles from {name}, newest first",
+                posts=source_posts,
+                crumbs=[("Archive", f"{self.env.globals['base_path']}/archive/")],
+                now=datetime.utcnow(),
+            )
+            (sources_dir / f"{self._source_slug(name)}.html").write_text(html)
+        html = list_template.render(
+            config=config,
+            heading="Sources",
+            subtitle=f"{len(by_source)} sources, {len(posts)} articles",
+            posts=[],
+            source_counts=source_counts,
+            crumbs=[("Archive", f"{self.env.globals['base_path']}/archive/")],
+            now=datetime.utcnow(),
+        )
+        (sources_dir / "index.html").write_text(html)
+
+    def _build_digests(self, config: SiteConfig):
+        """Build the daily-summary archive: /digests/ and /digests/YYYY-MM-DD.html.
+
+        Digests were previously visible only as the current day's card on
+        the home page; older ones lived in the DB alone.
+        """
+        digests_dir = self.output_dir / "digests"
+        digests_dir.mkdir(exist_ok=True)
+        digests = db.list_daily_digests(limit=100000)
+        posts_by_id = {p.id: p for p in self._get_all_published()}
+
+        index_template = self.env.get_template("digests.html")
+        (digests_dir / "index.html").write_text(index_template.render(
+            config=config, digests=digests, now=datetime.utcnow(),
+        ))
+
+        page_template = self.env.get_template("digest.html")
+        for i, digest in enumerate(digests):
+            day_posts = [posts_by_id[pid] for pid in digest.post_ids if pid in posts_by_id]
+            newer = digests[i - 1] if i > 0 else None
+            older = digests[i + 1] if i + 1 < len(digests) else None
+            html = page_template.render(
+                config=config, digest=digest, posts=day_posts,
+                newer=newer, older=older, now=datetime.utcnow(),
+            )
+            (digests_dir / f"{digest.date.strftime('%Y-%m-%d')}.html").write_text(html)
 
     def _build_topics(self, config: SiteConfig):
         """Build topic pages."""
@@ -294,8 +386,8 @@ class SiteBuilder:
         (self.output_dir / "feed.xml").write_text(xml)
 
     def _build_search(self, config: SiteConfig):
-        """Build search index JSON and search page."""
-        posts = self._get_fresh_posts(limit=2000)
+        """Build search index JSON and search page (all published posts)."""
+        posts = self._get_all_published()
 
         # Build search index
         index = []
@@ -309,6 +401,8 @@ class SiteBuilder:
                 "source": post.source_name,
                 "topics": [t.value for t in post.topics],
                 "date": self._format_date(post.published_at),
+                "date_iso": (post.published_at or post.curated_at).isoformat()[:10]
+                if (post.published_at or post.curated_at) else "",
                 "image_url": post.image_url or "",
                 "commentary": commentary[:200] + ("..." if len(commentary) > 200 else ""),
             })
@@ -339,6 +433,20 @@ class SiteBuilder:
                 counts[key] = counts.get(key, 0) + 1
 
         return dict(sorted(counts.items(), key=lambda x: x[1], reverse=True))
+
+    def _digest_html(self, digest: DailyDigest) -> str:
+        """Render a digest (structured or legacy prose) with post links."""
+        base = self.env.globals.get("base_path", "")
+
+        def url_for(ref: str) -> str | None:
+            return f"{base}/posts/{ref}.html" if ref in self._published_slugs else None
+
+        return digest_format.render_html(digest.summary or "", url_for)
+
+    @staticmethod
+    def _source_slug(name: str) -> str:
+        slug = re.sub(r"[^a-z0-9]+", "-", (name or "unknown").lower()).strip("-")
+        return slug or "unknown"
 
     @staticmethod
     def _format_date(value: datetime | None) -> str:

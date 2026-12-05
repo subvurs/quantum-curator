@@ -45,13 +45,19 @@ class QraterBuilder:
         # Copy static assets
         self._copy_static_assets()
 
-        # Generate articles data
+        # Generate articles data, sharded by year.
+        #
+        # 2026-12-05: a single data/articles.json had reached 5.8 MB /
+        # 2,600 items and was growing ~900 items a quarter; the page
+        # fetched all of it before rendering anything. Now one file per
+        # publication year plus a small index. The client loads the
+        # newest year first, renders, then merges older years in the
+        # background, so the full archive is still searchable and
+        # filterable without the up-front cost.
         articles_data = self._generate_articles_json()
         data_dir = self.output_dir / "data"
         data_dir.mkdir(exist_ok=True)
-        (data_dir / "articles.json").write_text(
-            json.dumps(articles_data, ensure_ascii=False)
-        )
+        self._write_year_shards(articles_data, data_dir)
 
         # Render index.html
         self._build_index(articles_data)
@@ -106,6 +112,26 @@ class QraterBuilder:
             })
 
         return articles
+
+    @staticmethod
+    def _write_year_shards(articles: list[dict], data_dir: Path) -> dict:
+        """Write data/articles-YYYY.json per year and data/index.json."""
+        by_year: dict[str, list[dict]] = {}
+        for a in articles:
+            year = (a.get("date_iso") or "")[:4] or "undated"
+            by_year.setdefault(year, []).append(a)
+        years = []
+        for year in sorted(by_year.keys(), reverse=True):
+            fname = f"articles-{year}.json"
+            (data_dir / fname).write_text(json.dumps(by_year[year], ensure_ascii=False))
+            years.append({"year": year, "count": len(by_year[year]), "file": fname})
+        index = {
+            "total": len(articles),
+            "years": years,
+            "built_at": datetime.utcnow().isoformat(timespec="seconds") + "Z",
+        }
+        (data_dir / "index.json").write_text(json.dumps(index, ensure_ascii=False))
+        return index
 
     def _get_intel_summary(self) -> dict | None:
         """Build today's Intel daily summary for the Qrater front page.

@@ -1846,3 +1846,72 @@ Two further defects surfaced while diagnosing:
   (Jun 233, Jul 22, Aug 6, Sep 4).
 - Prompt size measurement: `synthesizer._build_history_context` over the
   1,216-entry inventory at thresholds 1500 / 400.
+
+---
+
+## Sources, Archive, Digest Format, Bluesky Readability (v1.9.0 — December 5, 2026)
+
+Follows the Dec 5 process audit (`subvurs/commercialization/CURATOR_PROCESS_AUDIT_20261205.txt`).
+
+### Sources
+- **Fixed**: Microsoft Quantum Blog re-pointed to the live Azure feed
+  (`azure.microsoft.com/en-us/blog/quantum/feed/`); the old URL had
+  returned 403 on every run since Oct 20.
+- **Added** (all probed 200 on Dec 5): Quantum journal (peer reviewed,
+  quantum only), Infleqtion Newsroom (second vendor first-party feed),
+  Inside Quantum Technology, NIST News, IACR ePrint, and an arXiv source
+  for `cs.CR` + `cs.ET`. NIST and IACR exist for the Q-day Clock's
+  pqc_migration / resource_estimate axes, which missed NIST IR 8547 and
+  both 2026 lattice-algorithm claims because no registered source
+  carried them.
+- **Disabled** (not deleted): Quantum News (NewsAPI) — key never set on
+  K11, zero articles ever; Quanta Magazine — zero articles ever; Wired
+  Science — one article ever. `register_builtin_sources` now honours an
+  explicit `enabled` flag on existing rows.
+- Relevance keywords gain PQC vocabulary (post-quantum, pqc, ml-kem,
+  ml-dsa, quantum-safe, quantum-resistant, harvest now decrypt later,
+  crqc, lattice-based cryptography) so NIST / IACR items score.
+- Publisher test posts are dropped at fetch (`is_publisher_test_post`:
+  "delete me", "linking test", `__trashed` URLs). The Nov 21 "TQI
+  linking test v15 (delete me)" post was curated, published and shared.
+
+### Archive (Quantum Crier)
+- The 60-day freshness window now applies only to the home page, topic
+  landing pages and feed.xml. Post pages, the archive, digests and the
+  search index cover every published post. 1,583 posts that had no page
+  (and whose shared URLs 404'd) are back.
+- `/archive/` is year → month with counts; `/archive/YYYY-MM.html` lists
+  the month; `/archive/sources/` and `/archive/sources/<slug>.html` list
+  by source; `/digests/` and `/digests/YYYY-MM-DD.html` archive every
+  daily summary with links to the day's posts. Nav gains "Summaries".
+- Search index carries `date_iso` and covers the archive.
+
+### Qrater
+- `data/articles.json` (5.8 MB) replaced by `data/index.json` plus
+  `data/articles-YYYY.json` shards. The page loads the newest year,
+  renders, then merges older years in the background (count shows
+  "loading earlier years…" while it does). Falls back to the legacy
+  single file if served a stale build.
+
+### Daily summary (digest) format
+- New structured plain-text shape: `LEAD:` sentence, 5–8 `•` bullets of
+  `<post title> — <one plain sentence with evidence kind> {ref:<id8>}`,
+  `WATCH:` sentence. The model sees every post of the day (titles for
+  all, summaries for the top 25) with its slug as a ref; refs it did not
+  receive are dropped; marketing words are removed
+  (`digest_format.MARKETING_REPLACEMENTS`). Rendered as a linked list
+  on the home card, the digest archive and each digest page. Old prose
+  digests still render as paragraphs. Storage schema unchanged.
+- Prompt forbids marketing language, requires an evidence kind per
+  bullet (hardware demonstration, peer-reviewed paper, preprint,
+  simulation, company announcement, policy or standards, funding or
+  business, analysis or opinion) and "claims/reports/estimates" wording
+  for company and preprint statements.
+
+### Bluesky
+- Internal citation ids (`[#2000002]`, `[2000010]`) are stripped from
+  the daily-summary posts and thread; they stay in the email and JSON.
+- Summary prompt: an implication must state the change relative to
+  prior work and may not restate a TL;DR fact.
+
+Tests: 165 passing (12 new).
