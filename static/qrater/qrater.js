@@ -27,17 +27,47 @@
   }
 
   // --- Data Loading ---
+  // Progressive: data/index.json lists one shard per year. Load the newest
+  // year, render, then merge the older years one by one so "All Time",
+  // date filters and the count settle to the full archive.
+  var loadingYears = 0;
+
+  function fetchJson(path) {
+    return fetch(path).then(function (resp) {
+      if (!resp.ok) throw new Error(path + ' ' + resp.status);
+      return resp.json();
+    });
+  }
+
   function loadArticles() {
-    fetch('./data/articles.json')
-      .then(function (resp) { return resp.json(); })
-      .then(function (data) {
-        allArticles = data;
+    fetchJson('./data/index.json')
+      .then(function (index) {
+        var years = (index && index.years) || [];
+        if (!years.length) throw new Error('empty index');
         initTopics();
-        applyFilters();
+        loadingYears = years.length;
+        // Sequential so the newest year renders first.
+        return years.reduce(function (chain, y) {
+          return chain.then(function () {
+            return fetchJson('./data/' + y.file).then(function (data) {
+              allArticles = allArticles.concat(data);
+              loadingYears -= 1;
+              applyFilters();
+            });
+          });
+        }, Promise.resolve());
       })
       .catch(function (err) {
-        grid.innerHTML = '<p class="no-results">Failed to load articles. Please try refreshing.</p>';
-        console.error('Failed to load articles:', err);
+        // Legacy single-file layout, if a stale build is being served.
+        return fetchJson('./data/articles.json').then(function (data) {
+          allArticles = data;
+          loadingYears = 0;
+          initTopics();
+          applyFilters();
+        }).catch(function () {
+          grid.innerHTML = '<p class="no-results">Failed to load articles. Please try refreshing.</p>';
+          console.error('Failed to load articles:', err);
+        });
       });
   }
 
@@ -198,6 +228,9 @@
 
   function updateCount() {
     countEl.textContent = 'Showing ' + filteredArticles.length + ' of ' + allArticles.length + ' articles';
+    if (loadingYears > 0 && countEl) {
+      countEl.textContent += ' (loading earlier years\u2026)';
+    }
   }
 
   // --- Event Binding ---

@@ -1469,3 +1469,30 @@ h1, h2, h3, h4 {
         padding: var(--space-sm) 0;
     }
 }
+
+
+/* ---- Archive: year index, source lists, digest archive (2026-12-05) ---- */
+.archive-year { margin-bottom: var(--space-xl); }
+.archive-year > h2 { font-size: 1.5rem; margin-bottom: var(--space-md); }
+.archive-months { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-sm); }
+.archive-months li { padding: var(--space-sm) var(--space-md); border: 1px solid var(--border); border-radius: 6px; display: flex; justify-content: space-between; }
+.archive-months a { color: var(--text); }
+.archive-months a:hover { color: var(--primary); }
+.archive-sources { list-style: none; columns: 2; column-gap: var(--space-lg); }
+.archive-sources li { padding: var(--space-xs) 0; display: flex; justify-content: space-between; border-bottom: 1px dotted var(--border); }
+.archive-sources a { color: var(--text); }
+.archive-totals { font-family: var(--font-sans); color: var(--text-dim); font-size: 0.875rem; margin-bottom: var(--space-lg); }
+.digest-lead { font-weight: 600; margin-bottom: var(--space-sm); }
+.digest-items { margin: 0 0 var(--space-sm) 1.1em; padding: 0; }
+.digest-items li { margin-bottom: 0.4em; line-height: 1.45; }
+.digest-items a { color: var(--text); font-weight: 600; }
+.digest-items a:hover { color: var(--primary); }
+.digest-watch { color: var(--text-dim); font-size: 0.95rem; }
+.digest-archive-link { font-size: 0.8rem; font-weight: normal; margin-left: var(--space-sm); color: var(--text-dim); }
+.digest-list { list-style: none; }
+.digest-list li { padding: var(--space-md) 0; border-bottom: 1px solid var(--border); }
+.digest-list .digest-date { font-family: var(--font-sans); font-weight: 700; display: block; margin-bottom: 0.25em; }
+.digest-list .digest-date a { color: var(--text); }
+.digest-page .digest-posts { margin-top: var(--space-xl); }
+.digest-nav { display: flex; justify-content: space-between; margin-top: var(--space-xl); font-family: var(--font-sans); font-size: 0.875rem; }
+@media (max-width: 600px) { .archive-sources { columns: 1; } }
