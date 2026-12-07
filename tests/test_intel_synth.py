@@ -609,3 +609,53 @@ def test_no_new_content_payload_is_deterministic_and_channel_safe():
     line = daily_summary.render_bluesky(payload)
     assert "qrater.org" in line
     assert len(line) <= 280
+
+
+# --- 3b. backfill isolation + cap (Dec 6, 2026 TL;DR outage) ----------
+
+def _backdate_fetched_at(post_id: str, days: int) -> None:
+    """Simulate backfill-curate: the article's fetched_at is in the past."""
+    conn = db.get_connection()
+    try:
+        conn.execute(
+            "UPDATE raw_articles SET fetched_at = ? WHERE id = "
+            "(SELECT article_id FROM curated_posts WHERE id = ?)",
+            ((datetime.now(timezone.utc) - timedelta(days=days)).isoformat(), post_id),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def test_today_curated_seeds_excludes_backfilled_rows(isolated_db):
+    """A post curated today from an article fetched weeks ago is a backfill
+    row, not today's news: it must not enter the intel window."""
+    live = _insert_curated_post(isolated_db, title="Live today")
+    backfilled = _insert_curated_post(isolated_db, title="September backfill")
+    _backdate_fetched_at(backfilled, days=80)
+
+    seeds = inventory_view.today_curated_seeds(days=1)
+
+    assert [s["title"] for s in seeds] == ["Live today"]
+    assert {s["_curated_post_id"] for s in seeds} == {live}
+
+
+def test_today_curated_seeds_caps_by_impact_score(isolated_db):
+    ids = [_insert_curated_post(isolated_db, title=f"Post {i}") for i in range(5)]
+    conn = db.get_connection()
+    try:
+        for i, pid in enumerate(ids):
+            conn.execute(
+                "UPDATE curated_posts SET subvurs_impact_score = ? WHERE id = ?",
+                (i / 10.0, pid),
+            )
+        conn.commit()
+    finally:
+        conn.close()
+
+    seeds = inventory_view.today_curated_seeds(days=1, max_entries=2)
+    assert [s["title"] for s in seeds] == ["Post 4", "Post 3"]
+    # Default cap is generous; None disables it
+    assert len(inventory_view.today_curated_seeds(days=1)) == 5
+    assert len(inventory_view.today_curated_seeds(days=1, max_entries=None)) == 5
+    assert inventory_view.MAX_TODAY_SEEDS == 60

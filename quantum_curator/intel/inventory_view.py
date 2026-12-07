@@ -136,7 +136,15 @@ def today_entries(days: int = 1) -> list[dict]:
     return [_row_to_dict(r) for r in rows]
 
 
-def today_curated_seeds(days: int = 1) -> list[dict]:
+# Upper bound on "today's" seeds handed to the LLM. Dec 6, 2026: 142 entries
+# produced a 29.5k-token prompt whose CPU prefill (921 s) plus generation
+# (2.1 tok/s) exceeded the router's read timeout six times in a row and the
+# TL;DR never posted. Ranked by subvurs_impact_score so the cap keeps the
+# entries the pipeline itself rates as most relevant.
+MAX_TODAY_SEEDS = 60
+
+
+def today_curated_seeds(days: int = 1, max_entries: int | None = MAX_TODAY_SEEDS) -> list[dict]:
     """Today's curated_posts projected into InventoryEntry shape.
 
     Phase 5 / Plan B: the synthesizer's "today's new entries" used to
@@ -171,6 +179,16 @@ def today_curated_seeds(days: int = 1) -> list[dict]:
     the inventory analog of "this was new to us today" and now carries
     ``curated_at`` so downstream "today's entries" semantics work.
 
+    The window ALSO requires the article's ``raw_articles.fetched_at`` to be
+    inside it. Backfill runs (``backfill-curate``) backdate ``fetched_at`` so
+    the daily curate skips those articles, but they are curated *now*, so
+    on ``curated_at`` alone they flooded the Dec 6, 2026 intel window (178
+    of 245 rows were September articles). ``fetched_at`` is the marker the
+    backfill already sets for exactly this purpose.
+
+    ``max_entries`` caps the list (ranked by ``subvurs_impact_score`` DESC,
+    then ``curated_at`` DESC); ``None`` disables the cap.
+
     Only ``status='published'`` posts are seeds — drafts don't go to
     the user-facing site so they shouldn't seed Intel either.
     """
@@ -179,18 +197,24 @@ def today_curated_seeds(days: int = 1) -> list[dict]:
     try:
         rows = conn.execute(
             """
-            SELECT id, title, original_url, summary, source_name,
-                   published_at, curated_at, curator_commentary, topics,
-                   subvurs_impact_score, subvurs_impact_version
-              FROM curated_posts
-             WHERE status = 'published'
-               AND curated_at >= ?
-             ORDER BY curated_at DESC
+            SELECT cp.id, cp.title, cp.original_url, cp.summary, cp.source_name,
+                   cp.published_at, cp.curated_at, cp.curator_commentary, cp.topics,
+                   cp.subvurs_impact_score, cp.subvurs_impact_version
+              FROM curated_posts cp
+              LEFT JOIN raw_articles ra ON ra.id = cp.article_id
+             WHERE cp.status = 'published'
+               AND cp.curated_at >= ?
+               AND (ra.fetched_at IS NULL OR ra.fetched_at >= ?)
+             ORDER BY cp.subvurs_impact_score IS NULL,
+                      cp.subvurs_impact_score DESC,
+                      cp.curated_at DESC
             """,
-            (cutoff,),
+            (cutoff, cutoff),
         ).fetchall()
     finally:
         conn.close()
+    if max_entries is not None:
+        rows = rows[:max_entries]
 
     seeds: list[dict] = []
     for idx, row in enumerate(rows):
