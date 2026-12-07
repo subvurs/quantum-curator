@@ -1016,9 +1016,32 @@ def get_posts_not_shared_to_bluesky(limit: int = 5) -> list[CuratedPost]:
     return [_row_to_post(r) for r in rows]
 
 
+_CLOCK_POSTS_DDL = """
+    CREATE TABLE IF NOT EXISTS bluesky_clock_posts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        post_date TEXT NOT NULL UNIQUE,
+        bsky_uri TEXT NOT NULL,
+        bsky_cid TEXT NOT NULL,
+        post_text TEXT NOT NULL,
+        clock_hours REAL,
+        posture_label TEXT,
+        posture_reading REAL,
+        shared_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+"""
+
+
+def _ensure_clock_posts_table(conn) -> None:
+    """Same DDL as db.init_db(); lets `share-qday-clock` run on a DB that
+    predates v1.9.2 without requiring `quantum-curator init` first."""
+    conn.execute(_CLOCK_POSTS_DDL)
+    conn.commit()
+
+
 def is_clock_post_shared(post_date: str) -> bool:
     """Whether the Q-day Clock reading for ``post_date`` (YYYY-MM-DD) was posted."""
     conn = get_connection()
+    _ensure_clock_posts_table(conn)
     row = conn.execute(
         "SELECT 1 FROM bluesky_clock_posts WHERE post_date = ?", (post_date,)
     ).fetchone()
@@ -1038,6 +1061,7 @@ def record_clock_post_share(
 ) -> None:
     """Record a successful daily clock post keyed by date."""
     conn = get_connection()
+    _ensure_clock_posts_table(conn)
     conn.execute(
         "INSERT OR REPLACE INTO bluesky_clock_posts "
         "(post_date, bsky_uri, bsky_cid, post_text, clock_hours, posture_label, "
