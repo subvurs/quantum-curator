@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 import json
 import re
 import shutil
@@ -16,6 +18,8 @@ from ..models import ContentTopic, CuratedPost, DailyDigest, PostStatus, SiteCon
 from .. import db
 from .. import digest_format
 
+
+logger = logging.getLogger(__name__)
 
 class SiteBuilder:
     """Build static HTML site from curated content."""
@@ -197,10 +201,29 @@ class SiteBuilder:
             topic_sections=topic_sections,
             digest=latest_digest,
             topic_counts=topic_counts,
+            qday=self._fetch_qday_clock(),
             now=datetime.utcnow(),
         )
 
         (self.output_dir / "index.html").write_text(html)
+
+    def _fetch_qday_clock(self):
+        """Live Q-day Clock reading for the home-page card (v1.9.1).
+
+        Soft by design: the Crier build must never fail because
+        icqubit.com was unreachable. On any error the card renders as a
+        plain link and the failure is logged (not swallowed silently).
+        Set ``CRIER_SKIP_QDAY_FETCH=1`` to skip the network call (tests).
+        """
+        import os
+        if os.environ.get("CRIER_SKIP_QDAY_FETCH"):
+            return None
+        from ..qday_clock_client import ClockFetchError, fetch_clock_reading
+        try:
+            return fetch_clock_reading(timeout=10.0)
+        except (ClockFetchError, Exception) as exc:  # noqa: BLE001 — logged, card degrades to a link
+            logger.warning("Q-day Clock fetch failed; rendering link-only card: %s", exc)
+            return None
 
     def _build_posts(self, config: SiteConfig):
         """Build individual post pages."""

@@ -18,6 +18,21 @@
 </section>
 {% endif %}
 
+{# === Q-DAY CLOCK card (live reading, link-only on fetch failure) === #}
+<section class="qday-card">
+    <div class="qday-inner">
+        <span class="qday-label">Q-day Clock</span>
+        {% if qday %}
+        <span class="qday-reading"><strong>{{ "%.1f"|format(qday.clock_hours) }} h</strong> to midnight <span class="qday-band">(band {{ "%.1f"|format(qday.band_low) }}&ndash;{{ "%.1f"|format(qday.band_high) }} h)</span></span>
+        {% if qday.posture_label %}<span class="qday-posture qday-posture-{{ qday.posture_label }}">posture: {{ qday.posture_label }} {{ "%.2f"|format(qday.posture_reading) }}</span>{% endif %}
+        <span class="qday-updated">as of {{ qday.generated_at.strftime('%b %d') }}</span>
+        {% else %}
+        <span class="qday-reading">A reading of public evidence on cryptographically relevant quantum computers.</span>
+        {% endif %}
+        <a class="qday-link" href="https://icqubit.com">icqubit.com &rarr;</a>
+    </div>
+</section>
+
 {# === TOP STORY (hero) === #}
 {% if hero_post %}
 <section class="magazine-hero">

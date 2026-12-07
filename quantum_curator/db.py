@@ -234,6 +234,21 @@ def init_db() -> None:
 
         CREATE INDEX IF NOT EXISTS idx_bsky_thread_date
             ON bluesky_thread_posts(summary_date);
+
+        -- Daily Q-day Clock reading posts (v1.9.1). One per date; the
+        -- UNIQUE constraint is the idempotency guard so a re-run never
+        -- double-posts the clock.
+        CREATE TABLE IF NOT EXISTS bluesky_clock_posts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            post_date TEXT NOT NULL UNIQUE,
+            bsky_uri TEXT NOT NULL,
+            bsky_cid TEXT NOT NULL,
+            post_text TEXT NOT NULL,
+            clock_hours REAL,
+            posture_label TEXT,
+            posture_reading REAL,
+            shared_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
     """)
 
     # Migrate: add threading-tracking columns to bluesky_daily_summaries.

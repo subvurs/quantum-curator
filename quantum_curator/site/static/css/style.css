@@ -203,6 +203,54 @@ h1, h2, h3, h4 {
     margin: 0 auto;
 }
 
+/* Q-day Clock card (v1.9.1) */
+.qday-card {
+    margin-bottom: var(--space-xl);
+}
+
+.qday-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-sm) var(--space-md);
+    padding: var(--space-sm) 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+}
+
+.qday-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--primary);
+}
+
+.qday-band,
+.qday-updated {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.qday-posture {
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--border);
+    font-size: 0.8rem;
+}
+
+.qday-posture-elevated { background: #f0e442; color: #111; }
+.qday-posture-urgent { background: #e69f00; color: #111; }
+.qday-posture-emergency { background: #d55e00; color: #fff; }
+
+.qday-link {
+    margin-left: auto;
+    font-weight: 600;
+    text-decoration: none;
+}
+
 /* Daily Digest */
 .daily-digest {
     margin-bottom: var(--space-2xl);

@@ -538,6 +538,45 @@ class BlueskySharer:
             )
             return True
 
+    def share_clock_reading(
+        self,
+        text: str,
+        *,
+        post_date: str,
+        link: str = "https://icqubit.com",
+        clock_hours: float | None = None,
+        posture_label: str | None = None,
+        posture_reading: float | None = None,
+    ) -> bool:
+        """Post the daily Q-day Clock reading (one per ``post_date``).
+
+        Idempotent via ``bluesky_clock_posts`` (UNIQUE post_date). The
+        text is rendered by ``qday_clock_client.render_clock_post``; the
+        link gets a facet so it is clickable. Returns True on a new
+        successful post, False otherwise (including "already posted").
+        """
+        if not self.is_configured:
+            logger.warning("Bluesky not configured, skipping clock post")
+            return False
+        if is_clock_post_shared(post_date):
+            logger.info("Clock reading for %s already posted, skipping", post_date)
+            return False
+        with httpx.Client(timeout=30) as client:
+            if not self._login(client):
+                return False
+            result = self._post_one(client, text, link=link, return_cid=True)
+            if result is None:
+                return False
+            uri, cid = result
+        record_clock_post_share(
+            post_date, uri, cid, text,
+            clock_hours=clock_hours,
+            posture_label=posture_label,
+            posture_reading=posture_reading,
+        )
+        logger.info("Posted Q-day Clock reading for %s: %s", post_date, uri)
+        return True
+
     def _post_one(
         self,
         client: httpx.Client,
@@ -975,3 +1014,38 @@ def get_posts_not_shared_to_bluesky(limit: int = 5) -> list[CuratedPost]:
     """, (limit,)).fetchall()
     conn.close()
     return [_row_to_post(r) for r in rows]
+
+
+def is_clock_post_shared(post_date: str) -> bool:
+    """Whether the Q-day Clock reading for ``post_date`` (YYYY-MM-DD) was posted."""
+    conn = get_connection()
+    row = conn.execute(
+        "SELECT 1 FROM bluesky_clock_posts WHERE post_date = ?", (post_date,)
+    ).fetchone()
+    conn.close()
+    return row is not None
+
+
+def record_clock_post_share(
+    post_date: str,
+    bsky_uri: str,
+    bsky_cid: str,
+    post_text: str,
+    *,
+    clock_hours: float | None = None,
+    posture_label: str | None = None,
+    posture_reading: float | None = None,
+) -> None:
+    """Record a successful daily clock post keyed by date."""
+    conn = get_connection()
+    conn.execute(
+        "INSERT OR REPLACE INTO bluesky_clock_posts "
+        "(post_date, bsky_uri, bsky_cid, post_text, clock_hours, posture_label, "
+        " posture_reading, shared_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (
+            post_date, bsky_uri, bsky_cid, post_text, clock_hours, posture_label,
+            posture_reading, datetime.utcnow().isoformat(),
+        ),
+    )
+    conn.commit()
+    conn.close()

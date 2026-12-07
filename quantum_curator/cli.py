@@ -1378,3 +1378,67 @@ def backfill_digests(since: str, until: str, overwrite: bool):
 
 if __name__ == "__main__":
     cli()
+@cli.command("share-qday-clock")
+@click.option("--clock-url", default="https://icqubit.com/data/clock_state.json", show_default=True,
+              help="Signed capability-clock artifact.")
+@click.option("--posture-url", default="https://icqubit.com/data/posture_state.json", show_default=True,
+              help="Signed posture artifact (404 tolerated → clock-only post). Pass '' to skip.")
+@click.option("--link", default="https://icqubit.com", show_default=True,
+              help="Link placed at the end of the post (gets a clickable facet).")
+@click.option("--date", "post_date", default=None,
+              help="Idempotency date YYYY-MM-DD (default: today, America/Chicago).")
+@click.option("--dry-run", is_flag=True, help="Render the post text but do NOT publish.")
+def share_qday_clock(clock_url: str, posture_url: str, link: str,
+                     post_date: "str | None", dry_run: bool):
+    """Post today's Q-day Clock reading (and posture) to Bluesky, once per day.
+
+    Fetches the signed artifacts published by subvurs/qday-clock, verifies
+    them against ``QDAY_CLOCK_PUBKEY_B64`` when that is set, renders a
+    <=300-char post via ``qday_clock_client.render_clock_post`` and posts it
+    through ``BlueskySharer.share_clock_reading`` (idempotent on
+    ``bluesky_clock_posts.post_date``).
+    """
+    from datetime import date as _date, datetime as _dt
+    from zoneinfo import ZoneInfo
+    from .bluesky import BlueskySharer, is_clock_post_shared
+    from .qday_clock_client import ClockFetchError, fetch_clock_reading, render_clock_post
+
+    if post_date is None:
+        post_date = _dt.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d")
+    day = _date.fromisoformat(post_date)
+
+    if not dry_run and is_clock_post_shared(post_date):
+        console.print(f"[yellow]Q-day Clock reading for {post_date} already posted — skipping.[/]")
+        return
+
+    try:
+        reading = fetch_clock_reading(clock_url, posture_url or None)
+    except ClockFetchError as exc:
+        console.print(f"[red]Q-day Clock fetch/verify failed: {exc}[/]")
+        raise SystemExit(1)
+
+    text = render_clock_post(reading, post_date=day, link=link)
+    console.print(f"[blue]Clock {reading.clock_hours:.2f} h (as of {reading.generated_at:%Y-%m-%d}); "
+                  f"posture {reading.posture_label or '-'} "
+                  f"{'' if reading.posture_reading is None else f'{reading.posture_reading:.3f}'}; "
+                  f"signature {'verified' if reading.verified else 'NOT verified (no pinned key)'}[/]")
+    console.print(f"[dim]{len(text)} chars[/]")
+    console.print(text)
+    if dry_run:
+        console.print("[yellow]Dry run — not posted.[/]")
+        return
+
+    sharer = BlueskySharer()
+    ok = sharer.share_clock_reading(
+        text,
+        post_date=post_date,
+        link=link,
+        clock_hours=reading.clock_hours,
+        posture_label=reading.posture_label,
+        posture_reading=reading.posture_reading,
+    )
+    if ok:
+        console.print(f"[green]Posted Q-day Clock reading for {post_date}.[/]")
+    else:
+        console.print("[red]Clock post not published (see log).[/]")
+        raise SystemExit(1)

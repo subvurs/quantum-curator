@@ -1915,3 +1915,53 @@ Follows the Dec 5 process audit (`subvurs/commercialization/CURATOR_PROCESS_AUDI
   prior work and may not restate a TL;DR fact.
 
 Tests: 165 passing (12 new).
+
+
+## Q-day Clock on Bluesky and Quantum Crier (v1.9.2 — December 7, 2026)
+
+(Numbered v1.9.2 because an in-progress, uncommitted v1.9.1 section — the
+intel concept ledger — was present in the working tree when this landed.)
+
+### Change
+
+Mark asked for the day's Q-day Clock time to be posted to the existing
+Bluesky account with a link, and for a link to the clock on Quantum Crier.
+The clock itself moved to auto-publish the same day (subvurs/qday-clock
+v0.3.0: posture reading + circuit breaker), so the Curator now consumes
+what the clock publishes.
+
+- `quantum_curator/qday_clock_client.py` (new): fetches the signed
+  `https://icqubit.com/data/clock_state.json` and `posture_state.json`
+  (404 on the posture file is tolerated → clock-only post). When
+  `QDAY_CLOCK_PUBKEY_B64` is set (it is, in K11's `.env.daily`, pinned to
+  the icqubit.com signing key on 2026-12-07) the Ed25519 signature is
+  verified via `qday_clock.core.signing.verify_payload`; a mismatch, a
+  failed check, or a pinned key with no verifier importable fails closed
+  and nothing is posted. Without a pinned key the artifact is trusted on
+  TLS and a warning is logged. `render_clock_post()` renders a ≤300-char
+  post: hours to midnight with the band, a "reading, not a forecast"
+  clause, the posture label and number with what it measures, and the
+  link (facet added by `_post_one`).
+- `BlueskySharer.share_clock_reading()` + table `bluesky_clock_posts`
+  (UNIQUE `post_date`, America/Chicago): one post per day, idempotent
+  across re-runs, same pattern as `bluesky_daily_summaries`.
+- CLI `quantum-curator share-qday-clock [--dry-run] [--date] [--clock-url]
+  [--posture-url] [--link]`; `run_curator_daily.sh` runs it soft after
+  `share-intel-summary`. Timing: the clock refresh runs at 08:37 UTC
+  (02:37 CST) from the previous day's manifest, so the 04:00 CST Curator
+  run posts the reading already live on the site.
+- Quantum Crier: nav link "Q-day Clock" → icqubit.com on every page, and a
+  one-line card on the home page with the live hours, band, posture badge
+  and "as of" date, fetched at build time by `SiteBuilder._fetch_qday_clock`
+  (soft: on any failure the card renders as a plain link and the failure
+  is logged; `CRIER_SKIP_QDAY_FETCH=1` skips the call in tests).
+- Tests: `tests/test_qday_clock_share.py` (render limits, posture-missing
+  path, pinned-key mismatch fails closed, signature verification with a
+  generated key when `qday_clock` is importable, idempotency table).
+
+### Evidence
+
+Local build 2026-12-07 rendered the card from the live artifacts: 15.4 h
+to midnight (band 4.2–24.0 h), posture urgent 0.46, as of Dec 06. 183
+tests pass + 1 skip (the signature test needs `qday_clock`, which the K11
+venv has and the Mac's does not).
