@@ -954,6 +954,85 @@ def synthesize_intel(days: int, max_briefs: int, model: str | None, dry_run: boo
         console.print(f"  • {bp}")
 
 
+@cli.command("throughlines")
+@click.option("--days", default=35, show_default=True,
+              help="Window over published_at: read everything published in the last N days.")
+@click.option("--out", default=None, type=click.Path(path_type=Path),
+              help="Output root (default: <data_dir>/throughlines). One sub-dir per run date.")
+@click.option("--max-items-per-chunk", default=150, show_default=True,
+              help="Items per LLM read call (sized for the K11 local model's prefill).")
+@click.option("--email/--no-email", default=False, show_default=True,
+              help="Email the synthesis to SMTP_EMAIL when done.")
+@click.option("--limit", default=None, type=int, help="Cap the item count (testing).")
+@click.option("--dry-run", is_flag=True, help="Select + chunk only; no LLM calls, nothing written.")
+def throughlines(days: int, out: Path | None, max_items_per_chunk: int, email: bool,
+                 limit: int | None, dry_run: bool):
+    """Monthly cross-source throughline reading of the recent archive (runs outside the daily pipeline)."""
+    from .intel import throughlines as tl
+
+    settings = get_settings()
+    if not dry_run and not settings.llm_available:
+        console.print("[red]No LLM backend configured (no Anthropic key and LLM_BACKEND != router).[/]")
+        raise SystemExit(2)
+    console.print(f"[blue]Throughlines: last {days} days, ≤{max_items_per_chunk} items/chunk, "
+                  f"backend {settings.llm_backend}[/]")
+    res = tl.run_throughlines(days=days, out_dir=out, max_items_per_chunk=max_items_per_chunk,
+                              email=email, dry_run=dry_run, limit=limit)
+    if res.dry_run:
+        console.print(f"[dim]{res.n_items} items → {res.n_chunks} chunks (dry run)[/]")
+        return
+    console.print(f"[green]{res.n_items} items, {res.n_chunks} chunks, {len(res.read_paths)} reads "
+                  f"in {res.elapsed_sec:.0f}s[/]")
+    for p in res.read_paths:
+        console.print(f"  • {p}")
+    if res.synthesis_path:
+        console.print(f"[green]Synthesis → {res.synthesis_path}[/]" + ("  (emailed)" if res.emailed else ""))
+    if res.failed:
+        console.print(f"[yellow]Failed: {', '.join(res.failed)}[/]")
+        raise SystemExit(1)
+
+
+@cli.command("intel-ledger")
+@click.option("--rebuild", is_flag=True,
+              help="Replay every brief on disk into a fresh ledger (chronological) and rewrite RECURRING_SIGNALS.md.")
+@click.option("--threshold", default=None, type=float,
+              help="Override the match threshold (default: concept_ledger.MATCH_THRESHOLD).")
+@click.option("--min-times", default=2, show_default=True,
+              help="Only show concepts derived at least this many times.")
+def intel_ledger(rebuild: bool, threshold: float | None, min_times: int):
+    """Show (or rebuild) the concept ledger: which intel concepts keep recurring."""
+    from .intel import concept_ledger
+
+    settings = get_settings()
+    briefs_dir = settings.data_dir / "intel_briefs"
+    if rebuild:
+        thr = threshold if threshold is not None else concept_ledger.MATCH_THRESHOLD
+        ledger = concept_ledger.rebuild_from_briefs(briefs_dir, threshold=thr)
+        console.print(
+            f"[green]Rebuilt ledger from briefs in {briefs_dir}: "
+            f"{len(ledger['concepts'])} concepts at threshold {thr}[/]"
+        )
+    else:
+        ledger = concept_ledger.load_ledger(briefs_dir)
+        if not ledger["concepts"]:
+            console.print("[yellow]Ledger is empty — run with --rebuild to replay existing briefs.[/]")
+            return
+
+    rows = concept_ledger.recurring(ledger, min_times=min_times)
+    console.print(
+        f"[blue]{len(ledger['concepts'])} concepts, {len(rows)} seen {min_times}+ times "
+        f"(threshold {ledger.get('threshold')})[/]"
+    )
+    for c in rows:
+        aliases = "; ".join(c.get("aliases", [])[:3])
+        console.print(
+            f"  [cyan]{c.get('times_seen')}x[/] {c.get('first_seen')} → {c.get('last_seen')}  "
+            f"[bold]{c.get('canonical_name')}[/]"
+            + (f"\n       also: {aliases}" if aliases else "")
+        )
+    console.print(f"[dim]Table: {briefs_dir / concept_ledger.RECURRING_FILENAME}[/]")
+
+
 @cli.command("intel-summary")
 @click.option("--days", "-d", default=1, show_default=True,
               help="'Today' window for the summary.")
@@ -992,6 +1071,17 @@ def intel_summary(days: int, prior_days: int, fmt: str):
         console.print(daily_summary.render_bluesky(payload))
     else:
         console.print(daily_summary.render_text(payload))
+
+
+def _ledger_recurring(settings) -> list[dict]:
+    """Recurring concepts from the intel concept ledger (empty list if none)."""
+    from .intel import concept_ledger
+    try:
+        ledger = concept_ledger.load_ledger(settings.data_dir / "intel_briefs")
+        return concept_ledger.recurring(ledger, min_times=2)
+    except OSError as exc:  # the email must never fail over the ledger
+        console.print(f"[yellow]ledger unavailable: {exc}[/]")
+        return []
 
 
 @cli.command("intel-email")
@@ -1069,6 +1159,7 @@ def intel_email(days: int, no_synth: bool, max_briefs: int, dry_run: bool):
             briefs=briefs,
             summary=summary,
             inventory_total=inventory_view.count_published_posts(),
+            recurring=_ledger_recurring(settings),
             elapsed_seconds=elapsed,
         )
         console.print(Panel(
@@ -1378,6 +1469,8 @@ def backfill_digests(since: str, until: str, overwrite: bool):
 
 if __name__ == "__main__":
     cli()
+
+
 @cli.command("share-qday-clock")
 @click.option("--clock-url", default="https://icqubit.com/data/clock_state.json", show_default=True,
               help="Signed capability-clock artifact.")

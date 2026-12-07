@@ -1849,6 +1849,86 @@ Two further defects surfaced while diagnosing:
 
 ---
 
+## Intel Concept Ledger — briefs that accumulate (v1.9.3 — December 6, 2026)
+
+Follows the Dec 6 archive review (`subvurs/commercialization/ARCHIVE_THROUGHLINES_20261206.md`).
+
+### Finding
+- 305 briefs delivered Jun–Dec 2026 carried 304 distinct product names.
+  TF-IDF clustering of their bodies (scikit-learn, average linkage,
+  cosine 0.30) collapsed them to ~240 concepts; 9 had been re-derived
+  three or more times under new names (drug-reaction pathway prediction,
+  GPS-independent quantum navigation, Kerr-parametric photonic
+  annealers, NV magnetometry for semiconductor fabs, free-space QKD
+  under turbulence, magic-state factories as a service, …).
+- The synth prompt suppressed exactly that signal: "AVOID re-using the
+  entry_ids listed under Recently Cited … Recurring hub IDs produce
+  echo-chamber output." A concept the evidence kept pointing at was
+  treated as noise and renamed, so nothing accumulated.
+
+### Change
+- New `quantum_curator/intel/concept_ledger.py`: deterministic, pure-Python
+  (no numpy/scikit-learn — the K11 daily unit runs it) TF-IDF cosine
+  matcher over product_name + combination_insight + value_proposition +
+  technical_approach + target_market. Ledger at
+  `data/intel_briefs/intel_concept_ledger.json`; rendered table at
+  `data/intel_briefs/RECURRING_SIGNALS.md`. Derivable state: `rebuild_from_briefs`
+  replays the brief files chronologically.
+- Calibration (documented in the module docstring): unigram TF-IDF,
+  English stop list, no min_df, threshold 0.35. Sequential replay of the
+  305 briefs → 262 distinct / 34 recurring / 8 seen ≥3 (max cluster 4).
+  Two rejected variants are recorded with their failure modes (bigrams
+  → 0 recurrences; any min_df over corpus+candidate → scores depend on
+  corpus size, 0.29 vs 0.98 for the same pair).
+- `synthesizer.deliver()` records every concept; a recurrence still gets
+  its own brief (the evidence is new) plus a `## Recurrence` section
+  naming the earlier deliveries, and the table is rewritten.
+- Prompt: new "Known Recurring Concepts" block; the suppression rule is
+  replaced by "Recurrence is a SIGNAL, not a fault" with an optional
+  `extends_concept` field; the fresh-pairing rule now applies only to
+  genuinely new concepts.
+- `quantum-curator intel-ledger [--rebuild] [--threshold] [--min-times]`
+  shows or rebuilds the ledger. The intel email gains a "Recurring
+  Signals" table (`emailer.build_html(recurring=...)`).
+- Tests: `tests/test_intel_ledger.py` (12) — recurrence vs new, small-corpus
+  guard, deliver stamping, rebuild round-trip, prompt wiring, emailer
+  section, corrupt-ledger load. Suite 177/177.
+
+### Monthly throughline reader (same release)
+- New `quantum_curator/intel/throughlines.py` + `quantum-curator throughlines
+  [--days 35] [--max-items-per-chunk 150] [--email] [--dry-run] [--limit]`:
+  reads every published post of the last N days in topic chunks (one LLM
+  "read" per ≤150 items, sized for the K11 local model's prefill), then one
+  synthesis over the chunk reports + the **previous month's synthesis** +
+  the concept ledger's recurring table, so months accumulate. Output
+  `data/throughlines/<run-date>/{reads/, SYNTHESIS.md, MANIFEST.json,
+  items.jsonl}` and `data/throughlines/LATEST.md`; synthesis emailed to
+  SMTP_EMAIL. Failed chunk reads are written as such and listed in the
+  manifest; the run continues; exit code 1 if anything failed.
+- Deployed OUTSIDE the daily unit: `deploy/curator/quantum-throughlines.timer`
+  (1st of month, 13:00 America/Chicago, Persistent) → `quantum-throughlines.service`
+  → `run_throughlines_monthly.sh`, which waits (≤4 h) while the daily run or
+  a backfill curate is active, then runs under `nice`/`ionice`. No `git pull`
+  in the monthly script: it runs the code the daily unit already checked out.
+  Deliberately no `Conflicts=` on the daily unit (symmetric; would stop a
+  late daily run).
+- Honest limits: under `LLM_BACKEND=router` the reader is local gpt-oss with
+  the router's capped cloud escalation — weaker than the Claude agents that
+  produced the Dec 6 review; outputs are lead lists with ids. A ~1000-item
+  month is 7–8 reads + 1 synthesis. Tests: `tests/test_intel_throughlines.py`
+  (8). Suite 193 passed, 1 skipped.
+
+### Not changed (next)
+- The synthesizer's history side is still the frozen 1,216-entry 2025
+  inventory; the 4,659 curated posts enter only as "today's" seeds. Cross-
+  archive throughlines therefore cannot be found by the synthesizer by
+  design. Proposed: a bounded, evidence-weighted sample of the curated
+  archive (e.g. hardware-class items of the last 180 days) in the history
+  block, with synthetic IDs routed through the existing seed→UUID map.
+- K11 deployment: run `quantum-curator intel-ledger --rebuild` once after
+  pulling so the existing 305 briefs seed the ledger before the next
+  daily run.
+
 ## Sources, Archive, Digest Format, Bluesky Readability (v1.9.0 — December 5, 2026)
 
 Follows the Dec 5 process audit (`subvurs/commercialization/CURATOR_PROCESS_AUDIT_20261205.txt`).

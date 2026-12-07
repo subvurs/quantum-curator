@@ -54,6 +54,7 @@ from ..config import get_settings
 from ..llm_client import llm_complete
 from . import inventory_view
 from .brief_history import recent_brief_citations
+from . import concept_ledger
 
 
 logger = logging.getLogger(__name__)
@@ -102,6 +103,9 @@ SYNTH_PROMPT = """\
 ## Recently Cited Entry IDs (last {lookback_days} days)
 {recent_cites}
 
+## Known Recurring Concepts (ledger — concepts already derived 2+ times)
+{known_concepts}
+
 # Task
 Identify 1-{max_briefs} combinations of 2 or more discoveries from the \
 inventory above that together enable a specific commercial product, \
@@ -121,9 +125,14 @@ Rules:
   inventory (i.e., not from today's new entries), unless the combination \
   is genuinely impossible without two same-day entries. Pure today×today \
   combinations are acceptable but should be the exception, not the rule.
-- AVOID re-using the entry_ids listed under "Recently Cited" above unless \
-  no plausible alternative exists. Recurring hub IDs produce echo-chamber \
-  output. Reach further into the historical inventory for fresher pairings.
+- Recurrence is a SIGNAL, not a fault. If today's evidence strengthens one \
+  of the "Known Recurring Concepts" above, say so explicitly: set \
+  "extends_concept" to that ledger id and put the NEW evidence (which new \
+  entry_ids, what they change) in "combination_insight". Do not rename a \
+  known concept to make it look new.
+- For genuinely NEW concepts, avoid re-using the "Recently Cited" entry_ids \
+  unless no plausible alternative exists — reach further into the \
+  historical inventory for fresher pairings.
 - No generic outputs ("quantum computing will improve X")
 - No concepts achievable by a single entry alone
 - Self-assess confidence 0.0-1.0 honestly. Use 0.4-0.6 for "plausible but \
@@ -148,6 +157,7 @@ Return a JSON array of objects:
     "risk_factors": ["list of 2-3 risks"],
     "first_three_steps": ["step 1", "step 2", "step 3"],
     "estimated_timeline": "X months / years",
+    "extends_concept": "ledger id from Known Recurring Concepts, or null",
     "confidence": 0.0-1.0
   }}
 ]
@@ -356,6 +366,9 @@ def synthesize(
     else:
         recent_cites_text = "(none — first run or no recent briefs)"
 
+    ledger = concept_ledger.load_ledger(briefs_dir)
+    known_concepts_text = concept_ledger.prompt_block(ledger)
+
     history_count = sum(1 for e in inventory if e.get("entry_id") not in today_ids)
     prompt = SYNTH_PROMPT.format(
         todays_entries=todays_text,
@@ -363,6 +376,7 @@ def synthesize(
         history_context=history_text,
         history_count=history_count,
         recent_cites=recent_cites_text,
+        known_concepts=known_concepts_text,
         lookback_days=lookback_days,
         max_briefs=max_briefs,
     )
@@ -433,6 +447,10 @@ def _format_brief(concept: dict) -> str:
         "",
         f"**Generated**: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
         f"**Confidence**: {concept.get('confidence', 'N/A')}",
+    ]
+    if concept.get("extends_concept"):
+        lines.append(f"**Extends known concept**: `{concept['extends_concept']}`")
+    lines += [
         "",
         "## Discoveries Combined",
         f"Entry IDs: {concept.get('entry_ids_combined', [])}",
@@ -499,13 +517,28 @@ def deliver(
     briefs_dir.mkdir(parents=True, exist_ok=True)
 
     now_iso = datetime.now(timezone.utc).isoformat()
+    today = now_iso[:10]
+    ledger = concept_ledger.load_ledger(briefs_dir)
+    recurrences = 0
     written: list[Path] = []
     for concept in concepts:
         name = (concept.get("product_name") or "concept").lower()
         safe_name = "".join(c if c.isalnum() or c in "-_" else "_" for c in name)
         ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M")
         path = briefs_dir / f"{ts}_{safe_name}.md"
-        path.write_text(_format_brief(concept))
+        body = _format_brief(concept)
+
+        # Concept ledger: is this a restatement of something already
+        # delivered? Deterministic text match (no LLM). A recurrence is
+        # still written as its own brief (the evidence is new) but is
+        # stamped as such and counted — accumulation is the point.
+        result = concept_ledger.record(
+            ledger, concept, brief_file=path.name, seen_on=today
+        )
+        if result["status"] == "recurrence":
+            recurrences += 1
+            body += concept_ledger.recurrence_note(result)
+        path.write_text(body)
         written.append(path)
 
         # Stamp first_brief_at on every cited entry that hasn't been
@@ -531,6 +564,16 @@ def deliver(
                     inventory_view.mark_curated_seed_first_brief_at(uuid, now_iso)
                 continue
             inventory_view.mark_first_brief_at(eid_int, now_iso)
+
+    try:
+        concept_ledger.save_ledger(ledger, briefs_dir)
+        (briefs_dir / concept_ledger.RECURRING_FILENAME).write_text(
+            concept_ledger.render_recurring_markdown(ledger)
+        )
+    except OSError as exc:  # ledger is derivable state; never fail delivery over it
+        print(f"[intel.deliver] could not persist concept ledger: {exc}")
+    if recurrences:
+        logger.info("Concept ledger: %d of %d delivered concepts are recurrences", recurrences, len(written))
 
     return written
 

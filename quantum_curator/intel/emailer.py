@@ -166,6 +166,40 @@ def _briefs_section(briefs: list[Path]) -> str:
     )
 
 
+def _recurring_section(recurring: list[dict] | None) -> str:
+    """Concepts the synthesizer has re-derived 2+ times (concept ledger)."""
+    if not recurring:
+        return ""
+    rows = ""
+    for c in recurring[:10]:
+        aliases = "; ".join(c.get("aliases", [])[:3])
+        rows += (
+            '<tr>'
+            f'<td style="padding: 6px 10px; color: #06b6d4; font-weight: 700; text-align: right;">{c.get("times_seen", 1)}x</td>'
+            f'<td style="padding: 6px 10px; color: #e2e8f0;">{c.get("canonical_name", c.get("id", ""))}'
+            + (f'<br><span style="color: #64748b; font-size: 11px;">also: {aliases}</span>' if aliases else "")
+            + "</td>"
+            f'<td style="padding: 6px 10px; color: #94a3b8; font-size: 12px; white-space: nowrap;">'
+            f'{c.get("first_seen", "")} → {c.get("last_seen", "")}</td>'
+            f'<td style="padding: 6px 10px; color: #94a3b8; text-align: right;">{len(c.get("entry_ids", []))}</td>'
+            "</tr>"
+        )
+    return (
+        '<div style="margin-top: 24px;">'
+        '<h2 style="color: #06b6d4; font-size: 16px; margin-bottom: 4px;">Recurring Signals</h2>'
+        '<p style="color: #94a3b8; font-size: 12px; margin: 0 0 8px;">Concepts the synthesizer has '
+        "re-derived independently on separate days. Repeated derivation from new evidence is the "
+        "accumulation signal a single brief cannot carry.</p>"
+        '<table style="width: 100%; border-collapse: collapse; font-size: 13px;">'
+        '<thead><tr>'
+        '<th style="text-align: right; padding: 6px 10px; color: #94a3b8; border-bottom: 2px solid #334155;">Seen</th>'
+        '<th style="text-align: left; padding: 6px 10px; color: #94a3b8; border-bottom: 2px solid #334155;">Concept</th>'
+        '<th style="text-align: left; padding: 6px 10px; color: #94a3b8; border-bottom: 2px solid #334155;">Span</th>'
+        '<th style="text-align: right; padding: 6px 10px; color: #94a3b8; border-bottom: 2px solid #334155;">Citations</th>'
+        f"</tr></thead><tbody>{rows}</tbody></table></div>"
+    )
+
+
 def build_html(
     *,
     new_entries: list[dict],
@@ -173,6 +207,7 @@ def build_html(
     summary: dict | None,
     inventory_total: int,
     elapsed_seconds: float | None = None,
+    recurring: list[dict] | None = None,
 ) -> str:
     today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
     n_entries = len(new_entries)
@@ -208,6 +243,7 @@ def build_html(
         + _summary_html_block(summary)
         + _entries_table(new_entries)
         + _briefs_section(briefs)
+        + _recurring_section(recurring)
         + '<div style="margin-top: 30px; padding-top: 16px; border-top: 1px solid #334155; '
         'text-align: center; color: #475569; font-size: 12px;">'
         "Quantum Intel &middot; Daily report &middot; Subvurs Research"
