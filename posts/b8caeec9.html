@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolving Spectral Gaps of the Frustrated Spin-1/2 $J_1$-$J_2$ Chain via Dual Spin-Sector Variational Quantum Eigensolver | Quantum Crier</title>
+    <meta name="description" content="Finding excited states and resolving spectral gaps in frustrated quantum spin systems using Variational Quantum Eigensolvers is complicated by state-ordering in">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Resolving Spectral Gaps of the Frustrated Spin-1/2 $J_1$-$J_2$ Chain via Dual Spin-Sector Variational Quantum Eigensolver">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 09, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/algorithms.html" class="topic-tag topic-algorithms">algorithms</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+        </div>
+        <h1>Resolving Spectral Gaps of the Frustrated Spin-1/2 $J_1$-$J_2$ Chain via Dual Spin-Sector Variational Quantum Eigensolver</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Condensed Matter</strong></span>
+            <span class="date">October 07, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article demonstrates a practical way to overcome the long‑standing “state‑ordering” problem that has hampered VQE studies of excited states in frustrated spin chains, by splitting the search into two magnetization sectors and analytically mapping the lowest triplet back into the singlet sector without extra qubits. The dual‑spin‑sector VQE not only reproduces subtle phenomena such as the Berezinskii‑Kosterlitz‑Thouless transition and Majumdar‑Ghosh dimer degeneracy on hardware‑scale circuits (up to 16 qubits), but also shows that modest circuit depth combined with overparameterisation can keep energy errors below one percent even in strongly correlated regimes. By providing a shallow, ancilla‑free protocol for reliable gap estimation, the work paves the way for near‑term quantum processors to tackle spectral properties of more complex many‑body models relevant to materials science and quantum simulation.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>Finding excited states and resolving spectral gaps in frustrated quantum spin systems using Variational Quantum Eigensolvers is complicated by state-ordering inversions. In the frustrated spin-1/2 $J_1$-$J_2$ Heisenberg chain, standard single-sector variational quantum deflation collapses onto intermediate triplet excitation, preventing the isolation of excited singlets and the singlet-singlet gap. To resolve these gaps, a Dual Spin-Sector Variational Quantum Eigensolver framework is introduced for near-term quantum architectures. By partitioning the search across magnetization sectors $S^z=0$ and $S^z=1$, the lowest triplet is resolved as an unconstrained ground state in $S^z=1$ with zero deflation penalty. Leveraging exact global spin-rotation symmetry, this state is mapped analytically into $S^z=0$ without ancilla overhead, unlocking dual deflation via shallow compute-uncompute circuits. Tracking both singlet-triplet and singlet-singlet gaps across coupling ratios $J_2/J_1$ from $0$ to $1$ for chains up to $16$ qubits faithfully captures all critical phenomena: the continuous Berezinskii-Kosterlitz-Thouless transition, exact Majumdar-Ghosh dimer degeneracy, level-ordering inversion in the gapless liquid phase, and incommensurate spiral excitations. Circuit depth scaling up to twenty layers provides an overparameterization mechanism overcoming classical local minima in strongly frustrated regimes, reducing relative energy errors below $1\%$ and elevating state fidelities above $97\%$ on $16$ qubits. Projective measurement sampling demonstrates resilience against shot noise, providing a practical blueprint for exploring frustrated quantum magnetism on near-term quantum devices.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2610.10454v3" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Condensed Matter &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Resolving%20Spectral%20Gaps%20of%20the%20Frustrated%20Spin-1/2%20%24J_1%24-%24J_2%24%20Chain%20via%20Dual%20Spin-Sector%20Variational%20Quantum%20Eigensolver&url=https://quantumcrier.com/posts/b8caeec9.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/b8caeec9.html&title=Resolving%20Spectral%20Gaps%20of%20the%20Frustrated%20Spin-1/2%20%24J_1%24-%24J_2%24%20Chain%20via%20Dual%20Spin-Sector%20Variational%20Quantum%20Eigensolver" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes | Quantum Crier</title>
+    <meta name="description" content="The integration of post-quantum cryptography into secure communication protocols increases handshake-message sizes and computational demand, but its impact on l">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 09, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/cryptography.html" class="topic-tag topic-cryptography">cryptography</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+        </div>
+        <h1>Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv CS (cs.CR, cs.ET)</strong></span>
+            <span class="date">December 08, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article matters because it provides the first transport‑aware models that can predict exactly when post‑quantum certificate sizes will cause a measurable latency jump in TLS 1.3 and QUIC handshakes, giving network engineers a quantitative tool for sizing MTUs, initial congestion windows, and client flight packets before deployment. By confirming the predictions on a large testbed, the work bridges the gap between cryptographic research—where PQ key‑exchange schemes are rapidly being standardized—and real‑world performance engineering, showing that modest certificate compression or session resumption can recover an entire round‑trip time. The findings dovetail with ongoing IETF efforts to roll out post‑quantum TLS and QUIC, highlighting that transport dynamics, not just computational cost, will dominate latency in the near‑term rollout. However, the models lose accuracy beyond the first burst of packets, so further work is needed to capture later‑stage congestion effects.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>The integration of post-quantum cryptography into secure communication protocols increases handshake-message sizes and computational demand, but its impact on latency depends on the underlying transport mechanisms. This study develops and experimentally evaluates implementation-aware models for predicting transport-induced latency thresholds in Transport Layer Security (TLS)~1.3 and QUIC handshakes. Using a controlled testbed, we combine 343,800 baseline connection attempts with certificate-size sweeps and transmission-capacity interventions. Quantitative predictions are established before the corresponding timing measurements. For TLS, a model accounting for OpenSSL write boundaries and Transmission Control Protocol (TCP) segment occupancy accurately locates the first latency transition across four combinations of maximum transmission unit and initial congestion window. For QUIC, a calibrated first-burst model predicts a threshold displacement of 3,529 certificate bytes when the initial client flight increases from 2,440 to 3,660 bytes. Experimental results confirm a reduction of approximately one round-trip time at all five pre-specified discriminating certificate sizes, although the subsequent-round approximation fails in both evaluated QUIC families. Complementary experiments demonstrate that session resumption and certificate compression yield substantial latency benefits when they change the transmission regime, while computational bottlenecks and connection failures may persist under concurrent load. These findings establish an experimentally validated methodology for predicting transport-induced latency thresholds and assessing their operational implications for post-quantum secure communication systems.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.12600v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv CS (cs.CR, cs.ET) &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Predicting%20transport-induced%20latency%20thresholds%20in%20post-quantum%20TLS%201.3%20and%20QUIC%20handshakes&url=https://quantumcrier.com/posts/002b46f2.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/002b46f2.html&title=Predicting%20transport-induced%20latency%20thresholds%20in%20post-quantum%20TLS%201.3%20and%20QUIC%20handshakes" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
