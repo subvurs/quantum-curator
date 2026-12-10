@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond Hard-Core Pseudomodes: Unary Qudit Encoding for Gate-Model Quantum Simulation of Ohmic Non-Markovian Dynamics | Quantum Crier</title>
+    <meta name="description" content="Non-Markovian open quantum dynamics with algebraic bath correlations poses two coupled challenges for gate-model quantum simulation: the slow $1/t^2$ decay of a">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Beyond Hard-Core Pseudomodes: Unary Qudit Encoding for Gate-Model Quantum Simulation of Ohmic Non-Markovian Dynamics">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 10, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/simulation.html" class="topic-tag topic-simulation">simulation</a>
+            
+        </div>
+        <h1>Beyond Hard-Core Pseudomodes: Unary Qudit Encoding for Gate-Model Quantum Simulation of Ohmic Non-Markovian Dynamics</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 09, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article tackles a long‑standing bottleneck in gate‑model simulations of non‑Markovian environments by replacing the conventional one‑qubit‑per‑mode encoding with a unary qudit register, dramatically reducing truncation errors for Ohmic spin‑boson dynamics while keeping the qubit count modest. By integrating the Ding–Li–Lin ancilla‑reset collision model and a scalable multi‑controlled‑rotation compiler, the authors demonstrate that a four‑level pseudomode can cut the hard‑core error from 0.068 to below 0.005, showing that more accurate open‑system simulations are now within reach of near‑term devices. The work builds on recent advances in bosonic encodings and collision‑model dilations, suggesting practical pathways for studying realistic dissipative processes without prohibitive hardware overhead.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>Non-Markovian open quantum dynamics with algebraic bath correlations poses two coupled challenges for gate-model quantum simulation: the slow $1/t^2$ decay of an Ohmic correlation function forces a finite pseudomode expansion to contain a low-frequency, significantly displaced mode, and the standard hard-core (one-qubit-per-mode) boson encoding fails precisely in that regime. We introduce a multi-level pseudomode encoding scheme that each truncated bosonic mode is stored in a thermometer (unary) qubit register, and we combine it with the Ding--Li--Lin ancilla-reset collision model. Because the D-L-L dilation only refers to the mode Hilbert space through the Hamiltonian and Lindblad operators, the extension is exact at the level of the dilated generator. The nontrivial step is a multi-controlled-rotation compiler that replaces an exponential Pauli expansion by $O(N^2M^2)$ structured gates. For the Ohmic spin-boson model at zero temperature with $α=1$, a four-level ($M=3$) pseudomode removes the hard-core error of $0.068$ in $\sz$ down to a truncation-convergence residual below $0.005$, while the quantum encoding error (D-L-L \&amp; Trotter) remains at $\sim10^{-3}$ level. At fixed 16-qubit cost, an $N=6,M=2$ configuration halves the bath correlation function (BCF) fitting error of $N=4,M=3$ configuration and shrinks the maximum deviation over $0\le t\le 2$ from $0.068$ to $0.027$, with a smaller transpiled CNOT count. As a numerically exact reference, we report a time-evolving matrix product operator (TEMPO) solution with tabulated $\dt$, bond-dimension and trace-deviation convergence. We show explicitly that hierarchical equations of motion (HEOM) hierarchy depth scan does \emph{not} converge for this algebraic bath. The error budget identifies the finite-mode BCF fit, not the quantum encoding, as the accuracy bottleneck.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.14560v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Beyond%20Hard-Core%20Pseudomodes%3A%20Unary%20Qudit%20Encoding%20for%20Gate-Model%20Quantum%20Simulation%20of%20Ohmic%20Non-Markovian%20Dynamics&url=https://quantumcrier.com/posts/41398f86.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/41398f86.html&title=Beyond%20Hard-Core%20Pseudomodes%3A%20Unary%20Qudit%20Encoding%20for%20Gate-Model%20Quantum%20Simulation%20of%20Ohmic%20Non-Markovian%20Dynamics" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
