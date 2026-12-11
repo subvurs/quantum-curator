@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exact Quadratic Functional Boosting for IQP Circuit Born Machines | Quantum Crier</title>
+    <meta name="description" content="Instantaneous quantum polynomial-time (IQP) circuits can be trained classically and then sampled on quantum hardware, while certain families are conjectured to ">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Exact Quadratic Functional Boosting for IQP Circuit Born Machines">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 11, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+        </div>
+        <h1>Exact Quadratic Functional Boosting for IQP Circuit Born Machines</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 10, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article shows that shallow, hardware‑native IQP circuits can be combined into a mathematically exact boosting ensemble without ever having to run the quantum device during training, because the squared MMD loss is quadratic and its residual has a closed‑form expression in terms of Pauli‑Z moments. By leveraging this dual‑MMD formulation, the authors achieve up to an 83 % reduction in total‑variation distance on 20‑qubit benchmarks and nearly halve the mean Hamming distance to target modes on a 54‑qubit processor—demonstrating that expressive QCBMs are attainable with only modest circuit depth. The result bridges a gap between provable classical hardness of IQP sampling and practical near‑term quantum generative modeling, though its advantage hinges on accurate moment estimation and may diminish as noise scales on larger devices.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>Instantaneous quantum polynomial-time (IQP) circuits can be trained classically and then sampled on quantum hardware, while certain families are conjectured to be classically hard to sample. Shallow IQP circuits with hardware-native connectivity are therefore practical quantum circuit Born machines (QCBMs) for near-term processors, although a single shallow circuit often fails to model complex distributions. Ensembles of shallow circuits add expressivity without adding depth, but first-order Frank-Wolfe boosting is degenerate for the squared maximum mean discrepancy (MMD), since its linear minimization oracle is solved by a point mass. Here we show that the residual objective for a prescribed mixing weight has a closed form, because the squared MMD is exactly quadratic in distribution space. The resulting dual-MMD loss balances attraction to the data, repulsion from the current ensemble and a self-energy term that penalizes point-mass solutions. For IQP-QCBMs, every term reduces to classically estimable Pauli-Z moments, so training never samples the quantum circuit. On 20-qubit benchmarks, fully corrective ensembles of sparse shallow IQP-QCBMs reduce the exact total variation distance by up to 83% relative to compute-matched single-circuit baselines. On a 54-qubit quantum processor, the fully corrective ensemble keeps balanced mode coverage and nearly halves the mean Hamming distance to the nearest target mode relative to its first component. The residual objective is exact for any kernel, and classical training extends to any shift-invariant kernel and any circuit whose Pauli-Z moments can be estimated classically.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.17060v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Exact%20Quadratic%20Functional%20Boosting%20for%20IQP%20Circuit%20Born%20Machines&url=https://quantumcrier.com/posts/1e620bb2.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/1e620bb2.html&title=Exact%20Quadratic%20Functional%20Boosting%20for%20IQP%20Circuit%20Born%20Machines" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
