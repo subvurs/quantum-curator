@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Removing the Last Trusted Server: Self-Hosted VPNs with Live Post-Quantum Rekeying Through NATs | Quantum Crier</title>
+    <meta name="description" content="VPNs are among the most widely used privacy tools, yet they move trust rather than remove it: a commercial provider sees its customers&#39; destinations and identit">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Removing the Last Trusted Server: Self-Hosted VPNs with Live Post-Quantum Rekeying Through NATs">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 14, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/cryptography.html" class="topic-tag topic-cryptography">cryptography</a>
+            
+            <a href="/topics/industry.html" class="topic-tag topic-industry">industry</a>
+            
+        </div>
+        <h1>Removing the Last Trusted Server: Self-Hosted VPNs with Live Post-Quantum Rekeying Through NATs</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv CS (cs.CR, cs.ET)</strong></span>
+            <span class="date">December 11, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article demonstrates a fully self‑hosted VPN that eliminates any third‑party coordination server while continuously rekeying with a hybrid post‑quantum (ML‑KEM‑768) and classic X25519 exchange, showing that strong quantum‑resistant security can be baked directly into existing WireGuard tunnels. By pairing devices through a tiny encrypted file and handling NAT traversal without external relays, the work pushes zero‑trust networking forward and offers a practical path for privacy‑conscious users to future‑proof their personal connections. The prototype’s modest CPU cost (≈0.5 ms) and small bandwidth overhead make it viable today, though widespread adoption will depend on broader platform support and integration into mainstream VPN clients.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>VPNs are among the most widely used privacy tools, yet they move trust rather than remove it: a commercial provider sees its customers&#39; destinations and identity, and mesh VPNs depend on a coordination server that registers every device, distributes its keys and learns its addresses and online times. Providers now add post-quantum key exchange against &#34;harvest now, decrypt later&#34;, but the trust model stays. We present PQP2P, a personal VPN between a user&#39;s own devices that needs no account, provider or coordination server. Two devices pair once through a 558-byte encrypted file on any untrusted web space, or a pasted code; the pairing transcript yields the first pre-shared key. The devices then traverse NATs on one UDP port, fall back to the user&#39;s own relay only when no direct path exists, and run unmodified WireGuard whose pre-shared key is replaced every two minutes by a hybrid ML-KEM-768/X25519 exchange in the tunnel&#39;s own socket, so the post-quantum exchange follows hole-punched and relayed paths alike. The tunnel starts only after the first exchange and fails closed when the key stops refreshing. A commit-reveal safety number bounds a man-in-the-middle&#39;s success to $10^{-6}$, opt-in remembered devices reconnect without codes, and the user&#39;s own server can be the exit, with IPv6 and (except on macOS) DNS leak protection. We evaluate PQP2P in a NAT laboratory, on six platforms and on real devices and networks, measure its costs (0.5 ms of CPU and 2.6 kB per rekeying), and report a NAT failure mode in which the order of the first probes decides whether a direct path exists.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.18453v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv CS (cs.CR, cs.ET) &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Removing%20the%20Last%20Trusted%20Server%3A%20Self-Hosted%20VPNs%20with%20Live%20Post-Quantum%20Rekeying%20Through%20NATs&url=https://quantumcrier.com/posts/8c5d5316.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/8c5d5316.html&title=Removing%20the%20Last%20Trusted%20Server%3A%20Self-Hosted%20VPNs%20with%20Live%20Post-Quantum%20Rekeying%20Through%20NATs" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
