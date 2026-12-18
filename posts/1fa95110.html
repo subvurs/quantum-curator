@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shift-Invert Matrix-Product-State Branch Analysis for Superconducting Quantum Processors | Quantum Crier</title>
+    <meta name="description" content="As superconducting quantum processors grow in size, modelling large (sub)systems becomes essential to device design and calibration, since residual couplings be">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Shift-Invert Matrix-Product-State Branch Analysis for Superconducting Quantum Processors">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 18, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+        </div>
+        <h1>Shift-Invert Matrix-Product-State Branch Analysis for Superconducting Quantum Processors</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 17, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article presents a new shift‑invert matrix‑product‑state branch analysis (SIMBA) that can follow individual dressed eigenstates as interactions are turned on, allowing researchers to model superconducting arrays with dozens of qubits and hundreds of couplers—sizes far beyond the reach of exact diagonalization. By accurately tracking residual ZZ shifts and delocalisation of single‑excitation states, SIMBA gives hardware engineers a practical tool for calibrating cross‑talk and improving gate fidelity on next‑generation processors. The approach builds on recent tensor‑network advances and demonstrates that even exponentially large Hilbert spaces can be tamed in the low‑excitation regime, though extending it to highly excited or strongly correlated dynamics will require further work.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>As superconducting quantum processors grow in size, modelling large (sub)systems becomes essential to device design and calibration, since residual couplings between nearby modes produce effects that models of small subsystems cannot capture. Such modelling is intrinsically challenging. The Hilbert space grows exponentially with the number of modes, which restricts exact diagonalization to small subsystems. Further, the relevant states (such as computational basis states) are excited dressed states that must often be identified with the bare states from which they originate, in a spectrum that becomes denser with system size. Here, we introduce the shift-invert matrix-product-state branch analysis (SIMBA), which tracks the dressed eigenstate from a chosen bare product state as interactions are gradually turned on. At every step, the state and energy obtained at the previous step serve as the initial state and target energy of a shift-invert calculation on matrix product states. Expressing the Floquet problem in Shirley space extends the method to driven systems. We illustrate SIMBA on two-dimensional arrays of transmon qubits connected by tunable transmon couplers. We compute all single-excitation dressed states of an array of 77 qubits and 136 couplers, with a Hilbert space of dimension $\sim10^{111}$, and identify which of them delocalize. In a $5\times5$ array, we resolve the shifts of the residual ZZ interaction induced by two excited couplers with an estimated error of at most 10 Hz. In the same array under readout drive, with a Hilbert space of dimension $\sim10^{36}$, we locate a measurement-induced transition in which the excitation of the measured qubit is transferred to two couplers. These examples illustrate the kind of information that SIMBA gives access to for devices beyond the reach of exact diagonalization.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.29320v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Shift-Invert%20Matrix-Product-State%20Branch%20Analysis%20for%20Superconducting%20Quantum%20Processors&url=https://quantumcrier.com/posts/1fa95110.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/1fa95110.html&title=Shift-Invert%20Matrix-Product-State%20Branch%20Analysis%20for%20Superconducting%20Quantum%20Processors" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

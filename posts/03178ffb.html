@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Variational Quantum Eigensolver for Electromagnetic Modes in Cold-Plasma-Filled Waveguides | Quantum Crier</title>
+    <meta name="description" content="We develop a variational quantum eigensolver (VQE) formulation for electromagnetic cutoff modes in cold, magnetized, inhomogeneous plasmas: the eigenmodes at wh">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="A Variational Quantum Eigensolver for Electromagnetic Modes in Cold-Plasma-Filled Waveguides">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 18, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/algorithms.html" class="topic-tag topic-algorithms">algorithms</a>
+            
+            <a href="/topics/simulation.html" class="topic-tag topic-simulation">simulation</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+        </div>
+        <h1>A Variational Quantum Eigensolver for Electromagnetic Modes in Cold-Plasma-Filled Waveguides</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 16, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article shows that a variational quantum eigensolver can be adapted to solve the notoriously nonlinear eigenvalue problem of electromagnetic cutoff modes in cold‑plasma waveguides, extending VQE beyond chemistry and solid‑state models into plasma physics. By achieving sub‑ppm agreement with classical benchmarks in noiseless simulations, it demonstrates that quantum hardware could eventually provide rapid, high‑precision design tools for plasma‑based communication or sensing devices where conventional solvers struggle with complex dielectric tensors. The work remains proof‑of‑principle, however, as the impact of finite shots, noise and scaling on real quantum processors still needs to be quantified.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>We develop a variational quantum eigensolver (VQE) formulation for electromagnetic cutoff modes in cold, magnetized, inhomogeneous plasmas: the eigenmodes at which the propagation constant along the guide vanishes, marking the transition from propagating to evanescent waves. For ordinary (O) modes the electron density enters as a position-diagonal potential. For extraordinary (X) modes we keep the full inverse transverse dielectric tensor, derive the boundary condition at a conducting wall, and obtain a Hermitian operator whose frequency-dependent coefficients make the eigenproblem nonlinear. Because the X-mode operator depends on the frequency being sought, we guess a frequency, compute the corresponding eigenvalue with VQE, and repeatedly halve an interval known to contain the solution until the eigenvalue and the guessed frequency agree. In noiseless statevector simulations with a Gaussian density profile, VQE frequencies match the discrete classical references to within 6x10^-4 % for the first three O and X modes. Field residuals for those modes are at most 0.93% and 0.75%, respectively, and at most 1.9% throughout the scans. The results establish the accuracy and convergence requirements of the formulation in ideal statevector simulations, while finite-shot measurement costs, hardware noise and computational resource scaling remain to be assessed.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.26737v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=A%20Variational%20Quantum%20Eigensolver%20for%20Electromagnetic%20Modes%20in%20Cold-Plasma-Filled%20Waveguides&url=https://quantumcrier.com/posts/03178ffb.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/03178ffb.html&title=A%20Variational%20Quantum%20Eigensolver%20for%20Electromagnetic%20Modes%20in%20Cold-Plasma-Filled%20Waveguides" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

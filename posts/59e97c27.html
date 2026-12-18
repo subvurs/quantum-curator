@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assumption Cut Sets for Hybrid Cryptography: Common Causes Inside the Post-Quantum Standards | Quantum Crier</title>
+    <meta name="description" content="Hybrid constructions are usually described as secure &#34;if any component is&#34;. That reading assumes the components fail independently. Inside the standards they do">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Assumption Cut Sets for Hybrid Cryptography: Common Causes Inside the Post-Quantum Standards">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 18, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/cryptography.html" class="topic-tag topic-cryptography">cryptography</a>
+            
+        </div>
+        <h1>Assumption Cut Sets for Hybrid Cryptography: Common Causes Inside the Post-Quantum Standards</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>IACR ePrint</strong></span>
+            <span class="date">December 13, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article exposes a hidden fragility in many post‑quantum hybrid schemes by showing that the “secure if any component is” promise often collapses when cryptographic primitives share underlying assumptions such as SHA‑2 or Keccak. By formalising assumption cut sets and providing a method to enumerate minimal failure combinations, the authors give standards bodies and implementers a concrete tool for auditing real‑world deployments where libraries, entropy sources, or common hash functions become single points of compromise. The work bridges a gap between abstract security reductions and practical risk assessment, helping the community move from optimistic composability claims toward verifiable, resilient hybrid constructions as quantum‑resistant standards mature.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>Hybrid constructions are usually described as secure &#34;if any component is&#34;. That reading assumes the components fail independently. Inside the standards they do not. SHA-2 sits inside Ed25519 and SLH-DSA-SHA2. Keccak sits inside ML-DSA, SLH-DSA-SHAKE, ML-KEM, HQC and the SHA3-256 combiners of X-Wing and the composite KEMs. A deployment adds more shared parts: one library behind both halves, and one entropy source behind every key. We describe a method to make these dependencies explicit and checkable. Atoms name failures of assumptions, implementations or operational conditions; a refinement order says which failure grants which; a construction is a monotone formula over atoms; its minimal cut sets are the smallest sets of failures after which its security argument no longer covers it. A soundness lemma, the Boolean shadow, states what such a table certifies and on which obligations it rests: it turns a reduction bound into the formula whose cut sets it covers, so a table can be checke</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://eprint.iacr.org/2026/3352" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at IACR ePrint &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Assumption%20Cut%20Sets%20for%20Hybrid%20Cryptography%3A%20Common%20Causes%20Inside%20the%20Post-Quantum%20Standards&url=https://quantumcrier.com/posts/59e97c27.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/59e97c27.html&title=Assumption%20Cut%20Sets%20for%20Hybrid%20Cryptography%3A%20Common%20Causes%20Inside%20the%20Post-Quantum%20Standards" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
