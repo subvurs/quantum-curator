@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>On the complexity of random circuit sampling under general single-qubit noise | Quantum Crier</title>
+    <meta name="description" content="How much noise is sufficient to make random circuit sampling classically tractable? It has long been known that under depolarizing noise, the output of a suffic">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="On the complexity of random circuit sampling under general single-qubit noise">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 22, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+        </div>
+        <h1>On the complexity of random circuit sampling under general single-qubit noise</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 21, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article shows that the presumed hardness of random‑circuit sampling can collapse even under non‑depolarising single‑qubit noise, pinpointing precise thresholds where classical algorithms regain polynomial‑time access to the output distribution. By linking the dissipation and bias parameters to circuit depth on 1D chains, 2D grids and random matchings, it refines the noise models that underlie recent quantum‑supremacy demonstrations and warns that biased error channels could erode their computational advantage. The results therefore push experimentalists to characterise not just overall error rates but also the unital versus non‑unital nature of noise if they want to claim a genuine quantum speedup.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>How much noise is sufficient to make random circuit sampling classically tractable? It has long been known that under depolarizing noise, the output of a sufficiently deep circuit approaches the maximally mixed state, making classical sampling trivial. This intuition breaks down for nonunital noise, which can decrease entropy and drive the output distribution far from uniform. We study circuits of $n$ qubits and polynomial depth $d$ with Haar-random gates and general single-qubit noise characterized by its dissipation $ν$ and bias $b$. We identify two complementary regimes for efficient classical sampling. For $nb^2=O(\log n)$ and $ndν\ge C\log[1/(εδ)]$, our samplers achieve total variation error at most $ε$ with probability at least $1-δ$ over the circuit. They run in polynomial time at every depth on a 1D chain and at depth $d\ge c\log[n/(εδ)]$ on a 2D grid and on independent uniform random perfect matchings. For fixed or inverse-polynomial $ε$ and $δ$, once the depth reaches this threshold, the last $O(\log n)$ layers alone suffice for this accuracy on all three architectures, even when the output distribution&#39;s distance from uniform approaches one. Under complexity-theoretic assumptions, we establish a complexity transition at $ν=Θ(1/(nd))$ when the error and failure probability are fixed and $ν=Θ(\log n/(nd))$ when both are inverse polynomial, matching the corresponding scales for depolarizing noise. At fixed noise strength, we obtain efficient sampling at every depth on a 1D chain for any nonunitary single-qubit channel. On a 2D grid and on arbitrary sequences of matchings, we give sufficient conditions for general single-qubit noise in terms of dissipation and the dependence of the final measurement on its input. For pure amplitude damping, decay probabilities of at least $0.929$ and $0.969$, respectively, suffice.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.34989v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=On%20the%20complexity%20of%20random%20circuit%20sampling%20under%20general%20single-qubit%20noise&url=https://quantumcrier.com/posts/ea0227d1.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/ea0227d1.html&title=On%20the%20complexity%20of%20random%20circuit%20sampling%20under%20general%20single-qubit%20noise" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

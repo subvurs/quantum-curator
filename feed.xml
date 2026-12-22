@@ -5,11 +5,377 @@
         <link>https://quantumcrier.com</link>
         <description>Daily curated quantum computing news and insights by Mark Eatherly</description>
         <language>en-us</language>
-        <lastBuildDate>Mon, 21 Dec 2026 13:29:45 +0000</lastBuildDate>
+        <lastBuildDate>Tue, 22 Dec 2026 12:58:08 +0000</lastBuildDate>
         <atom:link href="https://quantumcrier.com/feed.xml" rel="self" type="application/rss+xml"/>
         <managingEditor>Mark Eatherly</managingEditor>
         <webMaster>Mark Eatherly</webMaster>
 
+        
+        <item>
+            <title>IBM Silicon Spin Qubit Team Demonstrates Multi-Code QEC and Sub-ppm Repetition Codes on 18-Qubit Processor</title>
+            <link>https://quantumcrier.com/posts/fe12395f.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/fe12395f.html</guid>
+            <pubDate>Mon, 21 Dec 2026 23:32:32 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article marks a milestone for silicon‑based quantum processors by showing that multi‑round error correction can be run on an 18‑qubit chip and that distance‑9 repetition codes can reach logical error rates below one part per million. The work demonstrates the power of integrating cryogenic CMOS control with spin qubits, narrowing the performance gap between semiconductor platforms and superconducting systems that have previously led fault‑tolerance experiments. It also highlights the practical hurdles ahead—namely higher isotopic purity, faster readout, and tighter hardware‑code co‑design—to push silicon beyond the break‑even point for full surface‑code operation.</p>
+                <p>The IBM Silicon Spin Qubit Team demonstrated multi-round quantum error correction across three codes on an 18-qubit silicon processor using a cryoCMOS controller. By mitigating spin-state leakage with reset-if-leaked units, they stabilized surface-code performance and achieved sub-ppm logical error rates on distance-9 repetition codes. However, projections indicate that scaling beyond break-even will require improved isotopic purity, faster measurements, and enhanced hardware-code co-design. Source</p>
+                <p><a href="https://quantumcomputingreport.com/ibm-silicon-spin-qubit-team-demonstrates-multi-code-qec-and-sub-ppm-repetition-codes-on-18-qubit-processor/">Read original at Quantum Computing Report</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>error_correction</category>
+            
+            <category>sensing</category>
+            
+        </item>
+        
+        <item>
+            <title>Pasqal and FPT Corporation Sign Seven-Year Agreement to Deploy 140-Qubit Orion Gamma System in Vietnam</title>
+            <link>https://quantumcrier.com/posts/72cc6a61.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/72cc6a61.html</guid>
+            <pubDate>Mon, 21 Dec 2026 22:23:35 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article marks the first deployment of a 140‑qubit neutral‑atom processor outside Europe, signaling that large‑scale quantum hardware is moving into commercial service markets in Asia. By pairing Pasqal’s Orion Gamma with GPU‑accelerated classical nodes, the platform aims to offer true hybrid workloads for industrial optimization and materials simulation—areas where recent algorithmic advances have finally begun to show practical speedups on &gt;100‑qubit devices. The seven‑year partnership also illustrates a growing trend of long‑term cloud‑access agreements that could accelerate ecosystem development, though users should temper expectations until software stacks mature enough to exploit the full qubit count reliably.</p>
+                <p>Pasqal and FPT Corporation have signed a seven-year agreement to deploy Vietnam&#39;s first 100+ qubit quantum computer, the 140-qubit Orion Gamma, at the FPT AI Factory by 2027. Integrated with GPU infrastructure, the system will deliver quantum computing as a service across Asia for applications like industrial optimization and materials simulation. Source</p>
+                <p><a href="https://quantumcomputingreport.com/pasqal-and-fpt-corporation-sign-seven-year-agreement-to-deploy-140-qubit-orion-gamma-system-in-vietnam/">Read original at Quantum Computing Report</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>algorithms</category>
+            
+            <category>simulation</category>
+            
+        </item>
+        
+        <item>
+            <title>Real-time scheduling of probabilistic syndrome extraction in maximally-modular quantum networks</title>
+            <link>https://quantumcrier.com/posts/beca14aa.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/beca14aa.html</guid>
+            <pubDate>Mon, 21 Dec 2026 18:48:48 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article tackles a key bottleneck for modular quantum processors by turning the notoriously hard task of synchronising probabilistic inter‑module entanglement into a tractable scheduling problem, using strong hypergraph‑colouring and adaptive heuristics to keep qLDPC syndrome extraction flowing in real time. By demonstrating that dynamic cut‑off strategies can markedly improve logical error rates for surface, hyperbolic and bicycle codes under realistic trapped‑ion noise, the work bridges the gap between theoretical high‑rate LDPC codes and the hardware constraints of photon‑mediated links. The results suggest that scalable fault tolerance in modular networks may be achievable without dramatically over‑provisioning entanglement resources, though performance still hinges on the underlying Bell‑pair generation rates and local gate fidelities.</p>
+                <p>Maximally-modular quantum architectures, in which each module hosts a minimal number of physical qubits, are a promising route towards scalable fault-tolerant quantum computation, and naturally provide the non-local connectivity required by high-rate quantum low-density parity-check (qLDPC) codes. However, inter-module stabiliser measurements mediated by photons rely on probabilistic heralded entanglement generation, complicating the synchronisation of quantum error-correction (QEC) cycles. To address this, we introduce a multi-level framework for scheduling the syndrome extraction of qLDPC codes in such architectures. At the circuit level, we formulate the partitioning of stabiliser measurements into parallel executable subsets as a strong hypergraph-colouring problem. Within each subset, heralded entanglement-generation trials are parallelised subject to hardware constraints, and successfully generated Bell pairs are fused to perform Shor-style syndrome extraction. We then compare four heuristic strategies for deciding when to switch between subsets, ranging from fixed cut-off times to adaptive rules that use real-time information about previous yields and unsuccessful checks. We evaluate the framework for rotated surface, hyperbolic surface, and bivariate bicycle codes using a circuit-level noise model motivated by trapped-ion architectures based upon cavity-enhanced heralded entanglement generation. We find that the best strategy depends on how long the local operations used to measure each check take. When these operations are fast, measuring the same check several times within a subset is most strongly associated with higher logical error rates, whereas when they are slow, longer rounds are. These results inform the co-design of hardware, codes, and schedulers for distributed QEC.</p>
+                <p><a href="https://arxiv.org/abs/2612.35472v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>algorithms</category>
+            
+            <category>sensing</category>
+            
+            <category>policy</category>
+            
+        </item>
+        
+        <item>
+            <title>Approximate quantum Fourier transform with linear gate complexity</title>
+            <link>https://quantumcrier.com/posts/1333b674.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/1333b674.html</guid>
+            <pubDate>Mon, 21 Dec 2026 18:34:14 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article settles a long‑standing open question by showing that an $n$‑qubit quantum Fourier transform can be approximated to inverse‑polynomial precision with only Θ($n$) elementary gates, matching the known lower bound and making the QFT truly linear‑time in both quantum and classical resources. By leveraging adaptive Clifford+$T$ circuits and a clever “teleportation” of small QFT Choi states that are prepared and recycled via error‑corrected imperfect copies, the construction bridges algorithmic theory with realistic hardware constraints such as limited $T$‑gate budgets and noisy state preparation. The result promises faster, more scalable implementations of flagship algorithms like Shor’s factoring and quantum phase estimation, although the practical overhead of the adaptive decoding step will need to be benchmarked on near‑term devices.</p>
+                <p>The quantum Fourier transform is a ubiquitous subroutine in quantum algorithms, yet the optimal gate complexity of approximating it has remained unknown. Here we give an adaptive circuit that approximates the $n$-qubit quantum Fourier transform to any fixed inverse-polynomial accuracy in diamond norm using $Θ(n)$ elementary quantum operations, which is asymptotically optimal. The algorithm has near-linear classical runtime and can be compiled into an adaptive Clifford+$T$ circuit with a linear total gate count. Our construction teleports the transform by injecting smaller QFT Choi states on $O(\log n)$ qubits each, which we prepare at linear quantum cost by combining the cheaper preparation of imperfect copies with error correction, classical decoding, and recycling.</p>
+                <p><a href="https://arxiv.org/abs/2612.35432v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>algorithms</category>
+            
+            <category>error_correction</category>
+            
+        </item>
+        
+        <item>
+            <title>Computational Complexity of Optimally Encoding a Qubit</title>
+            <link>https://quantumcrier.com/posts/7798fa24.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/7798fa24.html</guid>
+            <pubDate>Mon, 21 Dec 2026 18:25:13 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that finding the best way to encode a qubit against a specific noise model is provably NP‑hard, putting a formal limit on how efficiently optimal error‑mitigation can be automated and echoing recent hardness results for quantum channel capacity. By linking the problem to the quantum independence number of a graph, it bridges quantum information theory with combinatorial optimization, suggesting that many practical encoding tasks may require heuristic or approximate methods. The authors’ two converging SDP hierarchies give the community concrete tools to obtain tight upper bounds on entanglement fidelity, which could guide hardware designers in benchmarking realistic encoders without solving an intractable problem exactly. However, because the hierarchies converge only asymptotically, their usefulness will depend on how quickly low‑level relaxations approach the true optimum for the channels of interest.</p>
+                <p>We consider the problem of optimally encoding a qubit for a given noise channel. We show that deciding if a quantum channel can perfectly preserve a qubit is NP-hard. Equivalently, determining if the quantum independence number of a quantum graph is at least 2 is NP-hard. In addition, we provide two hierarchies of semidefinite programs converging from above to the optimal entanglement fidelity, applicable to both isometric and general encoders.</p>
+                <p><a href="https://arxiv.org/abs/2612.35413v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>Local Connectivity in Quantum Generative Models: When Less Is Enough</title>
+            <link>https://quantumcrier.com/posts/b158b2d7.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/b158b2d7.html</guid>
+            <pubDate>Mon, 21 Dec 2026 18:00:03 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that quantum Boltzmann machines do not always need all‑to‑all couplings—many useful generative tasks can be learned with far fewer connections, dramatically lowering the number of noisy two‑qubit gates required on near‑term hardware. By introducing a tunable family of target distributions based on measurement‑induced phase transitions, the authors demonstrate that the minimal sufficient connectivity drops from full to essentially single‑site as entanglement is reduced, providing a concrete metric for designing sparse quantum neural networks. The result bridges theory and experiment, suggesting that future quantum processors can focus on improving gate fidelity rather than scaling up connectivity while still achieving competitive performance with classical RBMs.</p>
+                <p>In classical restricted Boltzmann machines (RBMs) with $n$ visible and $m$ hidden units, coupling each hidden unit to $k$ visible units merely cuts per-step evaluation cost from $O(nm)$ to $O(km)$ operations, so all-to-all connectivity is the default. Reducing $k$ in quantum Boltzmann machines (QBMs) also cuts operations; however, extra couplings here require noisy physical gates rather than the reliable arithmetic operations of classical RBMs, adding overhead and error. Finding the fewest couplings therefore pays off more in QBMs, which we formalise as the minimum sufficient connectivity $k^*(q,ε)$: the smallest $k$ at which a given model learns a target distribution $q$ within tolerance $ε$. Using semi-quantum RBMs (sqRBMs) as a testbed, we find $k^*&lt;n$ on standard benchmarks for every target except parity, which provably requires full connectivity. To probe target dependence, we introduce a physically grounded continuously tunable family of targets for generative models built from monitored quantum circuits that exhibit measurement-induced phase transitions. A single parameter, the measurement rate $p$, controls entanglement and continuously tunes the learning difficulty of the output bitstring distributions. As the rate increases, $k^*$ falls steadily from near $n$ to $1$ for all visible system sizes studied ($n\le 12$). At matched numbers of visible and hidden units, sqRBMs require no more connectivity on average than classical RBMs and reach target accuracy on the hardest targets, where classical models mostly fail. For Gibbs-state preparation circuits compiled to an IBM heavy-hex device, lowering $k$ sharply cuts the routing-dominated two-qubit gate count. Connectivity in QBMs is thus not a fixed default but a target-dependent design choice. We release the generator and training code so others can test their own models on this benchmark.</p>
+                <p><a href="https://arxiv.org/abs/2612.35363v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>sensing</category>
+            
+        </item>
+        
+        <item>
+            <title>Quantum Acceleration Limits and Entanglement in Interacting Two-Qubit Systems</title>
+            <link>https://quantumcrier.com/posts/f263dd94.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/f263dd94.html</guid>
+            <pubDate>Mon, 21 Dec 2026 17:51:41 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article pushes the frontier of quantum‑speed research by moving beyond single‑particle analyses to rigorously quantify how quickly interacting two‑qubit states can accelerate through Hilbert space, a key factor for designing ultra‑fast control pulses and low‑entropy thermodynamic cycles. By deriving exact conditions under which the acceleration saturates its theoretical bound and confirming them with extensive numerical studies of realistic interaction Hamiltonians, the work connects directly to recent advances in quantum speed limits and optimal gate synthesis. While the results are presently limited to idealized two‑qubit models, they provide a concrete blueprint for engineers seeking to tighten control margins in near‑term superconducting or trapped‑ion processors.</p>
+                <p>Quantum acceleration limits, which characterize how rapidly the speed of a quantum system can change in Hilbert space, have recently attracted considerable attention because of their potential applications in quantum thermodynamics, quantum control, and other areas of quantum science. Although inequalities governing quantum acceleration and the corresponding upper bounds have been primarily derived from time-energy uncertainty relations, their investigation has so far focused mainly on single-particle systems. In this paper, we take a step toward extending the study of quantum acceleration limits to twoqubit systems. In particular, we investigate the relationship between quantum acceleration and its corresponding upper bound. Starting from rigorous analytical expressions for both quantities, we examine the underlying Hamiltonian structure and derive exact conditions that provide further insight into the nature of the acceleration bounds. Using Mathematica, we perform extensive numerical investigations of two representative interaction models and identify several distinctive features of quantum acceleration limits. These include scenarios in which quantum acceleration progressively approaches and eventually overlaps with its upper bound as time evolves, as well as regimes in which the degree of proximity between the acceleration and its bound becomes increasingly stable as the interaction parameters vary. Furthermore, by examining the geometrical relationship between quantum entanglement and the quantum acceleration bound, we find that entanglement does not generally have a unique or universal effect on the extent to which quantum acceleration approaches its upper bound. This observation provides additional insight into the interplay between quantum correlations and the dynamical constraints governing quantum evolution.</p>
+                <p><a href="https://arxiv.org/abs/2612.35339v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>research</category>
+            
+        </item>
+        
+        <item>
+            <title>Symmetry-protected entanglement in quantum registers: global versus independent local Markovian noise</title>
+            <link>https://quantumcrier.com/posts/a2111403.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/a2111403.html</guid>
+            <pubDate>Mon, 21 Dec 2026 17:35:53 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that collective (global) Markovian noise can preserve entanglement across many Bell pairs by locking the state into symmetry‑protected SU(2) manifolds, but even a tiny fraction of independent local noise quickly erodes that protection, turning the manifold into a metastable resource whose lifetime scales as 1/λ. By delivering an exact closed‑form formula for the asymptotic negativity versus register size, the work bridges abstract representation theory with practical estimates of how correlated versus uncorrelated errors will impact near‑term hardware such as superconducting or trapped‑ion arrays that often exhibit mixed noise spectra. The results give experimentalists a quantitative benchmark for engineering noise correlations and designing error‑mitigation strategies that exploit symmetry protection before local decoherence dominates.</p>
+                <p>We study how the spatial correlation structure of Markovian noise affects the entanglement stored in a quantum register composed of $N$ Bell pairs, comparing independent local noise with collective, global noise of equal total strength. It is known that, under global noise, the entanglement survives in symmetry-protected stationary states. We derive an exact, closed-form expression for the asymptotic negativity as a function of $N$, in terms of the multiplicities of the irreducible representations of $SU(2)$. This symmetry-protected manifold is, however, fragile: any nonzero admixture of independent single-qubit noise restores a finite positive partial transpose (PPT) time, and makes the manifold metastable when the admixture is small. When a small fraction $λ$ of the noise is local, this time is inversely proportional to $λ$. Moreover, for disordered dephasing rates its dependence on $λ$ is non-monotonic for large $λ$, as the purely local limit is dominated by the longest-lived qubit.</p>
+                <p><a href="https://arxiv.org/abs/2612.35308v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>Strong additivity of minimum output von Neumann entropy for all qubit-input channels</title>
+            <link>https://quantumcrier.com/posts/ad341e75.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/ad341e75.html</guid>
+            <pubDate>Mon, 21 Dec 2026 16:44:12 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article settles a long‑standing gap by proving that the minimum output von Neumann entropy is strongly additive for every channel with a qubit input (and more generally whenever the output rank never exceeds two). In practical terms, it tells researchers that any potential additivity violation must involve at least three‑dimensional inputs, outputs and environments, dramatically narrowing the search space opened by Hastings’ counterexample. The result also unifies several capacity measures—entanglement cost, entanglement of formation, classical capacity and Holevo capacity—for these channels, giving hardware designers a solid theoretical footing for qubit‑based communication protocols.</p>
+                <p>We prove strong superadditivity of the entanglement of formation whenever one bipartite marginal has rank at most two, with no restriction on either local dimension. The same conclusion holds if every vector in its support has Schmidt rank at most two, regardless of the marginal&#39;s rank. Moreover, we derive three consequences. First, the minimum output von Neumann entropy is strongly additive for all qubit-input channels and all channels whose output has rank at most two on every pure input. Thus, each channel in an additivity counterexample must have input, output, and environment dimensions of at least three, and any violating pure input must have Schmidt rank at least three. Second, for every bipartite state satisfying either condition, including every rank-two state, entanglement cost equals entanglement of formation. Both quantities are additive with any partner state. Finally, for both classes of channels, classical capacity equals the single-use Holevo capacity. Both capacities are strongly additive.</p>
+                <p><a href="https://arxiv.org/abs/2612.35180v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>GPU-Based Sieving-GRAND for qLDPC Codes</title>
+            <link>https://quantumcrier.com/posts/e669ec02.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/e669ec02.html</guid>
+            <pubDate>Mon, 21 Dec 2026 16:27:22 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that a GPU‑accelerated Sieving‑GRAND decoder can close the long‑standing speed gap for qLDPC codes, delivering logical error rates on par with or better than belief‑propagation while cutting decoding latency by up to two orders of magnitude. By exploiting the sparse parity‑check structure and extending the method to irregular LDPC matrices under realistic circuit‑level noise, the work brings hardware‑friendly, low‑overhead quantum error correction a step closer to practical fault‑tolerant processors. The results complement recent efforts in neural and parallel decoders, but readers should note that performance has been demonstrated only on modest‑size codes (72–784 qubits) and further scaling studies will be needed.</p>
+                <p>Quantum low-density parity-check (qLDPC) codes promise lower physical-qubit overhead than surface codes, but their decoding remains a central bottleneck for fault-tolerant quantum computation. Iterative decoders, such as belief propagation (BP), are limited by short cycles and irregular structure, which motivates interest in search-based alternatives. This work presents a low-latency GPU-accelerated implementation of Sieving Guessing Random Additive Noise Decoding (Sieving-GRAND), a search-based method originally proposed for classical low-density parity-check codes, which is here adapted to decode IBM&#39;s bivariate bicycle quantum codes under code-capacity and circuit-level noise models. The decoder exploits the sparse structure of the parity-check matrix through a column scoring rule that incrementally admits candidate error positions into the search set. Adapting Sieving-GRAND to circuit-level noise amounts to extending it to irregular LDPC codes. This is done via an offset correction and a likelihood ratio criterion applied to the columns. The proposed decoder is compared with standard decoders, including a search-based decoder and BP and its variants, across five qLDPC matrices ranging from 72 to 784 physical qubits. Under code-capacity noise, the proposed decoders achieve a logical error rate (LER) that is competitive with that of the BP-based decoders and, in some cases, lower. Decoding times are consistently up to two orders of magnitude lower. Under circuit-level noise, our approach maintains a similar speed advantage at the cost of a higher LER. The likelihood ratio criterion reduces this gap at a decoding time below that of the reference decoders.</p>
+                <p><a href="https://arxiv.org/abs/2612.35136v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>algorithms</category>
+            
+            <category>error_correction</category>
+            
+        </item>
+        
+        <item>
+            <title>Theseus: An end-to-end architecture for continuously operating fault-tolerant neutral-atom quantum memory</title>
+            <link>https://quantumcrier.com/posts/14045d38.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/14045d38.html</guid>
+            <pubDate>Mon, 21 Dec 2026 15:54:47 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article demonstrates a fully integrated fault‑tolerant memory built from neutral‑atom qubits, showing that logical patches can be refreshed continuously via atom‑teleportation while maintaining millisecond‑scale service cycles across surface‑code distances up to d=11. By grounding the design in realistic Yb‑171 parameters and loss‑aware decoding, the authors achieve logical error suppression factors of 4–6 and projected lifetimes of several hours per qubit with modest optical power—benchmarks that bring neutral‑atom platforms closer to the long‑term storage needed for modular quantum processors and networked architectures. The work also highlights a linear scaling of service time with code distance, underscoring both the promise and the engineering challenge of extending such memories beyond a few dozen patches.</p>
+                <p>We present Theseus, an architecture for a continuously operating fault-tolerant quantum memory based on neutral atoms. The fundamental unit is a memory core storing several logical qubit patches that share interaction, readout and reload zones, and are repeatedly serviced through quantum error correction and loss-detection units that replace the atoms through teleportation. We consider a particular physical implementation based on $^{171}$Yb and compile a complete end-to-end error-correction and atom refresh cycle for the rotated surface code including atom transport, gates, imaging, reload, sorting, and reset. The timing and noise models of each operation are based on low-level atomic simulations and experimentally motivated parameters and include atom loss. The resulting service time is approximately $5$ to $8\,\mathrm{ms}$ over code distances $d=3$-$11$, mostly dominated by transport over gates, imaging or reset, and scaling approximately linearly with $d$. Using loss-aware decoding, we obtain logical error suppression factors of $Λ_X=4.0$ and $Λ_Z=6.5$ for the $X$- and $Z$-basis memories, respectively. In the configuration studied here, a single memory core can host up to nine $d=11$ patches with a lifetime of $1.8\times10^4\,\mathrm{s}$ per logical qubit using $11.4\,$W of peak trapping power. Extending the core with more patches increases storage idle time from queueing and degrades the performance, but only after 40 patches for $d=11$. Theseus thus connects a complete physical operating cycle to the lifetime and capacity of a continuously maintained logical memory.</p>
+                <p><a href="https://arxiv.org/abs/2612.35071v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>error_correction</category>
+            
+            <category>simulation</category>
+            
+        </item>
+        
+        <item>
+            <title>Full-colour parton showers on a quantum computer</title>
+            <link>https://quantumcrier.com/posts/189102e6.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/189102e6.html</guid>
+            <pubDate>Mon, 21 Dec 2026 15:26:13 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article demonstrates the first quantum‑hardware implementation of a full‑colour parton shower, showing that a modest number of qubits can encode the exponentially large colour space and capture interference effects beyond the leading‑colour approximation. By offloading only the colour evolution to a quantum processor while keeping momentum sampling classical, the hybrid scheme scales linearly in both qubits and gate depth, positioning it as a realistic pathway for near‑term simulations of high‑energy QCD processes on noisy intermediate‑scale devices. The successful reproduction of the string effect on IBM’s Phoenix chip highlights how quantum computers can provide qualitatively new insights into colour coherence that are inaccessible to traditional Monte Carlo showers, though further error mitigation and larger hardware will be needed before phenomenologically relevant collider predictions become feasible.</p>
+                <p>In high-energy particle collisions, quarks and gluons (partons) radiate soft gluons coherently, with quantum interference governed by their joint colour state. The colour space grows exponentially with the number of gluons, and standard parton showers cannot fully capture the interference beyond the leading-colour approximation. Here we present a hybrid parton shower in which a classical processor samples momenta and a quantum processor evolves the full colour state. A single unitary interaction generates both gluon emission and the evolution of the colour state in the absence of emission. Measuring one qubit after each emission attempt yields a shower history of unit weight. The colour symmetry of the strong interaction reduces each attempt to one rotation per radiating colour line. Both the number of qubits and the gate count per attempt grow linearly with the number of partons. On the IBM Phoenix quantum computer, we reproduce the string effect and observe colour correlations developing between initially uncorrelated partons when no gluon is emitted, an effect that vanishes at leading colour. These are the first full-colour parton shower simulations on quantum hardware.</p>
+                <p><a href="https://arxiv.org/abs/2612.35013v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>simulation</category>
+            
+        </item>
+        
+        <item>
+            <title>On the complexity of random circuit sampling under general single-qubit noise</title>
+            <link>https://quantumcrier.com/posts/ea0227d1.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/ea0227d1.html</guid>
+            <pubDate>Mon, 21 Dec 2026 15:14:10 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that the presumed hardness of random‑circuit sampling can collapse even under non‑depolarising single‑qubit noise, pinpointing precise thresholds where classical algorithms regain polynomial‑time access to the output distribution. By linking the dissipation and bias parameters to circuit depth on 1D chains, 2D grids and random matchings, it refines the noise models that underlie recent quantum‑supremacy demonstrations and warns that biased error channels could erode their computational advantage. The results therefore push experimentalists to characterise not just overall error rates but also the unital versus non‑unital nature of noise if they want to claim a genuine quantum speedup.</p>
+                <p>How much noise is sufficient to make random circuit sampling classically tractable? It has long been known that under depolarizing noise, the output of a sufficiently deep circuit approaches the maximally mixed state, making classical sampling trivial. This intuition breaks down for nonunital noise, which can decrease entropy and drive the output distribution far from uniform. We study circuits of $n$ qubits and polynomial depth $d$ with Haar-random gates and general single-qubit noise characterized by its dissipation $ν$ and bias $b$. We identify two complementary regimes for efficient classical sampling. For $nb^2=O(\log n)$ and $ndν\ge C\log[1/(εδ)]$, our samplers achieve total variation error at most $ε$ with probability at least $1-δ$ over the circuit. They run in polynomial time at every depth on a 1D chain and at depth $d\ge c\log[n/(εδ)]$ on a 2D grid and on independent uniform random perfect matchings. For fixed or inverse-polynomial $ε$ and $δ$, once the depth reaches this threshold, the last $O(\log n)$ layers alone suffice for this accuracy on all three architectures, even when the output distribution&#39;s distance from uniform approaches one. Under complexity-theoretic assumptions, we establish a complexity transition at $ν=Θ(1/(nd))$ when the error and failure probability are fixed and $ν=Θ(\log n/(nd))$ when both are inverse polynomial, matching the corresponding scales for depolarizing noise. At fixed noise strength, we obtain efficient sampling at every depth on a 1D chain for any nonunitary single-qubit channel. On a 2D grid and on arbitrary sequences of matchings, we give sufficient conditions for general single-qubit noise in terms of dissipation and the dependence of the final measurement on its input. For pure amplitude damping, decay probabilities of at least $0.929$ and $0.969$, respectively, suffice.</p>
+                <p><a href="https://arxiv.org/abs/2612.34989v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>sensing</category>
+            
+        </item>
+        
+        <item>
+            <title>High-fidelity coherent control of $^{87}$Sr nuclear-spin qubits in a cryogenic environment</title>
+            <link>https://quantumcrier.com/posts/7a56735d.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/7a56735d.html</guid>
+            <pubDate>Mon, 21 Dec 2026 14:15:17 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article demonstrates that the ten‑level nuclear‑spin manifold of $^{87}$Sr can be tamed into a high‑fidelity qubit by using strong magnetic fields inside a cryogenic tweezer array, achieving randomized‑benchmarking errors at the permille level and coherence times extending to several seconds with a simple spin‑echo. By showing that such precise control coexists with the low‑thermal‑radiation environment needed for Rydberg entangling gates, it bridges a key gap between alkaline‑earth atom hardware and scalable neutral‑atom processors. The result paves the way for cryogenic architectures that combine long‑lived nuclear‑spin memories with fast, optically mediated two‑qubit operations.</p>
+                <p>Nuclear spins of alkaline-earth atoms offer a promising qubit encoding for neutral-atom quantum processors. The isotope $^{87}$Sr features ten nuclear-spin states in its electronic ground state, but the equal energy spacing complicates the isolation of a qubit subspace. Furthermore, entangling gates in neutral-atom processors typically rely on coupling to Rydberg states, which are susceptible to the electromagnetic environment, in particular, to thermal radiation. Here, we demonstrate high-fidelity control of $^{87}$Sr nuclear-spin qubits in an optical tweezer array inside a cryogenic environment. We show that strong magnetic fields allow us to solve the control challenge of isolating a qubit subspace out of the ten-state nuclear-spin manifold and demonstrate qubit control characterized by randomized benchmarking at the permille infidelity level. Superconducting coils of large inductance generate the magnetic field, and we demonstrate a coherence time of several hundred milliseconds and its extension to the multi-second scale by a single spin-echo pulse. Our results show that high-fidelity control of a qubit embedded in a large nuclear spin is compatible with a shielded cryogenic environment, and they pave the way toward a full architecture for cryogenic quantum computation with alkaline-earth atoms.</p>
+                <p><a href="https://arxiv.org/abs/2612.34861v1">Read original at arXiv Condensed Matter</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>Hydrodynamic quantum information spreading in quadratic open systems: A review</title>
+            <link>https://quantumcrier.com/posts/068632fa.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/068632fa.html</guid>
+            <pubDate>Mon, 21 Dec 2026 13:54:20 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that even in the presence of Markovian loss, the familiar quasiparticle picture governing entanglement growth in clean, closed systems survives – only the internal state of each pair is damped into a mixed Gaussian form. By extending hydrodynamic descriptions to quadratic open fermion and boson models, it provides a concrete analytical framework for predicting how negativity and mutual information evolve under realistic dissipation, a step forward for designing error‑mitigation strategies in near‑term quantum devices. The work also maps out the limits of this picture, highlighting where the simple relation between negativity and Rényi‑½ mutual information breaks down and pointing toward future extensions to interacting Lindbladians.</p>
+                <p>We review recent progress on the spreading of quantum information in quadratic fermionic and bosonic systems subject to Markovian dissipation, focusing on the weakly-dissipative hydrodynamic limit. After introducing the logarithmic negativity as a measure of entanglement in mixed Gaussian states and the Lindblad dynamics of quadratic systems, we show that the dynamics of entanglement entropies, mutual information and negativity is described by a quasiparticle picture in which dissipation modifies the correlations of the quasiparticles but not their kinematics. In free models, the full correlation matrix of the entangled multiplets, including the off-diagonal correlations that determine the negativity, is transported ballistically. Dissipation turns the entangled pairs into mixed states: the negativity shows a damped ``rise and fall&#39;&#39;, and its relation with the Rényi-1/2 mutual information breaks down. The same framework describes localized losses, which generate entanglement across the impurity. We conclude with an overview of integrable Lindbladians beyond the quadratic case and of possible routes towards interacting systems.</p>
+                <p><a href="https://arxiv.org/abs/2612.34817v1">Read original at arXiv Condensed Matter</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>general</category>
+            
+        </item>
+        
+        <item>
+            <title>Pasqal And FPT to Deploy 100+ Qubit Quantum Computer in Vietnam</title>
+            <link>https://quantumcrier.com/posts/3e7ed8d1.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/3e7ed8d1.html</guid>
+            <pubDate>Mon, 21 Dec 2026 12:55:21 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article matters because it marks Pasqal’s first commercial delivery of a neutral‑atom processor and brings Asia its inaugural 100‑plus‑qubit quantum system, expanding the geographic footprint of high‑performance quantum hardware beyond the traditional US‑Europe hubs. The 140‑qubit Orion Gamma, slated for operation in 2027, demonstrates that neutral‑atom platforms are now scaling to sizes comparable with superconducting roadmaps such as IBM’s 1,000‑qubit vision, and it positions FPT to offer cloud‑based quantum services across the region. For developers and enterprises in Southeast Asia, the deployment promises local access to a new class of qubits that can be reconfigured on demand, potentially accelerating industry‑specific algorithm testing. However, readers should keep in mind that error rates and software tooling for neutral atoms are still maturing, so practical advantage will depend on how quickly those ecosystem gaps are closed.</p>
+                <p>Insider Brief Pasqal and FPT Corporation signed a seven-year agreement to deploy a 140-qubit neutral-atom quantum computer in Vietnam and offer quantum computing services across Asia. Expected to become operational in 2027, the Orion Gamma system will be Vietnam’s first quantum computer with more than 100 qubits and Pasqal’s first commercial quantum computer sale and […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/21/pasqal-and-fpt-to-deploy-100-qubit-quantum-computer-in-vietnam/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>industry</category>
+            
+        </item>
+        
+        <item>
+            <title>D-Wave Announces Seven Investor and Industry Events for Q1 2027</title>
+            <link>https://quantumcrier.com/posts/660460ac.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/660460ac.html</guid>
+            <pubDate>Mon, 21 Dec 2026 12:46:31 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article highlights D‑Wave’s push to broaden both investor support and user engagement ahead of its upcoming hardware roadmap, underscoring that quantum annealing is still seen as a viable commercial pathway in a market dominated by gate‑model roadmaps from IBM and Google. By lining up seven high‑profile investor events and the Qubits 2027 user conference, D‑Wave is signaling confidence that its next generation of larger‑scale annealers will attract capital and ecosystem partners, which could accelerate real‑world deployments in optimization problems. The flurry of meetings also reflects a broader trend of quantum startups courting traditional finance as funding cycles tighten, reminding readers that commercial traction now matters as much as raw qubit performance.</p>
+                <p>Insider Brief D-Wave Quantum announced plans to participate in seven investor and industry conferences during the first quarter of 2027. The schedule includes investor events hosted by Rosenblatt, Needham, Susquehanna, Cantor, StoneX and Morgan Stanley. D-Wave will also host its Qubits 2027 quantum computing user conference in Boca Raton, Florida, on February 8-9. PRESS RELEASE […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/21/d-wave-seven-investor-industry-events-q1-2027/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>2026’s 10 Most Popular Quantum Tech Stories on TQI</title>
+            <link>https://quantumcrier.com/posts/41534bb3.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/41534bb3.html</guid>
+            <pubDate>Mon, 21 Dec 2026 11:52:46 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This roundup offers a quick pulse on what the quantum community is actually reading, revealing which breakthroughs, policy shifts and industry moves have captured the most interest in 2026. By highlighting the stories that drew the biggest audiences, it helps researchers, investors and developers spot emerging themes—from hardware scaling milestones to new software ecosystems—that are shaping the field’s direction. Readers can use these trends as a barometer for where attention—and likely funding—will flow next, while keeping an eye on any hype‑driven narratives that may need deeper scrutiny.</p>
+                <p>Each December we look back at the stories readers of The Quantum Insider chose to read most. Our editors don’t pick this list. It ranks the ten news stories published in 2026 that drew the most readers on our site between January 1 and December 12. Guides and explainers have a list of their own. […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/21/2026s-10-most-popular-quantum-tech-stories-on-tqi/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>general</category>
+            
+        </item>
+        
+        <item>
+            <title>India to Unveil Its First Domestically Designed Quantum Chip in Amaravati</title>
+            <link>https://quantumcrier.com/posts/48b9acc2.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/48b9acc2.html</guid>
+            <pubDate>Mon, 21 Dec 2026 10:56:32 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article marks a milestone for India’s quantum ecosystem, as the debut of a home‑grown quantum chip signals that the country is moving from research collaborations toward an indigenous hardware supply chain. By bundling announcements on manufacturing, control electronics and secure communications, the Amaravati Quantum Valley initiative aims to create a vertically integrated platform that could accelerate domestic startups and reduce reliance on imported technology. While the chip’s performance details remain pending, its launch underscores India’s intent to join the global race for scalable quantum processors alongside efforts in the US, Europe and China.</p>
+                <p>Insider Brief Andhra Pradesh is set to unveil India’s first domestically designed quantum chip at the Quantum Leap Day event in Vijayawada on December 21. The event will feature announcements covering quantum chip manufacturing, exports, control systems, software, cybersecurity and secure quantum communications. Amaravati Quantum Valley will also announce research initiatives and partnerships, including 13 […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/21/india-first-domestically-designed-quantum-chip-amaravati/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>industry</category>
+            
+            <category>research</category>
+            
+            <category>policy</category>
+            
+        </item>
+        
+        <item>
+            <title>Seoul Plans 14.3 Billion Won Investment in Quantum Industry for 2027</title>
+            <link>https://quantumcrier.com/posts/61215c17.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/61215c17.html</guid>
+            <pubDate>Mon, 21 Dec 2026 10:38:53 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article matters because Seoul’s earmarked 14.3 billion‑won budget marks one of the first city‑level quantum strategies in Asia, signaling a shift from national‑only roadmaps to localized ecosystems that can accelerate technology transfer and talent pipelines. By funding eleven projects spanning industrial pilots, hardware development, commercialization hubs and specialist training, the plan dovetails with South Korea’s broader 63.1 billion‑won national agenda and mirrors similar municipal initiatives in Singapore and Europe aimed at turning quantum research into market‑ready solutions. The investment could give Korean startups a clearer path to scale, but its impact will hinge on coordinated industry partnerships and sustained funding beyond the 2027 tranche.</p>
+                <p>Insider Brief Seoul plans to invest 14.3 billion won in its quantum industry next year as part of a wider 63.1 billion won strategy running through 2030. The 2027 budget will support 11 projects covering industrial applications, technology development, commercialisation, research infrastructure and specialist training. The city will focus on applying quantum technology to sectors […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/21/seoul-14-3-billion-won-quantum-industry-investment-2027/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>industry</category>
+            
+            <category>research</category>
+            
+            <category>policy</category>
+            
+        </item>
         
         <item>
             <title>Guest Post: Why Post-Quantum Cryptography Needs an AI Stress Test</title>
@@ -108,6 +474,28 @@
             <category>research</category>
             
             <category>policy</category>
+            
+        </item>
+        
+        <item>
+            <title>CryptoCTBench: Can LLMs Write Correct, Constant-Time Cryptography? Evidence from ML-KEM and Ascon</title>
+            <link>https://quantumcrier.com/posts/2eb0183c.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/2eb0183c.html</guid>
+            <pubDate>Sun, 20 Dec 2026 09:23:15 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article matters because it provides the first systematic audit of whether today’s flagship large language models can produce implementation‑ready, side‑channel‑secure code for newly standardized post‑quantum primitives such as ML‑KEM‑768 and Ascon‑AEAD128. By showing that LLMs reliably generate functionally correct versions yet frequently miss constant‑time guarantees, the study highlights a new class of supply‑chain risk that complements recent concerns about AI‑generated software bugs and underscores the need for automated timing‑analysis tools before deploying AI‑written cryptography. Readers should care because as NIST’s standards become the backbone of future secure systems, any shortcut in verification could undermine both classical and quantum‑resistant security guarantees.</p>
+                <p>Large language models now generate cryptographic code, and NIST has standardized the post-quantum ML-KEM as FIPS 203 and the lightweight Ascon as SP 800-232, replacing the round-three Kyber and Ascon v1.2 submissions. With CryptoCTBench, a benchmark for LLM-generated implementations of both standards, we ask whether models implement the superseded versions, whether their correct code is constant-time on the processors it targets, whether prompting helps, and whether a passing self-test can hide a broken cipher. In short, the flagship models mostly write correct code, but correct is not the same as constant-time. We collected 780 generations of C code for Ascon-AEAD128 and ML-KEM-768 from 13 model entries under 3 prompt conditions, tested them against pinned vectors of both versions and for silent breakage, and checked the correct ones for divides on secret data per target, Valgrind taint and emulated Cortex-M0 cycle counts. The flagship models, chosen before the run, passed every offic</p>
+                <p><a href="https://eprint.iacr.org/2026/3486">Read original at IACR ePrint</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>algorithms</category>
+            
+            <category>cryptography</category>
+            
+            <category>machine_learning</category>
             
         </item>
         
@@ -546,396 +934,6 @@
             <category>cryptography</category>
             
             <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Quantum Networks beyond Graph States</title>
-            <link>https://quantumcrier.com/posts/b563d1c6.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/b563d1c6.html</guid>
-            <pubDate>Fri, 18 Dec 2026 15:58:40 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows that any quantum state can be streamed across a network using only graph‑state entanglement, turning the distribution problem into a measurement‑based circuit execution and dramatically simplifying the required hardware. By separating Clifford from non‑Clifford layers, the authors prove linear per‑node storage for pure state delivery and quadratic scaling for full distributed quantum computing—an improvement that aligns with recent pushes toward modular, entanglement‑driven architectures such as quantum repeaters and photonic cluster networks. The result offers a concrete roadmap for building scalable quantum internet nodes without exotic resources, though practical deployment will still need to address loss‑tolerant generation of large graph states.</p>
-                <p>We present a protocol to distribute any quantum state in a quantum network. First, we identify requests to distribute a quantum state with a quantum circuit acting on a known, fixed, input state. Next, we divide the circuit into Clifford and Non-Clifford parts. We associate each sub-circuit with entangled states by using results from measurement-based quantum computing. As a consequence, preparing a quantum state in a network corresponds to executing a distributed circuit via MBQC by consuming entanglement in the network. Using our results we find that graph states suffice to distribute any quantum state, motivating entanglement-based quantum networks based on graph states. For such networks the maximum storage of each node scales linear in the number of nodes of the network. As an application we study distributed quantum computing (DQC), and find that the overall storage in the network scales quadratically in the number of nodes and linear in the nesting-depth of Clifford operations.</p>
-                <p><a href="https://arxiv.org/abs/2612.31034v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>sensing</category>
-            
-        </item>
-        
-        <item>
-            <title>Qubit-Efficient Continuous Optimization with Pauli Correlation Encoding: No Free Lunch for Qubit Compression</title>
-            <link>https://quantumcrier.com/posts/6bdd6c4c.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/6bdd6c4c.html</guid>
-            <pubDate>Fri, 18 Dec 2026 15:20:30 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article pinpoints a fundamental limitation of Pauli Correlation Encoding—while it can compress many continuous variables onto far fewer qubits, the raw mapping xᵢ = ⟨Πᵢ⟩ cannot cover the full hypercube because quantum uncertainty and product constraints forbid certain expectation‑value combinations. By introducing a universal scaling factor γ &lt; 1, the authors restore access to every point in [–1,1]ᵐ while preserving the sublinear qubit count, thereby offering a practical recipe for hardware‑efficient continuous optimization on near‑term devices. The result clarifies that “no free lunch” applies to qubit compression: true variable compression inevitably requires a trade‑off between representational range and qubit economy, a nuance that will shape future algorithmic designs competing with QAOA and VQE approaches.</p>
-                <p>Pauli Correlation Encoding (PCE) encodes the variables of an optimization problem in the expectation values of Pauli strings, so that the number of qubits scales sublinearly with the number of variables. Since these expectation values are real numbers in $[-1,1]$, a natural question is whether PCE can also solve real-variable optimization problems. We show that the direct encoding $x_i=\langleΠ_i\rangle$ cannot reach every point of the solution space $[-1,1]^m$: uncertainty relations and product relations among the strings forbid part of it. Encoding the variables as $\langleΠ_i\rangle=γx_i$ with a scaling factor $γ\leq1$ restores the whole solution space. We establish the conditions that $γ$ must satisfy and compute it for different families of Pauli strings. From these results we prove that a scaling factor $γ&lt;1$ is necessary not only to reach the whole solution space, but also to keep the sublinear scaling of PCE: $γ=1$ is only possible with at least one qubit per variable.</p>
-                <p><a href="https://arxiv.org/abs/2612.30961v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>algorithms</category>
-            
-        </item>
-        
-        <item>
-            <title>Quantum Machines and Elevate Quantum Plan IBM Falcon Testbed in New Mexico</title>
-            <link>https://quantumcrier.com/posts/64360f82.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/64360f82.html</guid>
-            <pubDate>Fri, 18 Dec 2026 14:38:59 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it creates one of the first open‑access testbeds that pairs IBM’s 27‑qubit Falcon processor with Quantum Machines’ high‑performance control stack, giving startups and academic groups a hands‑on environment to prototype and benchmark hardware‑software integrations beyond what cloud‑only access can provide. By locating the platform in Albuquerque, Elevate Quantum is building a regional hub that mirrors broader industry moves toward modular, plug‑and‑play quantum stacks—a trend seen in recent collaborations between IBM, Rigetti and AWS Braket. While the Falcon chip isn’t the newest hardware, its availability for low‑level control experiments can accelerate component development and reduce time‑to‑experiment for emerging quantum companies.</p>
-                <p>Insider Brief Quantum Machines and Elevate Quantum are developing an open quantum testbed in Albuquerque, New Mexico, combining a 27-qubit IBM Quantum Falcon chip with Quantum Machines‘ control electronics. The system will allow startups, researchers and industry partners to test and characterise components, control systems and software integrations using IBM quantum hardware. Elevate Quantum plans […]</p>
-                <p><a href="https://thequantuminsider.com/2026/12/18/quantum-machines-elevate-quantum-ibm-chip-testbed-new-mexico/">Read original at The Quantum Insider</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>industry</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Design and Implementation of a Multi-Level Compiler Infrastructure for Quantum Internet Programs running on the Qoala Runtime</title>
-            <link>https://quantumcrier.com/posts/a831fc88.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/a831fc88.html</guid>
-            <pubDate>Fri, 18 Dec 2026 14:26:51 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article delivers the first end‑to‑end compiler pipeline that translates Qoala quantum‑internet programs into node‑level code, using an MLIR‑based multi‑IR architecture to expose and optimize the dominant fidelity loss from qubit idle time during entanglement generation and classical communication. By integrating static analyses and optimization passes such as block reordering, the authors demonstrate measurable fidelity gains on benchmark protocols like blind quantum computing and multi‑node GHZ generation—an important step toward a full software stack for distributed quantum processing that complements recent advances in quantum‑network simulators and high‑level languages. The results are currently validated only with density‑matrix simulations, so real‑world hardware experiments will be needed to confirm the practical impact.</p>
-                <p>Quantum internet applications integrate classical control, local quantum operations, and entanglement and classical communication across loosely integrated nodes under strict protocol-level ordering constraints. While Qoala and QNodeOS provide programming and execution abstractions for such applications, there is no compiler infrastructure that systematically lowers Qoala programs to executable node-level code while enabling optimization. We present the first end-to-end compiler pipeline for Qoala quantum internet programs, built on an MLIR-based multi-IR architecture aligned with the Qoala execution model. On top of this pipeline we implement optimization passes and static analyses that target the dominant fidelity-loss mechanism in this setting --- qubit idle time during entanglement generation and classical communication. We evaluate the compiler on a rotation-merging benchmark, blind quantum computing with both teleportation and remote state preparation, a ping-pong teleportation benchmark, and a multi-node GHZ-state generation benchmark, using density-matrix simulation and correlating the simulated success probability or correlation rate with our static metrics. Block reordering yields measurable fidelity gains in latency-dominated regimes, where qubit idle time during entanglement generation dominates the error budget, while compilation overhead remains modest. The IR-derived ESP reproduces the qualitative optimized vs unoptimized gap observed in simulation, making static analysis a practical proxy when comparing compilation strategies before running full-stack simulation.</p>
-                <p><a href="https://arxiv.org/abs/2612.30850v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>algorithms</category>
-            
-            <category>simulation</category>
-            
-        </item>
-        
-        <item>
-            <title>Measured quantum attack kernels on superconducting processors: a pre-registered prediction study and its pairing with code-level cryptographic inventories</title>
-            <link>https://quantumcrier.com/posts/c043cf57.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/c043cf57.html</guid>
-            <pubDate>Fri, 18 Dec 2026 14:23:34 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article provides one of the first systematic, pre‑registered measurements of textbook‑scale cryptographic kernels—Grover search, toy‑cipher key search, order finding and small discrete logarithms—on two 156‑qubit IBM superconducting processors, showing that current hardware still falls far short of breaking RSA‑2048 or 256‑bit elliptic‑curve keys. By comparing model predictions with actual outcomes and exposing calibration drift as a decisive factor, it validates existing fault‑tolerant resource estimates while highlighting practical challenges in scaling up quantum attacks. The accompanying code‑level cryptographic inventories translate these findings into concrete migration deadlines for real software projects, though the results reinforce that today’s noisy intermediate‑scale devices remain far from threatening modern public‑key cryptography.</p>
-                <p>Migration away from quantum-vulnerable public-key cryptography is planned against published fault-tolerant resource estimates, while hardware demonstrations of small Shor and Grover circuits are reported separately. We report a pre-registered study that measures textbook-scale cryptographic kernels (Grover search, toy-cipher key search, order finding and small discrete logarithms) on two 156-qubit IBM Heron r2 processors through the free IBM Quantum Open Plan, and asks whether their success can be predicted before they run. Across four rounds on 2026-12-17 and 2026-12-18 (239 seconds of processor time; 244 circuit runs), each model was frozen, hashed and signed with ML-DSA-65 before its test circuits existed, and every outcome is reported. A Grover-trained model failed (20 of 28 runs within 0.05; 23 required). A calibration-informed model passed two same-day sessions, but its files were lost and it cannot be audited. A rebuilt model failed a fresh test (18 of 30; simulator 22) because one processor drifted from its calibration. A revision that rescales noise with four in-job anchor circuits passed one fresh test (27 of 30; simulator 20), while the failed model scored 28 on the same runs. The measurements do not change any published estimate of when RSA-2048 or 256-bit elliptic curve keys could be attacked. We pair them with code-level cryptographic inventories through a migration deadline based on Mosca&#39;s inequality, applied to 100 popular permissively licensed repositories scanned at pinned commits. Outside test, example and vendored paths, 106 uses of RSA, elliptic curve, Diffie-Hellman or DSA occur in 15 repositories, 61 of them in one; a single-annotator check judged 47 of 50 sampled findings correct. Under illustrative inputs, 64% of these uses should start migrating now, a share set by their use mix, not by measured risk. We will release the benchmark, JadeBench-Q, openly.</p>
-                <p><a href="https://arxiv.org/abs/2612.30844v1">Read original at arXiv CS (cs.CR, cs.ET)</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>algorithms</category>
-            
-            <category>cryptography</category>
-            
-            <category>sensing</category>
-            
-        </item>
-        
-        <item>
-            <title>Alice &amp; Bob Reduces Logical Qubit Requirements for RSA-2048 Factoring</title>
-            <link>https://quantumcrier.com/posts/2c5a8bae.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/2c5a8bae.html</guid>
-            <pubDate>Fri, 18 Dec 2026 14:15:00 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it pushes the long‑standing estimate of the logical qubit budget for breaking RSA‑2048 down from several thousand to just over a thousand, tightening the gap between theoretical attacks and realistic hardware requirements. By presenting both a time‑optimal version (1,388 logical qubits) and a space‑saving variant (~1,200 qubits) that trades extra Toffoli gates and repetitions for fewer qubits, the work dovetails with recent advances in error‑corrected architectures and gate‑compression techniques from IBM, Google, and academic groups. While the numbers are dramatically lower, the resource demands—especially the depth of fault‑tolerant Toffoli circuits—still place a full‑scale RSA break beyond near‑term devices, but the study sharpens the urgency for both quantum‑resistant cryptography and continued hardware scaling.</p>
-                <p>Insider Brief Alice &amp; Bob has published new research reducing the estimated logical resources required for Shor’s algorithm to factor an RSA-2048 key. Its time-efficient design requires 1,388 logical qubits, while a space-efficient alternative reduces the requirement to approximately 1,200 at the cost of more Toffoli gates and quantum runs. The findings lower previous resource […]</p>
-                <p><a href="https://thequantuminsider.com/2026/12/18/alice-bob-reduces-logical-qubits-rsa-2048-factoring/">Read original at The Quantum Insider</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>algorithms</category>
-            
-            <category>error_correction</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Sparrow Quantum to Lead DKK 79.75 Million ($11.4 Million USD) OPTIC Copenhagen Photonic Quantum Test Centre</title>
-            <link>https://quantumcrier.com/posts/03d5a7ec.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/03d5a7ec.html</guid>
-            <pubDate>Fri, 18 Dec 2026 12:56:42 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article is noteworthy because it marks the first large‑scale, vendor‑agnostic testbed dedicated exclusively to photonic quantum hardware, a sector that has struggled with fragmented standards and limited access to shared measurement infrastructure. By pooling resources under the OPTIC Copenhagen consortium, Sparrow Quantum aims to accelerate component benchmarking and integration—activities that are essential for moving from isolated laboratory demos toward modular, scalable quantum processors. The initiative dovetails with recent pushes from both academia and industry to establish open‑access quantum labs, echoing similar efforts in superconducting qubits but filling a critical gap for photonics. If the center delivers on its promise of neutral, high‑precision testing, it could shorten development cycles and lower entry barriers for emerging photonic vendors, though its impact will depend on how quickly the facility becomes operational and widely adopted.</p>
-                <p>Sparrow Quantum will lead a four-member consortium to establish OPTIC Copenhagen, a shared photonic quantum testing and integration facility backed by $11.4 million USD. Scheduled to open in 2029, the center aims to eliminate industry bottlenecks by providing neutral infrastructure to benchmark components from separate specialist vendors. The post Sparrow Quantum to Lead DKK 79.75 Million ($11.4 Million USD) OPTIC Copenhagen Photonic Quantum Test Centre appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/sparrow-quantum-to-lead-dkk-79-75-million-11-4-million-usd-optic-copenhagen-photonic-quantum-test-centre/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-        </item>
-        
-        <item>
-            <title>Broadcasting Quantum Information with Dicke Entanglement</title>
-            <link>https://quantumcrier.com/posts/3ef84c01.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/3ef84c01.html</guid>
-            <pubDate>Fri, 18 Dec 2026 12:49:16 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article demonstrates the first practical “virtual” broadcast of quantum information by exploiting multipartite Dicke‑state entanglement, showing that a single sender can distribute high‑fidelity states to up to seven receivers with only a constant sample overhead. By proving a clear efficiency crossover—where Dicke broadcasting outperforms naïve direct distribution beyond seven nodes—and validating it experimentally with an eight‑photon Dicke state, the work bridges the gap between the no‑cloning theorem and scalable quantum networking protocols. The result paves the way for more resource‑efficient distributed quantum computing and communication architectures, although extending the approach to larger networks will still require advances in high‑photon‑number entanglement generation.</p>
-                <p>Quantum information, unlike its classical counterpart, cannot be broadcast. Virtual broadcasting offers a way around this fundamental restriction by combining quantum operations with classical post-processing. Its practical value, however, depends on whether it requires fewer input copies than direct distribution to the receivers. Here we show how multipartite Dicke entanglement brings sample-efficient virtual broadcasting within experimental reach. The resulting protocol, which we call Dicke broadcasting, maintains a bounded sample overhead irrespective of network size and identifies seven receivers as the threshold beyond which Dicke broadcasting becomes more sample-efficient than direct distribution. We experimentally realize this protocol using an eight-photon Dicke state, demonstrating ultrahigh-fidelity virtual broadcasting from one sender to seven receivers. Our work marks the first realization of practical broadcasting, laying the foundation for scalable quantum networking and distributed quantum information processing.</p>
-                <p><a href="https://arxiv.org/abs/2612.30654v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>general</category>
-            
-        </item>
-        
-        <item>
-            <title>Jastrow States on Graphs: Entanglement, Parent Hamiltonians, and Criticality</title>
-            <link>https://quantumcrier.com/posts/7c833df9.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/7c833df9.html</guid>
-            <pubDate>Fri, 18 Dec 2026 11:51:37 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows that the multipartite entanglement of graph‑based Jastrow states can be expressed exactly in terms of classical Ising partition functions, giving a rare analytic handle on how connectivity and cycles shape quantum correlations—information directly relevant for designing hardware graphs such as superconducting or trapped‑ion processors. By constructing broad families of frustration‑free parent Hamiltonians whose exact ground states are these Jastrow states, the work supplies new benchmark models that can be programmed on near‑term devices to test state‑preparation and measurement pipelines. The authors further demonstrate that entanglement measures faithfully track the classical ordering transition on random regular graphs, providing a clear quantum‑classical signature of criticality that could inform error‑mitigation strategies around phase‑transition points. The results are limited to this specific variational family, but they open a pathway for analytically tractable studies of hardware‑constrained many‑body states.</p>
-                <p>We investigate how the structure of an interaction graph determines the multipartite entanglement of graph-based Jastrow states, whose squared amplitudes reproduce the Boltzmann weights of a classical Ising model on the same graph. Using the Entanglement Distance, we express the entanglement of individual qubits and of arbitrary blocks exactly in terms of classical Ising partition functions on suitably modified graphs. For ferromagnetic correlations, the single-site entanglement is bounded from below by a degree-dependent expression, which is saturated if and only if the vertex does not belong to any cycle. Closed-form results for trees and cactus graphs reveal the roles of vertex degrees, cycle lengths, and graph distances. The block entanglement depends in general also on the interactions internal to the two subsystems, except for bipartitions connected by a single edge. We then construct a broad family of frustration-free Hamiltonians with generally noncommuting interactions for which these states are exact ground states, and we determine their ground-state degeneracy from the rank of the allowed spin-flip processes. On random regular graphs of degree $d\geq3$, the classical ordering transition is reflected in the ground-state entanglement: both the single-site and the two-qubit block Entanglement Distance remain continuous at the critical coupling, while their first derivatives exhibit finite discontinuities, which we determine exactly as functions of the degree. The quantum Fisher information, given by the classical susceptibility, diverges at the critical coupling and certifies extensive multipartite entanglement in the ordered phase. At the same coupling, the gap of the parent Hamiltonian closes, becoming exponentially small in the system size in the ordered phase.</p>
-                <p><a href="https://arxiv.org/abs/2612.30571v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-        </item>
-        
-        <item>
-            <title>Detailed, interpretable characterization of mid-circuit measurement on a transmon qubit</title>
-            <link>https://quantumcrier.com/posts/ba58c9d9.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/ba58c9d9.html</guid>
-            <pubDate>Fri, 18 Dec 2026 11:08:10 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows how to turn the opaque output of gate‑set tomography for mid‑circuit measurements into a physically intuitive error budget by extending the error‑generator framework to quantum instruments. By isolating amplitude damping, readout infidelity and imperfect state collapse on a transmon qubit—and mapping their dependence on pulse amplitude—it gives hardware engineers a concrete knob for improving the fidelity of the measurement step that underpins most quantum error‑correction schemes. The work builds on recent advances in self‑consistent tomography and brings us closer to reliably integrating fast, high‑quality measurements into larger superconducting processors, though its validation so far is limited to a single device and will need scaling studies.</p>
-                <p>Quantum 10, 2312 (2026). https://doi.org/10.22331/q-2026-12-18-2312 Mid-circuit measurements (MCMs) are critical components of the quantum error correction protocols expected to enable utility-scale quantum computing. MCMs can be modeled by quantum instruments (a type of quantum operation or process), which can be characterized self-consistently using gate set tomography. However, experimentally estimated quantum instruments are often hard to interpret or relate to device physics. We address this challenge by adapting the error generator formalism – previously used to interpret noisy quantum gates by decomposing their error processes into physically meaningful sums of &#34;elementary errors&#34; – to MCMs. We deploy our new analysis on a transmon qubit device to tease out and quantify error mechanisms including amplitude damping, readout error, and imperfect collapse. We examine in detail how the magnitudes of these errors vary with the readout pulse amplitude, recover the key features of disp</p>
-                <p><a href="https://quantum-journal.org/papers/q-2026-12-18-2312/">Read original at Quantum journal</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>error_correction</category>
-            
-            <category>sensing</category>
-            
-        </item>
-        
-        <item>
-            <title>Parallel Composition of Quantum Differential Privacy: The Role of Measurement Restrictions</title>
-            <link>https://quantumcrier.com/posts/8ef6dac2.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/8ef6dac2.html</guid>
-            <pubDate>Fri, 18 Dec 2026 10:10:53 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows that the classic “maximum‑rule” of parallel composition survives in quantum differential privacy when the adversary is limited to product, LOCC, separable or PPT measurements, providing a clean semidefinite‑program characterization and exact privacy guarantees for entangled inputs. By pinpointing where the rule breaks down—under unrestricted global measurements even for simple depolarising channels—it gives designers of private quantum algorithms and sensing hardware concrete limits on composability and a quantitative bound on the loss of privacy. The results tie directly into recent work extending differential privacy to the quantum setting, offering both theoretical reassurance for modular protocol design and a practical warning that full‑scale collective measurements can erode guarantees.</p>
-                <p>Parallel composition is a basic principle of classical differential privacy: mechanisms acting on disjoint parts of a dataset admit a joint guarantee that is exactly as strong as the weakest component. For quantum channels, independently acting components may receive entangled inputs, and their outputs may be read by collective measurements, so whether the classical maximum rule survives is not clear. We study this question under Aaronson and Rothblum&#39;s local-operation notion of neighboring states, a natural quantum extension of classical single-record adjacency, and use the full privacy profile, which captures pure and approximate quantum differential privacy at once. When the changed input register is a qubit, we characterize the profile exactly through semidefinite programs on two-dimensional subspaces of the unchanged registers, with dual certificates that verify privacy without searching over inputs. We prove that the entire profile obeys the maximum rule against product, LOCC, separable, and PPT measurements for arbitrary entangled inputs and with no privacy assumption. In particular, the composite is exactly as pure-private as its least private component. Against unrestricted global measurements, the rule fails even for two copies of the depolarizing channel with parameter $1/5$. We bound the loss by an explicit factor determined by the pure-privacy factors of the unchanged channels, and recover the maximum rule whenever these factors are at most $2$, which for depolarizing channels is exactly the entanglement-breaking regime $p\geq2/3$. At $\varepsilon=0$, the privacy profile is the dual of a quantum transport norm on states. We compute this dual via four-dimensional semidefinite programs, and the norm contracts under every tensor product of qubit channels by a coefficient we determine exactly, which sharpens a recent condition for noisy circuits to forget their input.</p>
-                <p><a href="https://arxiv.org/abs/2612.30440v1">Read original at arXiv CS (cs.CR, cs.ET)</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>sensing</category>
-            
-        </item>
-        
-        <item>
-            <title>Quobly Details a Full CMOS Platform For Silicon Quantum Processors</title>
-            <link>https://quantumcrier.com/posts/45ec4b1e.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/45ec4b1e.html</guid>
-            <pubDate>Fri, 18 Dec 2026 09:00:38 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it marks the first publicly documented full‑CMOS platform that co‑integrates silicon spin qubits with their control and readout circuitry on a commercial 28 nm FD‑SOI process, dramatically shrinking the cryogenic interconnect bottleneck that has limited scaling of solid‑state quantum processors. By showing single‑ and two‑qubit gates alongside high‑fidelity readout on the same chip, Quobly and STMicroelectronics demonstrate a clear path toward leveraging existing semiconductor foundries for mass‑producing quantum chips, echoing recent Intel and IBM efforts to embed control electronics but with a silicon‑spin advantage in coherence. The results are promising yet still early‑stage; further work on error rates, thermal budgets, and integration of larger qubit arrays will be needed before the approach can compete with more mature superconducting platforms.</p>
-                <p>Insider Brief Quobly and STMicroelectronics presented a joint paper at IEDM 2026 detailing a platform that integrates silicon spin qubits and their control and readout electronics using a commercial semiconductor manufacturing process. The QSOI platform, built on STMicroelectronics’ 28-nanometer FD-SOI process, enabled Quobly to demonstrate qubit readout and single- and two-qubit gates on a single […]</p>
-                <p><a href="https://thequantuminsider.com/2026/12/18/quobly-details-a-full-cmos-platform-for-silicon-quantum-processors/">Read original at The Quantum Insider</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>industry</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>ORCA Computing Closes £32 ($40.9M USD) Million Series B, Appoints Graham Cairns as CTO, and Advances ProQure Nonlinear Photonic System</title>
-            <link>https://quantumcrier.com/posts/e80f5c45.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/e80f5c45.html</guid>
-            <pubDate>Thu, 17 Dec 2026 19:09:30 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article marks a significant milestone for photonic quantum computing, as ORCA Computing’s £32 million Series B round signals strong investor confidence that its PT‑3 nonlinear photonic accelerators are ready to move beyond prototype labs into enterprise data centers. The infusion of capital and the appointment of Graham Cairns as CTO accelerate manufacturing scale‑up at a time when rivals such as Xanadu and PsiQuantum are also pushing toward commercial‑grade photonic hardware, underscoring a broader industry shift toward room‑temperature, fiber‑compatible quantum processors. While the funding will help address current bottlenecks in device yield and integration, practical deployment will still hinge on demonstrating error‑corrected performance that can reliably augment classical workloads.</p>
-                <p>ORCA Computing has closed a £32 ($40.9M USD) million Series B funding round, bringing the company’s total capital raised to £56.3 ($71.0M USD) million. The capital will be directed toward manufacturing and deploying additional PT-3 photonic quantum accelerators into enterprise data centers. The post ORCA Computing Closes £32 ($40.9M USD) Million Series B, Appoints Graham Cairns as CTO, and Advances ProQure Nonlinear Photonic System appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/orca-computing-closes-32-40-9m-usd-million-series-b-appoints-graham-cairns-as-cto-and-advances-proqure-nonlinear-photonic-system/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>industry</category>
-            
-        </item>
-        
-        <item>
-            <title>High-fidelity in-place preparation of logical states in qLDPC codes for universal computation</title>
-            <link>https://quantumcrier.com/posts/8a658ea8.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/8a658ea8.html</guid>
-            <pubDate>Thu, 17 Dec 2026 18:50:16 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article tackles a long‑standing bottleneck in using high‑rate quantum low‑density parity‑check (qLDPC) codes for universal computation by showing how logical resource states can be merged directly on the same physical qubits without costly state transfer. The newly introduced “in‑place escape” protocol preserves the full distance of the original patches, enabling transversal CNOT, T, S and controlled‑Z layers with only one or two extra CNOTs—a dramatic reduction in overhead compared with earlier gate‑teleportation schemes. By demonstrating concrete constructions such as a [[170,10,17]] colour‑code block and a [[92,4,13]] quantum Golay block, the work bridges recent advances in high‑performance error‑correcting codes with practical fault‑tolerant gate sets, bringing scalable qLDPC architectures closer to experimental realization.</p>
-                <p>Gate teleportation offers a route to addressable universal computation in high-rate quantum low-density parity-check codes, but it requires suitable logical resource states within a single resource block. Preparing and transferring these inhomogeneous states can incur substantial overhead, creating a bottleneck for logical computation even when the code provides an efficient quantum memory. In this work, we introduce in-place escape, which addresses this bottleneck by transferring an arbitrary logical state from separate code patches into a shared block by measuring the target stabilisers on the same data qubits. We establish conditions for this transfer to preserve logical information in general stabiliser codes and derive an exact expression for the escape distance against incoming data errors under ideal measurements. These conditions guide the construction of Abelian and non-Abelian two-block group-algebra codes whose clustered logical $X$ and $Z$ operators are inherited from the patches, allowing resources prepared by different methods to be combined while preserving entanglement between them. Ten distance-five colour-code patches yield a $[[170,10,17]]$ code, while four distance-seven quantum Golay patches yield a $[[92,4,13]]$ code, in both cases retaining the full patch distance during escape. These resource blocks enable $T$, $S$ and controlled-$Z$ layers with one or two transversal CNOTs and logical $Z$ readouts. Three transversal CNOT layers with stabiliser resources suffice for Hadamard gates, completing an addressable universal gate set. Exact end-to-end non-Clifford simulations of preparation and in-place escape into a $[[170,10,17]]$ block yield logical error rates near $10^{-10}$ per logical $|T\rangle$ state under circuit-level depolarising noise at $p=10^{-3}$, with spacetime costs as low as $1.89\times10^4$ qubit$\cdot$layers per output.</p>
-                <p><a href="https://arxiv.org/abs/2612.29389v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>simulation</category>
-            
-            <category>sensing</category>
-            
-        </item>
-        
-        <item>
-            <title>The Thermodynamic Value of Prediction with Quantum Memory</title>
-            <link>https://quantumcrier.com/posts/85c3b07a.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/85c3b07a.html</guid>
-            <pubDate>Thu, 17 Dec 2026 18:46:21 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article demonstrates a concrete thermodynamic benefit of storing quantum predictive information: a single‑qubit memory can extract more work from a correlated quantum source than any finite classical memory, even when the source’s correlations are purely classical. By framing the gain in mean work as the retained quantum predictive information, it bridges recent advances in quantum Maxwell‑demon experiments and resource‑theoretic thermodynamics, showing that quantum memories can turn prediction into a measurable energy advantage. The result suggests new design principles for quantum engines and sensors that exploit temporal correlations, while also highlighting that the advantage hinges on precise timing of measurements rather than exotic hardware.</p>
-                <p>The second law of thermodynamics links a classical agent&#39;s predictive information to its ability to extract work. To investigate this connection in the quantum regime, we model the agent as a transducer that sequentially processes correlated quantum systems and can retain quantum information in memory. For transducers that thermalize their outputs, we show that, in units of $k_{\mathrm{B}}T$, the gain in mean work value over optimal memoryless processing equals the quantum predictive information retained in memory, while the gap to the quantum optimum equals the quantum predictive information lost. The mean work value, given by the time-averaged decrease in nonequilibrium free energy, admits two operational interpretations involving learning followed by a single work-extraction step and sequential work extraction from parallel source-transducer pairs. For a source encoding a symmetric binary Markov chain in nonorthogonal pure qubit states, we analytically derive the optimal mean work value achievable with classical memory. This optimum is attained by an adaptive Bayesian strategy that maximizes predictive information about the next input at each step. We also find that one bit of classical memory suffices to attain this optimum. Finally, we show that delaying the measurements of this one-bit strategy by a single step allows a one-qubit transducer to outperform every finite classical-memory transducer, even though the source&#39;s temporal correlations arise entirely from classical dynamics.</p>
-                <p><a href="https://arxiv.org/abs/2612.29371v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>sensing</category>
-            
-            <category>policy</category>
-            
-        </item>
-        
-        <item>
-            <title>False vacuum decay near a tricritical point on quantum hardware</title>
-            <link>https://quantumcrier.com/posts/68e8ac48.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/68e8ac48.html</guid>
-            <pubDate>Thu, 17 Dec 2026 18:45:24 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article demonstrates that today’s noisy intermediate‑scale quantum processors can already capture the subtle real‑time physics of false‑vacuum decay, a benchmark problem long deemed out of reach for classical simulation. By combining tensor‑network validation with error‑mitigation techniques on an 80‑qubit IBM device, the authors show that semiclassical scaling and kink‑mass predictions survive realistic circuit depths, highlighting both the promise and current limits of Trotterised dynamics on hardware. The work therefore marks a concrete step toward using quantum computers for non‑perturbative field‑theory simulations, while underscoring that further advances in noise reduction and deeper circuits will be needed to tackle more complex vacuum‑transition phenomena.</p>
-                <p>False-vacuum decay is a paradigmatic non-perturbative phenomenon whose real-time dynamics remain challenging to simulate classically. Quantum computers offer a promising alternative, but resolving these dynamics on noisy hardware requires careful validation. The O&#39;Brien-Fendley spin chain provides a controlled setting to test semiclassical predictions and assess the capabilities of present-day quantum processors. The model supports a phase with three coexisting vacua, near to its tricritical point, whose degeneracy is lifted by a longitudinal symmetry-breaking magnetic field to produce metastable states. We show using tensor-network simulations that the decay rates exhibit the expected semiclassical scaling, consistent with predictions based on an independently calculated kink mass. We implement the corresponding Trotterised dynamics on an IBM quantum processor using 80 qubits. Benchmarking the hardware results against TDVP and noiseless Trotterised tensor-network simulations distinguishes Trotterisation errors from hardware noise and identifies the limitations imposed by circuit depth. Among the error-mitigation techniques tested, operator decoherence renormalisation substantially improves agreement with noiseless circuit simulations, enabling the hardware measurements to resolve how false-vacuum dynamics depends on the magnetic field strength.</p>
-                <p><a href="https://arxiv.org/abs/2612.29370v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>simulation</category>
-            
-            <category>sensing</category>
-            
-        </item>
-        
-        <item>
-            <title>Complete classification of distance-hereditary graphs and graph states: Local complementation orbits and entanglement classes</title>
-            <link>https://quantumcrier.com/posts/6245f238.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/6245f238.html</guid>
-            <pubDate>Thu, 17 Dec 2026 18:24:59 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article delivers the first full taxonomy of distance‑hereditary graph states by mapping their local‑complementation orbits to simple bipartite‑entanglement invariants, thereby turning a notoriously hard classification problem into a tractable tree‑based description. By proving Bouchet’s conjecture for this family and showing that each inner node of the strong split tree contributes an independent binary label, the authors give a concrete recipe for identifying all stabilizer states with entanglement width ≤ 1—including widely used GHZ, linear‑cluster, and repeater states. The result streamlines resource‑state verification and could simplify compilation and error‑correction schemes that rely on these low‑width graph states. Its impact is limited to distance‑hereditary graphs, so extending the approach to more general stabilizer families remains an open challenge.</p>
-                <p>The classification of graphs is an important problem in both graph theory and quantum information. Graphs support a notion of local equivalence through local complementation, with the corresponding graph states in quantum information supporting a similar notion of equivalence under stochastic local operations and classical communication (SLOCC). For distance-hereditary (DH) graphs, whose graph states include GHZ, linear cluster, and repeater states, the two notions are known to coincide. We present a complete classification of the equivalence classes known as local complementation orbits for all labeled DH graphs. This directly yields an entanglement classification for the corresponding graph states that extends to all stabilizer states of entanglement width at most one. We show that these classes are fully determined by bipartite entanglement. In graph-theoretical terms, a DH graph is related by local complementations to every graph with the same cut-rank function, proving for DH graphs a conjecture of Bouchet that is false in general. Our classification builds on the split decomposition of graphs. We find a local complementation invariant bit for every junction of the strong split tree of the graph, i.e. every inner node with no graph vertex attached. The strong split tree and these bits completely specify each orbit, and a strong split tree with $β$ junctions carries exactly $2^β$ orbits. The tree and the bits are both determined by bipartite entanglement, with each bit given by the parity of the entanglement across a single bipartition read off from the tree. The classification is constructive and gives efficient algorithms to decide local equivalence in linear time, reach a normal form, and compute orbit sizes.</p>
-                <p><a href="https://arxiv.org/abs/2612.29324v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>algorithms</category>
-            
-        </item>
-        
-        <item>
-            <title>Shift-Invert Matrix-Product-State Branch Analysis for Superconducting Quantum Processors</title>
-            <link>https://quantumcrier.com/posts/1fa95110.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/1fa95110.html</guid>
-            <pubDate>Thu, 17 Dec 2026 18:22:33 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article presents a new shift‑invert matrix‑product‑state branch analysis (SIMBA) that can follow individual dressed eigenstates as interactions are turned on, allowing researchers to model superconducting arrays with dozens of qubits and hundreds of couplers—sizes far beyond the reach of exact diagonalization. By accurately tracking residual ZZ shifts and delocalisation of single‑excitation states, SIMBA gives hardware engineers a practical tool for calibrating cross‑talk and improving gate fidelity on next‑generation processors. The approach builds on recent tensor‑network advances and demonstrates that even exponentially large Hilbert spaces can be tamed in the low‑excitation regime, though extending it to highly excited or strongly correlated dynamics will require further work.</p>
-                <p>As superconducting quantum processors grow in size, modelling large (sub)systems becomes essential to device design and calibration, since residual couplings between nearby modes produce effects that models of small subsystems cannot capture. Such modelling is intrinsically challenging. The Hilbert space grows exponentially with the number of modes, which restricts exact diagonalization to small subsystems. Further, the relevant states (such as computational basis states) are excited dressed states that must often be identified with the bare states from which they originate, in a spectrum that becomes denser with system size. Here, we introduce the shift-invert matrix-product-state branch analysis (SIMBA), which tracks the dressed eigenstate from a chosen bare product state as interactions are gradually turned on. At every step, the state and energy obtained at the previous step serve as the initial state and target energy of a shift-invert calculation on matrix product states. Expressing the Floquet problem in Shirley space extends the method to driven systems. We illustrate SIMBA on two-dimensional arrays of transmon qubits connected by tunable transmon couplers. We compute all single-excitation dressed states of an array of 77 qubits and 136 couplers, with a Hilbert space of dimension $\sim10^{111}$, and identify which of them delocalize. In a $5\times5$ array, we resolve the shifts of the residual ZZ interaction induced by two excited couplers with an estimated error of at most 10 Hz. In the same array under readout drive, with a Hilbert space of dimension $\sim10^{36}$, we locate a measurement-induced transition in which the excitation of the measured qubit is transferred to two couplers. These examples illustrate the kind of information that SIMBA gives access to for devices beyond the reach of exact diagonalization.</p>
-                <p><a href="https://arxiv.org/abs/2612.29320v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>sensing</category>
-            
-        </item>
-        
-        <item>
-            <title>Fault-Tolerant Quantum Computation with a Constant Fraction of Adversarial Errors</title>
-            <link>https://quantumcrier.com/posts/313527ba.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/313527ba.html</guid>
-            <pubDate>Thu, 17 Dec 2026 18:12:57 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows that a universal quantum computer can tolerate a constant‑fraction of deliberately chosen errors on its qubits while still delivering exact results, pushing fault‑tolerance from the previously vanishing‑as‑size budgets to truly scalable protection with only a negligible space overhead. By extending the constant‑overhead theorem to an adversarial setting and achieving near‑optimal qubit efficiency (N≈(1+ε)L), it bridges a gap between abstract threshold proofs and realistic hardware where correlated or malicious noise may arise. The result sharpens our theoretical limits on error rates, though it still assumes ideal encoded inputs, perfect classical processing, and final decoding, so translating the scheme into near‑term devices will require careful engineering of those components.</p>
-                <p>How much noise can a quantum computer withstand when the noise is chosen by an adversary? We prove that universal quantum computation can tolerate adversarial faults on a constant fraction of all physical qubits at every time step, with constant space overhead. The adversary may choose its targets adaptively, act coherently and keep a quantum memory, and the simulation is nevertheless exact. We assume encoded inputs, ideal final decoding and free noiseless classical computation. This gives an adversarial counterpart of the constant-overhead quantum fault-tolerance theorem. In fact the space overhead can be made arbitrarily close to one. For every fixed $0 &lt; \varepsilon \le 1/2$ and all sufficiently large $L$, every unitary Clifford-Toffoli circuit on $L$ qubits with $t$ Toffoli gates has an exact encoded simulation on $N\le(1+\varepsilon)L$ physical qubits, ancillas included, with depth $\varepsilon^{-O(1)}(L+t)$, that tolerates a fault budget of $\varepsilon^{O(1)}N$ at input and in every layer. Previously, Breuckmann, Golowich, and Vazirani achieved an almost-linear fault budget with polynomial width, so that the guaranteed fraction of faults vanishes as the computer grows. We raise the fraction to a constant and reduce the width to $(1+\varepsilon)L$, at the cost of a sequential simulation.</p>
-                <p><a href="https://arxiv.org/abs/2612.29299v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>simulation</category>
-            
-        </item>
-        
-        <item>
-            <title>Optimizing Majorana parity qubits in hybrid quantum-dot-based Kitaev chains</title>
-            <link>https://quantumcrier.com/posts/a6afc44a.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/a6afc44a.html</guid>
-            <pubDate>Thu, 17 Dec 2026 17:51:48 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows how a modest redesign of the coupler between two artificial Kitaev chains can turn a fragile Majorana parity qubit into a fast, relatively coherent device by engineering noise‑sweet spots that tame $1/f$ charge fluctuations. By linking microscopic gate‑voltage control to dephasing mechanisms, the authors bridge the gap between recent demonstrations of single‑shot parity readout and the practical need for scalable, high‑quality operations—pushing quality factors above 10² at ~100 MHz rates. The work positions hybrid quantum‑dot architectures as a realistic stepping stone toward more robust topological qubits while reminding readers that full topological protection still requires further engineering of the coupling scheme.</p>
-                <p>Artificial Kitaev chains, built from quantum-dots coupled through superconductor-semiconductor hybrid segments, offer a bottom-up route to Majorana zero modes. Recent experiments have demonstrated sweet-spots, single-shot parity readout and coherent parity oscillations between two chains, realizing the first Majorana parity qubit. As qubit operations are not topologically protected, the coupler between the chains is critical for coherence. We develop a microscopic framework for hybrid quantum-dot arrays including $1/f$ charge noise, linking qubit dynamics and dephasing directly to experimental gate voltages. We uncover the distinct dephasing regimes and their underlying microscopic mechanisms, and show that replacing a normal quantum-dot coupler with a proximitized hybrid segment introduces noise sweet-spots and suppresses near-resonance dephasing. Together with holistic, noise-aware optimization of the Majorana sweet spots, this architecture enables fast ($\sim 100$ MHz) coherent operations with quality factors above $10^2$ in extended chains.</p>
-                <p><a href="https://arxiv.org/abs/2612.29250v1">Read original at arXiv Condensed Matter</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>algorithms</category>
-            
-        </item>
-        
-        <item>
-            <title>Andreev Hole Spin Qubit</title>
-            <link>https://quantumcrier.com/posts/88a55f74.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/88a55f74.html</guid>
-            <pubDate>Thu, 17 Dec 2026 17:25:32 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows that an Andreev‑based hole spin qubit can be realized in planar germanium without relying on a sizable zero‑field spin‑orbit split, overturning the main limitation that has kept the approach confined to materials with strong intrinsic splitting. By deriving a Luttinger‑Kohn Hamiltonian that includes magnetotunneling and Knight‑shift effects, the authors demonstrate that the superconducting phase itself becomes a tunable spin knob, offering phase‑dependent quantization axes and sweet‑spot operation for fast, all‑electrical control. The result widens the material palette for hybrid superconductor–semiconductor qubits and could accelerate integration of germanium quantum dots into scalable, low‑noise quantum processors, provided that experimental implementations can achieve the required gate‑tunable barriers and coherence times.</p>
-                <p>Hole spins in planar germanium (Ge) combine all-electrical control, sweet spots, and weak hyperfine coupling. Embedding a Ge quantum dot in a Josephson junction would add the superconducting phase as a control knob, as proposed for Andreev spin qubits, a promising route whose practical appeal has so far relied on a zero-field spin-orbit splitting that may be small for planar Ge junctions. Here we show that such a splitting is not a prerequisite for defining an Andreev hole spin qubit in planar Ge, which makes this architecture viable in a wider range of junctions and materials. We consider a quantum dot in a planar Ge hole gas, coupled through two gate-tunable barriers to two proximitized regions, described by a Hamiltonian derived from a Luttinger-Kohn model. In a magnetic field, two mechanisms, the magnetotunneling and the Knight shift, produce a spin-dependent Josephson term that is not parallel to the Zeeman field. Importantly, this results in a spin quantization axis and Larmor vector which are phase dependent, thus making the superconducting phase a spin knob with clear spectroscopic fingerprints. Every knob can be chosen to protect operation at sweet spots with fast resonant and baseband manipulation within a single dot. These results bring Andreev hole spin qubits within reach of platforms where the zero-field splitting is small: a spin-orbit splitting, where present, enhances the tunability, but is not a requirement.</p>
-                <p><a href="https://arxiv.org/abs/2612.29201v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>simulation</category>
             
         </item>
         

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Connectivity in Quantum Generative Models: When Less Is Enough | Quantum Crier</title>
+    <meta name="description" content="In classical restricted Boltzmann machines (RBMs) with $n$ visible and $m$ hidden units, coupling each hidden unit to $k$ visible units merely cuts per-step eva">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Local Connectivity in Quantum Generative Models: When Less Is Enough">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 22, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+        </div>
+        <h1>Local Connectivity in Quantum Generative Models: When Less Is Enough</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 21, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article shows that quantum Boltzmann machines do not always need all‑to‑all couplings—many useful generative tasks can be learned with far fewer connections, dramatically lowering the number of noisy two‑qubit gates required on near‑term hardware. By introducing a tunable family of target distributions based on measurement‑induced phase transitions, the authors demonstrate that the minimal sufficient connectivity drops from full to essentially single‑site as entanglement is reduced, providing a concrete metric for designing sparse quantum neural networks. The result bridges theory and experiment, suggesting that future quantum processors can focus on improving gate fidelity rather than scaling up connectivity while still achieving competitive performance with classical RBMs.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>In classical restricted Boltzmann machines (RBMs) with $n$ visible and $m$ hidden units, coupling each hidden unit to $k$ visible units merely cuts per-step evaluation cost from $O(nm)$ to $O(km)$ operations, so all-to-all connectivity is the default. Reducing $k$ in quantum Boltzmann machines (QBMs) also cuts operations; however, extra couplings here require noisy physical gates rather than the reliable arithmetic operations of classical RBMs, adding overhead and error. Finding the fewest couplings therefore pays off more in QBMs, which we formalise as the minimum sufficient connectivity $k^*(q,ε)$: the smallest $k$ at which a given model learns a target distribution $q$ within tolerance $ε$. Using semi-quantum RBMs (sqRBMs) as a testbed, we find $k^*&lt;n$ on standard benchmarks for every target except parity, which provably requires full connectivity. To probe target dependence, we introduce a physically grounded continuously tunable family of targets for generative models built from monitored quantum circuits that exhibit measurement-induced phase transitions. A single parameter, the measurement rate $p$, controls entanglement and continuously tunes the learning difficulty of the output bitstring distributions. As the rate increases, $k^*$ falls steadily from near $n$ to $1$ for all visible system sizes studied ($n\le 12$). At matched numbers of visible and hidden units, sqRBMs require no more connectivity on average than classical RBMs and reach target accuracy on the hardest targets, where classical models mostly fail. For Gibbs-state preparation circuits compiled to an IBM heavy-hex device, lowering $k$ sharply cuts the routing-dominated two-qubit gate count. Connectivity in QBMs is thus not a fixed default but a target-dependent design choice. We release the generator and training code so others can test their own models on this benchmark.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.35363v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Local%20Connectivity%20in%20Quantum%20Generative%20Models%3A%20When%20Less%20Is%20Enough&url=https://quantumcrier.com/posts/b158b2d7.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/b158b2d7.html&title=Local%20Connectivity%20in%20Quantum%20Generative%20Models%3A%20When%20Less%20Is%20Enough" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
