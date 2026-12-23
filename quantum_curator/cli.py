@@ -1472,11 +1472,11 @@ if __name__ == "__main__":
 
 
 @cli.command("share-qday-clock")
-@click.option("--clock-url", default="https://icqubit.com/data/clock_state.json", show_default=True,
+@click.option("--clock-url", default="https://qwashed.com/data/clock_state.json", show_default=True,
               help="Signed capability-clock artifact.")
-@click.option("--posture-url", default="https://icqubit.com/data/posture_state.json", show_default=True,
+@click.option("--posture-url", default="https://qwashed.com/data/posture_state.json", show_default=True,
               help="Signed posture artifact (404 tolerated → clock-only post). Pass '' to skip.")
-@click.option("--link", default="https://icqubit.com", show_default=True,
+@click.option("--link", default="https://qwashed.com", show_default=True,
               help="Link placed at the end of the post (gets a clickable facet).")
 @click.option("--date", "post_date", default=None,
               help="Idempotency date YYYY-MM-DD (default: today, America/Chicago).")

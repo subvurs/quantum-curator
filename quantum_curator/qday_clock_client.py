@@ -2,7 +2,7 @@
 
 The Curator is a *consumer* of the clock here (the reverse of
 ``qday_export``, where it is the producer of the manifest). Both signed
-artifacts are fetched over HTTPS from icqubit.com:
+artifacts are fetched over HTTPS from qwashed.com (icqubit.com until Dec 2026):
 
 * ``data/clock_state.json``   — capability reading (hours to midnight)
 * ``data/posture_state.json`` — posture reading (label + number), v0.3+
@@ -28,9 +28,14 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-CLOCK_STATE_URL = "https://icqubit.com/data/clock_state.json"
-POSTURE_STATE_URL = "https://icqubit.com/data/posture_state.json"
-CLOCK_LINK = "https://icqubit.com"
+# The clock moved from icqubit.com to qwashed.com in Dec 2026 (icqubit.com now
+# serves the ICQubit platform). The old host is kept as a fetch fallback for the
+# transition only; the public link is the new home.
+CLOCK_HOME = "https://qwashed.com"
+CLOCK_STATE_URL = f"{CLOCK_HOME}/data/clock_state.json"
+POSTURE_STATE_URL = f"{CLOCK_HOME}/data/posture_state.json"
+CLOCK_LINK = CLOCK_HOME
+LEGACY_HOST = "https://icqubit.com"
 PUBKEY_ENV = "QDAY_CLOCK_PUBKEY_B64"
 BLUESKY_LIMIT = 300
 
@@ -105,7 +110,20 @@ def fetch_clock_reading(
         try:
             clock = _get_json(client, clock_url)
         except httpx.HTTPError as exc:
-            raise ClockFetchError(f"clock_state fetch failed: {exc}") from exc
+            # transition (Dec 2026): if the new home does not serve yet, read the
+            # old one, loudly, so the daily card and post do not go dark for a day
+            if clock_url.startswith(CLOCK_HOME):
+                legacy = clock_url.replace(CLOCK_HOME, LEGACY_HOST, 1)
+                logger.warning("clock_state fetch from %s failed (%s); trying legacy host %s",
+                               clock_url, exc, legacy)
+                try:
+                    clock = _get_json(client, legacy)
+                    if posture_url and posture_url.startswith(CLOCK_HOME):
+                        posture_url = posture_url.replace(CLOCK_HOME, LEGACY_HOST, 1)
+                except httpx.HTTPError as exc2:
+                    raise ClockFetchError(f"clock_state fetch failed on both hosts: {exc2}") from exc2
+            else:
+                raise ClockFetchError(f"clock_state fetch failed: {exc}") from exc
         verified = _verify_if_pinned(clock, "clock_state")
 
         posture: dict[str, Any] | None = None

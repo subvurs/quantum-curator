@@ -543,7 +543,7 @@ class BlueskySharer:
         text: str,
         *,
         post_date: str,
-        link: str = "https://icqubit.com",
+        link: str = "https://qwashed.com",
         clock_hours: float | None = None,
         posture_label: str | None = None,
         posture_reading: float | None = None,

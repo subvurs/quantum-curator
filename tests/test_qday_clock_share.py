@@ -31,7 +31,7 @@ def test_render_within_limit_and_mentions_both_readings() -> None:
     assert len(text) <= 300
     assert "15.4 h to midnight" in text
     assert "Posture: urgent (0.46)" in text
-    assert text.endswith("https://icqubit.com")
+    assert text.endswith("https://qwashed.com")
     assert "predict" not in text.lower()
 
 
@@ -44,9 +44,9 @@ def test_render_clock_only_when_posture_missing() -> None:
 
 def test_render_never_exceeds_300_with_long_label() -> None:
     text = qc.render_clock_post(
-        _reading(posture_label="x" * 120), post_date=date(2026, 12, 7), link="https://icqubit.com"
+        _reading(posture_label="x" * 120), post_date=date(2026, 12, 7), link="https://qwashed.com"
     )
-    assert len(text) <= 300 and text.endswith("https://icqubit.com")
+    assert len(text) <= 300 and text.endswith("https://qwashed.com")
 
 
 def _transport(clock: dict | None, posture: dict | None, posture_status: int = 200):
