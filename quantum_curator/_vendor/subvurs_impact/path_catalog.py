@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from typing import Iterable
 
-PATH_CATALOG_VERSION = "v0.2.0-20260714"
+PATH_CATALOG_VERSION = "v0.2.1-20261215"
 
 
 # HISTORICAL CORE THEORY — falsified / retracted, do not cite as findings.
@@ -144,8 +144,9 @@ PATHS: dict[str, dict] = {
         "key": "qfabric",
         "name": "Qfabric",
         "track": "path_a",
-        "version": "v0.4.0 (May 25, 2026)",
+        "version": "v0.8.1-archived (Dec 21, 2026); status: archived; 478/478 tests frozen",
         "summary": (
+            "ARCHIVED Dec 21, 2026 (decision: path_a_qfabric/V081_ARCHIVE_DECISION.md). Keep matching cutting/orchestration news — it tracks the competitors that closed this path (qiskit-addon-cutting, NASQ, MOSAIQC, NoTaDS). Historical summary follows. "
             "vendor-neutral cross-vendor quantum compute fabric. 14-gate "
             "IR + Qiskit/Cirq frontends + Piveteau-Sutter CX gate-cut + "
             "wire-cut LCU. Hardware validated: 2-Bell-pair split across "
@@ -205,17 +206,29 @@ PATHS: dict[str, dict] = {
         "key": "questimator",
         "name": "Questimator",
         "track": "path_c",
-        "version": "hardware pilots ibm_marrakesh + ibm_fez",
+        "version": (
+            "tracker positioning Dec 15, 2026; three hardware pilots "
+            "(ibm_marrakesh Apr 22/25, ibm_fez Apr 27 + closed-loop "
+            "Jul 30–Aug 1, 2026)"
+        ),
         "summary": (
-            "classical-Nyx γ (decoherence-rate) estimator for NyxNet. "
-            "Werner F(t) = 1/4 + (F₀-1/4)·exp(-γt). 9000-trial "
-            "benchmark wins every (k, N_shot) cell vs MLE/log-linear "
-            "LS/EKF/Bayes-MCMC; 45% global median-log-error reduction "
-            "vs Bayes-MCMC. Hardware pilot trail: ibm_marrakesh 6q "
-            "(Apr 22 — initial inverse-scaling gate failed +0.886 due "
-            "to γ-grid mismatch; QuestimatorConfig.hardware() restored "
-            "to -0.35); ibm_fez 10q (Apr 27 — correlation -0.63, 9/10 "
-            "per-qubit win)."
+            "NyxNet's decoherence-rate (γ) tracker: bounded log-grid "
+            "Bayesian posterior mean over γ with F₀ fixed, Werner "
+            "F(t) = 1/4 + (F₀-1/4)·exp(-γt), optional Gaussian prior on "
+            "log γ for closed-loop prior carriage across calibration "
+            "cycles (estimate_gamma_grid_posterior; kernel='grid' "
+            "default, 'nbee_legacy' retained only for artifact replay). "
+            "Not novel; not a competitor to curve-fit / "
+            "Qiskit-Experiments / adaptive-Bayesian T1 tools; no Nyx "
+            "mechanism. Validated as a tracker: closed-loop "
+            "prior-carriage pilot ibm_fez Jul 30–Aug 1, 2026 WEAK-GO "
+            "(8/10 cells); k=3 advantage over MLE 1.65–2.2x on saved "
+            "hardware traces = bounded support. Ties a model-matched "
+            "MCMC and the plain grid posterior mean everywhere. RETIRED "
+            "(DNU tag questimator_vs_mcmc_advantage): 'wins every cell "
+            "vs 4 baselines', '0.118 vs 0.215 / 45% vs Bayes-MCMC', "
+            "'6x over MLE' (Jul 28, 2026 remap bug), 'inverse-scaling "
+            "signature -0.79/-0.35/-0.63' — do not cite."
         ),
         "relevant": (
             "T1/T2 fitting, channel tomography, fidelity decay "
@@ -249,8 +262,15 @@ PATHS: dict[str, dict] = {
         "key": "qalyx",
         "name": "Qalyx",
         "track": "path_e",
-        "version": "v0.9.3 (May 13, 2026); 550+/550+ tests",
+        "version": "v0.9.4-archived (Dec 8, 2026); status: archived; 544/544 tests frozen",
         "summary": (
+            "ARCHIVED Dec 8, 2026 (decision: path_e_qalyx/docs/decisions/"
+            "V094_ARCHIVE_DECISION.md). Keep matching decoder news — it "
+            "tracks the competitors that closed this path (Pelagos, "
+            "Relay-BP, Tesseract, ldpc) — but decoder/calibration items now "
+            "route to QCert (LDPC information reconciliation, "
+            "blackbox/shared/qkd_reconciliation) and Qjoblake (cross-vendor "
+            "calibration normalization). Historical description: "
             "vendor-neutral qLDPC decoder library. Rust BP+OSD kernel "
             "(byte-identical since v0.2.0); BB-code circuit-level noise "
             "via depth-7 Bravyi schedule; PyMatching MWPM cross-check; "
@@ -262,7 +282,9 @@ PATHS: dict[str, dict] = {
             "into DEM (LER 2.00% → 0.70% at p=1.5e-2 + atom_loss=5e-2). "
             "Hardware honesty: two prior live LER ≈ 0.5 results "
             "reclassified as off-roadmap (BB codes need degree-6, plain "
-            "Heron is degree-3 heavy-hex)."
+            "Heron is degree-3 heavy-hex). The v0.6.1/v0.7 LER advantage "
+            "over Roffe BP+OSD was a BP-schedule artifact (DO-NOT-USE: "
+            "qalyx_roffe_ler_advantage)."
         ),
         "relevant": (
             "qLDPC, BB codes, BP+OSD, decoder benchmarks, neutral-atom "
