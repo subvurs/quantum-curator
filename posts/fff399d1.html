@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Obfuscation of Quantum Channels | Quantum Crier</title>
+    <meta name="description" content="We construct a reusable, non-interactive classical obfuscator for all polynomial-size quantum circuits in the classical oracle model, assuming post-quantum one-">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Classical Obfuscation of Quantum Channels">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 25, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/cryptography.html" class="topic-tag topic-cryptography">cryptography</a>
+            
+            <a href="/topics/simulation.html" class="topic-tag topic-simulation">simulation</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+        </div>
+        <h1>Classical Obfuscation of Quantum Channels</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 24, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article shows that, under standard post‑quantum assumptions, any polynomial‑size quantum circuit can be wrapped in a purely classical “obfuscator” that lets users evaluate the channel repeatedly without storing quantum data, a stark departure from earlier schemes that required fragile quantum states. By leveraging superposition queries to hidden classical functions and teleporting each gate through Bell pairs, the construction achieves simulation‑based security and even indistinguishability obfuscation for nearly identical channels, opening a realistic path toward protecting quantum software and delegating secure quantum computation. The result is significant because it bridges classical cryptographic obfuscation techniques with quantum hardware, though its reliance on an oracle model means practical deployment will still require further engineering breakthroughs.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>We construct a reusable, non-interactive classical obfuscator for all polynomial-size quantum circuits in the classical oracle model, assuming post-quantum one-way functions. An obfuscated program consists of a public string and hidden classical functions queried in superposition. Evaluation applies the circuit&#39;s channel with exponentially small error, even on entangled inputs, and needs no quantum memory between uses. Prior obfuscators for general quantum circuits output a quantum state holding authenticated magic states. Our evaluator instead prepares a circuit-independent state by querying the classical functions and teleports every gate, including non-Clifford gates, through Bell pairs, with the measurements performed by further queries. We prove simulation-based security relative to an ideal functionality that answers forward, inverse, and complex-conjugate queries to a random Stinespring dilation of the channel. This implies indistinguishability obfuscation (iO) for circuits with negligibly close channels. Such queries are inherent to classical programs, whose evaluation can be repeated, inverted, and complex-conjugated. Indeed, we prove unconditionally that the programs of any correct classical obfuscator, with or without classical oracles, can be used to implement this functionality efficiently. Under our assumption, our obfuscator thus satisfies an oracle-model analogue of best-possible obfuscation among classical programs. In the classical oracle model, a reusable quantum state of superlogarithmic size is necessary and sufficient to achieve security without conjugate queries, assuming post-quantum one-way functions. In the plain model, even with conjugate queries, no correct classical obfuscator achieves simulation-based security for an explicit family of one-qubit phase gates. For this family, correct plain-model iO implies post-quantum one-way functions.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.41419v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Classical%20Obfuscation%20of%20Quantum%20Channels&url=https://quantumcrier.com/posts/fff399d1.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/fff399d1.html&title=Classical%20Obfuscation%20of%20Quantum%20Channels" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

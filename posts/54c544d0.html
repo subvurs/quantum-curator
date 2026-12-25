@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commit Once, Prove Every Edit: Post-Quantum Image Provenance from Signed Lattice Commitments | Quantum Crier</title>
+    <meta name="description" content="Hardware signatures under the Coalition for Content Provenance and Authenticity (C2PA) standard authenticate photos at capture, but routine edits such as croppi">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Commit Once, Prove Every Edit: Post-Quantum Image Provenance from Signed Lattice Commitments">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+<meta property="og:image" content="https://eprint.iacr.org/img/iacrlogo.png">
+<meta name="twitter:image" content="https://eprint.iacr.org/img/iacrlogo.png">
+<meta name="twitter:card" content="summary_large_image">
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 25, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/cryptography.html" class="topic-tag topic-cryptography">cryptography</a>
+            
+        </div>
+        <h1>Commit Once, Prove Every Edit: Post-Quantum Image Provenance from Signed Lattice Commitments</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>IACR ePrint</strong></span>
+            <span class="date">December 22, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+    <div class="post-hero-image">
+        <img src="https://eprint.iacr.org/img/iacrlogo.png" alt="Commit Once, Prove Every Edit: Post-Quantum Image Provenance from Signed Lattice Commitments" loading="eager"
+             onerror="this.parentElement.style.display='none'">
+    </div>
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article introduces Stele, a post‑quantum image‑provenance scheme that lets a camera embed a tiny lattice commitment at capture and later prove any edit—cropping, blurring, resizing, etc.—without re‑hashing the whole file, addressing a long‑standing gap in C2PA workflows where even minor edits break existing signatures. By relying solely on quantum‑resistant primitives (Module‑SIS commitments, ML‑DSA‑65 signatures, SHAKE256 and AES) and avoiding gigabyte‑scale RAM or elliptic‑curve tricks, Stele offers a practical path for manufacturers to future‑proof media authenticity against both classical and quantum attacks. The approach still presumes a trusted hardware base in the camera, so adoption will hinge on integrating such secure enclaves into consumer devices, but it could dramatically streamline provenance verification across newsrooms, social platforms, and legal evidence pipelines.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>Hardware signatures under the Coalition for Content Provenance and Authenticity (C2PA) standard authenticate photos at capture, but routine edits such as cropping, redaction, grayscale conversion, blurring, and resizing invalidate those signatures. Existing zero-knowledge provenance systems re-prove a camera hash in a large circuit, need gigabytes of camera RAM, or use pre-quantum elliptic curves. We present Stele, an image-edit provenance system without in-circuit hashing. At capture, the camera&#39;s trusted computing base decodes the JPEG into canonical pixels and computes a 2,560 B lattice commitment that is statistically hiding in zero-knowledge mode. The camera signs that digest with FIPS 204 ML-DSA-65. At edit time, an untrusted editor proves the edit by opening that commitment directly, with no hashing inside the proof. Stele relies only on quantum-resistant assumptions: Module-SIS, ML-DSA-65, SHAKE256, and AES. In the classical random-oracle and ideal-cipher models, we prove hones</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://eprint.iacr.org/2026/3532" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at IACR ePrint &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Commit%20Once%2C%20Prove%20Every%20Edit%3A%20Post-Quantum%20Image%20Provenance%20from%20Signed%20Lattice%20Commitments&url=https://quantumcrier.com/posts/54c544d0.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/54c544d0.html&title=Commit%20Once%2C%20Prove%20Every%20Edit%3A%20Post-Quantum%20Image%20Provenance%20from%20Signed%20Lattice%20Commitments" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

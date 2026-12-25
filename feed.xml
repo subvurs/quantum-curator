@@ -5,11 +5,651 @@
         <link>https://quantumcrier.com</link>
         <description>Daily curated quantum computing news and insights by Mark Eatherly</description>
         <language>en-us</language>
-        <lastBuildDate>Tue, 22 Dec 2026 12:58:08 +0000</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 13:53:01 +0000</lastBuildDate>
         <atom:link href="https://quantumcrier.com/feed.xml" rel="self" type="application/rss+xml"/>
         <managingEditor>Mark Eatherly</managingEditor>
         <webMaster>Mark Eatherly</webMaster>
 
+        
+        <item>
+            <title>Classical Obfuscation of Quantum Channels</title>
+            <link>https://quantumcrier.com/posts/fff399d1.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/fff399d1.html</guid>
+            <pubDate>Thu, 24 Dec 2026 18:51:44 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that, under standard post‑quantum assumptions, any polynomial‑size quantum circuit can be wrapped in a purely classical “obfuscator” that lets users evaluate the channel repeatedly without storing quantum data, a stark departure from earlier schemes that required fragile quantum states. By leveraging superposition queries to hidden classical functions and teleporting each gate through Bell pairs, the construction achieves simulation‑based security and even indistinguishability obfuscation for nearly identical channels, opening a realistic path toward protecting quantum software and delegating secure quantum computation. The result is significant because it bridges classical cryptographic obfuscation techniques with quantum hardware, though its reliance on an oracle model means practical deployment will still require further engineering breakthroughs.</p>
+                <p>We construct a reusable, non-interactive classical obfuscator for all polynomial-size quantum circuits in the classical oracle model, assuming post-quantum one-way functions. An obfuscated program consists of a public string and hidden classical functions queried in superposition. Evaluation applies the circuit&#39;s channel with exponentially small error, even on entangled inputs, and needs no quantum memory between uses. Prior obfuscators for general quantum circuits output a quantum state holding authenticated magic states. Our evaluator instead prepares a circuit-independent state by querying the classical functions and teleports every gate, including non-Clifford gates, through Bell pairs, with the measurements performed by further queries. We prove simulation-based security relative to an ideal functionality that answers forward, inverse, and complex-conjugate queries to a random Stinespring dilation of the channel. This implies indistinguishability obfuscation (iO) for circuits with negligibly close channels. Such queries are inherent to classical programs, whose evaluation can be repeated, inverted, and complex-conjugated. Indeed, we prove unconditionally that the programs of any correct classical obfuscator, with or without classical oracles, can be used to implement this functionality efficiently. Under our assumption, our obfuscator thus satisfies an oracle-model analogue of best-possible obfuscation among classical programs. In the classical oracle model, a reusable quantum state of superlogarithmic size is necessary and sufficient to achieve security without conjugate queries, assuming post-quantum one-way functions. In the plain model, even with conjugate queries, no correct classical obfuscator achieves simulation-based security for an explicit family of one-qubit phase gates. For this family, correct plain-model iO implies post-quantum one-way functions.</p>
+                <p><a href="https://arxiv.org/abs/2612.41419v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>cryptography</category>
+            
+            <category>simulation</category>
+            
+            <category>sensing</category>
+            
+        </item>
+        
+        <item>
+            <title>Continuous Symmetry Breaking and Multi-partite Entanglement Witness</title>
+            <link>https://quantumcrier.com/posts/f9e2e0f7.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/f9e2e0f7.html</guid>
+            <pubDate>Thu, 24 Dec 2026 18:50:37 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that the quantum Fisher information can be bounded directly by the dispersion of Goldstone modes, providing a rigorous, non‑perturbative link between spontaneous symmetry breaking and multipartite entanglement in realistic many‑body systems. By demonstrating how to identify optimal local observables on finite clusters—first for classic Heisenberg antiferromagnets and then for a Kondo‑type model—the work bridges theoretical diagnostics with experimentally accessible spectroscopic probes, a step that could accelerate entanglement verification in ordered quantum materials and heavy‑fermion compounds. The approach also offers a practical template for benchmarking QFI on near‑term quantum processors, though its effectiveness will depend on the ability to resolve low‑energy excitations in noisy hardware.</p>
+                <p>Quantum Fisher information (QFI) has emerged as a key quantum information tool to characterize multi-partite entanglement in condensed matter systems. In this work, we investigate the properties of QFI in ground states with spontaneously broken continuous symmetries. We derive a rigorous lower bound of the QFI, relating it directly to the dispersion of Goldstone modes. We show how this nonperturbative bound guides numerical calculations on finite-size clusters. This is done using two exemplary antiferromagnetic Heisenberg models, respectively defined on the square lattice and a one-dimentional comb lattice. Our results demonstrate a systematic way of finding local observables that maximize the normalized QFI. We also study a cluster Kondo model and show how the competing interactions of the spins to fermionic degrees of freedom affect the QFI. General implications of our results for systems with more complex collective excitations are discussed. Our findings are expected to motivate spectroscopic experiments on entanglement witnesses in different types of ordered quantum materials, elucidate the nature of low-energy excitations in realistic systems such as heavy fermion metals, and guide future studies of quantum Fisher information on quantum processors.</p>
+                <p><a href="https://arxiv.org/abs/2612.41417v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>simulation</category>
+            
+        </item>
+        
+        <item>
+            <title>Trading qubit count for runtime in fermionic quantum computation and simulation</title>
+            <link>https://quantumcrier.com/posts/f9a6f75e.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/f9a6f75e.html</guid>
+            <pubDate>Thu, 24 Dec 2026 17:49:04 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows how a modest amount of non‑Gaussian “magic” can be leveraged to shrink the qubit footprint of fermionic simulations, letting near‑term devices tackle larger problems by paying extra classical runtime instead of adding hardware. By systematically pruning qubits that never feel the non‑Gaussian gates and quantifying the sampling overhead in terms of robustness of non‑Gaussianity, the authors extend matchgate‑based algorithms to impurity‑driven dynamics with rigorously bounded errors. The result is a concrete trade‑off strategy—akin to magic‑state budgeting—that could immediately broaden the scale of chemistry and materials simulations accessible on today’s noisy quantum processors.</p>
+                <p>Quantum computation and many-body simulation are limited by the number of qubits available in current quantum devices, making it highly desirable to reduce the number of qubits that quantum algorithms require. In this work, we consider circuits of matchgates (equivalent to non-interacting fermionic evolutions) supplemented with non-Gaussian gates acting on the first two qubits, which constitute a universal model of quantum computation. We propose two methods that remove qubits from such circuits (i.e., reduce their width) with the help of efficient classical processing. The first method identifies and removes all qubits that the non-Gaussianity does not reach under operator spreading. The second method, which is utilized to determine expectation values, eliminates $k$ further qubits at a sampling overhead controlled by the robustness of non-Gaussianity. This overhead is at most exponential in $k$. For local observables, this method extends to circuits with non-Gaussian gates acting anywhere, at an overhead at most exponential in $k^2$. Both methods can be adapted, with a rigorously bounded approximation error, to digital and analog quantum simulation of quench dynamics under fermionic Hamiltonians with an interacting impurity. Our scheme trades fermionic non-Gaussianity for runtime, in analogy to the trading of magic in Pauli-based computation, to extend the effective simulation scale reachable by near-term quantum devices.</p>
+                <p><a href="https://arxiv.org/abs/2612.41324v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>algorithms</category>
+            
+            <category>simulation</category>
+            
+        </item>
+        
+        <item>
+            <title>No Liouvillian Formula for the Relative Entropy of Entanglement of Two Qubits</title>
+            <link>https://quantumcrier.com/posts/d3d70708.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/d3d70708.html</guid>
+            <pubDate>Thu, 24 Dec 2026 17:41:08 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that the relative entropy of entanglement—one of the most widely used quantitative benchmarks for two‑qubit resources—cannot be expressed in a closed Liouvillian form for essentially any full‑rank state once even a tiny rotation or weak amplitude damping is introduced, highlighting a fundamental analytical barrier that did not appear for the entanglement of formation. By proving non‑Liouvillian behavior across generic noise intervals while still retaining convergent Taylor expansions, the work clarifies why many hardware‑level error models must rely on numerical or perturbative methods rather than exact formulas. The result cautions researchers designing benchmarking and error‑mitigation protocols that some entanglement measures will remain intrinsically resistant to simple closed‑form treatment, shaping how we evaluate and compare near‑term quantum processors.</p>
+                <p>For almost all full-rank two-qubit entangled states, within any nonempty open interval in which the state remains entangled, the relative entropy of entanglement as a function of the white-noise fraction admits no Liouvillian expression. We rotate a Bell-diagonal state while keeping its spectrum fixed. On a fixed entangled interval, the relative entropy of entanglement is an elementary function of the white-noise fraction at zero rotation. For any sufficiently small nonzero rotation parameter, it is non-Liouvillian. Nevertheless, the Taylor series in the rotation parameter still converges, and the coefficients of all orders are elementary functions of the white-noise fraction. When two qubits share one excitation, no matter how weak the amplitude damping is, it makes the dependence of the relative entropy of entanglement on the initial population of $\ket{01}$ non-Liouvillian, whereas the entanglement of formation remains an elementary function of the initial population.</p>
+                <p><a href="https://arxiv.org/abs/2612.41314v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>There is silence in the primes</title>
+            <link>https://quantumcrier.com/posts/0125c952.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/0125c952.html</guid>
+            <pubDate>Thu, 24 Dec 2026 17:29:57 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article proposes a strikingly new way to “listen” to the Riemann zeros by embedding the arithmetic data in a quantum detector rather than in the system’s Hamiltonian, turning the long‑standing Berry–Keating conjecture into an experimentally accessible measurement protocol. By showing that dark spectral points of a universal dilation dynamics line up exactly with critical‑line zeros—and even outlining concrete platforms such as quantum Hall devices and Dirac fermions in Rindler space—the work bridges pure number theory, quantum sensing, and high‑energy physics. If realized, the approach could give physicists a laboratory handle on deep mathematical structures and offer novel probes of entanglement near horizons, though it remains at an early theoretical stage pending experimental validation.</p>
+                <p>We propose a quantum-measurement approach to the zeros of the Riemann zeta function and Dirichlet $L$ functions, in which arithmetic information is encoded in the detector rather than in the Hamiltonian. The universal reference dynamics is generated by the Berry--Keating dilation Hamiltonian, while normalizable arithmetic detectors exhibit dark spectral points that coincide exactly with the zeros on the critical line. The multiplicity of a zero governs the response at finite energy resolution, and certain deformations of the primes leave the dark points invariant. We propose a quantum Hall realization in which arithmetic zeros emerge from the suppression of coherent tunneling into an auxiliary quantum level. The measurement framework extends to zeta functions of curves over finite fields, providing an operational interpretation of the Hasse bound and a two-qubit realization for elliptic curves. A relativistic implementation with massless Dirac fermions in Rindler spacetime connects arithmetic spectral measures with the modular flow of the Minkowski vacuum, suggesting possible applications to probing near-horizon quantum entanglement.</p>
+                <p><a href="https://arxiv.org/abs/2612.41296v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>sensing</category>
+            
+        </item>
+        
+        <item>
+            <title>Tunable Coupling Scheme with Control-Free Coupler for Two-Qubit Gates</title>
+            <link>https://quantumcrier.com/posts/87229596.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/87229596.html</guid>
+            <pubDate>Thu, 24 Dec 2026 17:07:56 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that a superconducting two‑qubit gate can be tuned without a dedicated coupler control line, cutting wiring density and crosstalk while still achieving simulated CZ fidelities above 99.99 % in under 50 ns. By leveraging the qubits’ own frequency to set the effective coupling, the scheme sidesteps the calibration overhead that has slowed scaling of existing tunable‑coupler architectures such as those used by Google and IBM. If experimental implementations confirm these results, the approach could simplify processor layout and accelerate the path toward fault‑tolerant quantum computers with thousands of qubits.</p>
+                <p>The superconducting platform is a leading candidate for fault-tolerant quantum computing (FTQC), where tunable couplers are key to fast, high-fidelity two-qubit gates. Conventional tunable couplers require a dedicated control line, adding crosstalk, wiring and packaging complexity, and calibration overhead. Here we propose a mutual-inductance coupling model whose effective coupling is tuned by the qubit frequency rather than the coupler frequency, eliminating the coupler&#39;s control line. A simple stepwise optimization suffices to identify the controlled-Z operating point, and the simulated gate reaches a fidelity exceeding 99.99\% within 47.5 ns in the absence of decoherence. Moreover, at the decoupling point the XY coupling and the residual ZZ interaction vanish simultaneously, as required for high-fidelity single-qubit operations. The same principle further yields an XYZ line scheme whose drive coupling is also tuned by the qubit frequency. Because FTQC requires scaling to large qubit arrays under tight wiring and crosstalk budgets, this scheme provides a direct scalability advantage for large-scale superconducting processors.</p>
+                <p><a href="https://arxiv.org/abs/2612.41267v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>algorithms</category>
+            
+        </item>
+        
+        <item>
+            <title>Hiding and Revealing Spatial Bath Correlations in Local Spectra via Quantum Interference</title>
+            <link>https://quantumcrier.com/posts/297fa2d1.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/297fa2d1.html</guid>
+            <pubDate>Thu, 24 Dec 2026 16:23:15 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article demonstrates that a single‑site electron‑addition spectrum can be turned into a powerful probe of otherwise invisible spatial correlations in the surrounding vibrational bath by exploiting quantum interference, a capability that could reshape how hardware teams diagnose decoherence pathways. By showing analytically that a static gate restores inter‑arm transfer in an Aharonov‑Bohm cage and that a gated spectrum uniquely determines the full two‑arm visibility—including revival dynamics—the work links directly to recent advances in noise spectroscopy and bath engineering for superconducting qubits. The proposed ancilla‑free Ramsey readout offers a practical, hardware‑native method to map correlations between storage modes without extra detectors, although experimental implementation will need careful flux control and temperature stability.</p>
+                <p>Spatial bath correlations govern path coherence and are often probed at two sites. In networks with real hopping, a local electron-addition spectrum is blind to all vibrational correlations between accessible arms if and only if interference cancels bare interarm transfer at all times. In an Aharonov-Bohm cage a static gate restores transfer at fixed flux. For real linear coupling to thermal harmonic modes at fixed temperature and local force spectra, one gated spectrum determines the cross spectrum and predicts the full two-arm visibility curve, including revivals, under pure dephasing. In a spring chain it reveals velocity correlations even when the equal-time force covariance vanishes. Building on this principle, we propose ancilla-free Ramsey readout of a single superconducting qubit to probe correlations between storage modes without remote detectors.</p>
+                <p><a href="https://arxiv.org/abs/2612.41205v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>An ancilla-assisted framework for frequency-encoded quantum information processing</title>
+            <link>https://quantumcrier.com/posts/910fa1b3.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/910fa1b3.html</guid>
+            <pubDate>Thu, 24 Dec 2026 16:20:31 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article introduces a clever ancilla‑assisted scheme that eliminates dephasing in frequency‑bin measurements by using a co‑propagating reference field, allowing high‑dimensional photonic states to be probed with only linear optics and non‑time‑resolved detectors. By sidestepping the need for ultrafast modulators or precise timing references, the protocol streamlines quantum state tomography, overlap estimation, and entanglement certification—tasks that have been bottlenecks for scaling frequency‑encoded platforms. The free‑space implementation also promises greater robustness against spatial mode distortions, a practical step toward deploying high‑dimensional photonic links in real‑world quantum networks.</p>
+                <p>Frequency-encoded photonic systems offer a natural route to high-dimensional quantum information processing, but measurements of coherence between frequency bins often require fast modulation or time-resolved detection, together with a stable timing reference to avoid effective dephasing in the frequency-bin basis. In this work, we develop an ancilla-assisted framework for dephasing-free frequency measurements, in which the measurement is programmed by a reference optical field that shares the signal&#39;s phase evolution and is implemented using linear optics and time- and frequency-non-resolving detectors. We derive the effective measurements induced by single-photon and coherent-state ancillas and apply the resulting protocols to quantum state tomography, state-overlap estimation, and entanglement and Schmidt-number certification. Finally, we discuss free-space implementations using co-transmitted ancillas, which can reduce sensitivity to spatial-mode distortions by exploiting the correlated spatial transformations experienced by the signal and reference.</p>
+                <p><a href="https://arxiv.org/abs/2612.41202v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>sensing</category>
+            
+        </item>
+        
+        <item>
+            <title>A broadband optical memory interconnect for reconfigurable neutral-atom processors</title>
+            <link>https://quantumcrier.com/posts/ceaf44fe.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/ceaf44fe.html</guid>
+            <pubDate>Thu, 24 Dec 2026 14:54:17 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article demonstrates a practical route to link separate neutral‑atom registers by turning a Bose–Einstein condensate into a broadband photonic memory and using a mobile “communication” atom as an entanglement carrier, achieving heralded Bell‑pair rates above one megahertz with ≈ 99.8 % fidelity. By showing how shaped ac‑Stark pulses can suppress phase distortions from the Rydberg electron and recover near‑optimal write–read efficiency, the work bridges the gap between high‑speed optical networking and the long‑coherence qubits that have driven recent neutral‑atom processor advances. If realized experimentally, such an interconnect could enable scalable modular architectures and quantum repeater nodes without sacrificing the low error rates already demonstrated in Rydberg‑gate platforms.</p>
+                <p>We propose a free-space optical interconnect for neutral-atom quantum processors in which a Bose--Einstein condensate (BEC) acts as a broadband photonic memory and a mobile communication atom carries entanglement to a local register. Using Autler--Townes splitting, an incident photon is stored as a ground-state spin wave in the BEC. When the communication atom reaches the interaction region, a Rydberg-blockade gate conditionally couples its qubit to the spin-wave occupation. This gate enables heralded entanglement between the communication atoms of distant nodes. At fixed geometry, increasing the BEC density improves the write--read efficiency but can reduce post-gate photon collection. We attribute this reduction to a spatially varying phase imprinted on the spin wave by the Rydberg electron, which persists upon return to the storage manifold. For a 100~MHz input bandwidth, our model predicts that shaped ac Stark pulses compensate this phase and raise the fraction of incident photons collected after the gate from $23.7\%$ to $67.5\%$, close to the $73.3\%$ write--read efficiency of the memory alone. With one stationary atom beside each BEC, we predict an intrinsic Bell-pair generation rate of $1.3\MHz$ and a conditional fidelity of $99.79\%$ on an elementary quantum repeater link.</p>
+                <p><a href="https://arxiv.org/abs/2612.41082v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>Reducing the Cost of Formally Verified Quantum Phase Estimation for FeMoco</title>
+            <link>https://quantumcrier.com/posts/38c3856b.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/38c3856b.html</guid>
+            <pubDate>Thu, 24 Dec 2026 13:56:37 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that formally verified quantum phase‑estimation circuits can now be built for a realistic FeMoco Hamiltonian with provable error bounds, marking a concrete step toward trustworthy quantum chemistry simulations on fault‑tolerant machines. By cutting the T‑gate count by roughly 9 % and reducing magic‑state supply time to under 6½ hours per shot, the authors improve on recent resource estimates from Low et al. and Fu &amp; Shang, tightening the engineering gap between algorithmic theory and hardware requirements. Although billions of logical gates and hundreds of logical qubits are still needed, the demonstrated savings make chemically accurate simulations appear less distant for upcoming quantum processors.</p>
+                <p>We verify three quantum phase estimation circuits for a 76-orbital, 113-electron fixed-point FeMoco Hamiltonian. Lean 4 certifies a 1 mHa capped root-mean-square error bound for every eigenstate in the 113-electron sector. On 333-qubit P450, independent search cuts verified T gates by 0.57%. On FeMoco, schedule shortening and walk recompilation cut T gates by 9.02% from our baseline to $2.50 \times 10^9$ on 734 logical qubits. With four factories, we estimate 6.454 h of magic-state supply per shot, 25.9% below Low et al. and 17.4% below Fu and Shang in the same model.</p>
+                <p><a href="https://arxiv.org/abs/2612.41007v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>algorithms</category>
+            
+            <category>error_correction</category>
+            
+        </item>
+        
+        <item>
+            <title>Investigation of Quantum Fluid Transition and its potential in Quantum Sensing</title>
+            <link>https://quantumcrier.com/posts/a03ec2bc.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/a03ec2bc.html</guid>
+            <pubDate>Thu, 24 Dec 2026 12:37:52 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that the droplet‑to‑soliton transition in a one‑dimensional quantum fluid leaves sharp fingerprints in fidelity susceptibility, Fisher information and the Wigner function, indicating that such phase changes could be exploited as ultra‑sensitive probes of external perturbations. It builds on the growing body of work that leverages many‑body criticality for metrology, offering an alternative to spin‑squeezed or Rydberg‑based sensors. If experimental platforms can achieve precise chemical‑potential control and preserve coherence, the non‑classical states identified here may enable quantum‑enhanced sensing without the need for individually addressed qubits. Nonetheless, practical implementation will require overcoming decoherence and tunability challenges inherent to fluid‑type systems.</p>
+                <p>In this article, we study the droplet solution in Q1D and analyze its transition to the localized state. The fundamental motivation is to comment on the nature of transitions and evaluate their potential role in quantum sensing. In this context, we calculate physically relevant quantities and observe their variation against a fixed Hamiltonian parameter (scaled chemical potential jn this case). Further we calculate the quantities which are relevant from the quantum information perspective, such as Shannon entropy, Fisher information, Fidelity susceptibility, and Wigner function. We observe distinct minima in fidelity susceptibility in the vicinity of the critical chemical potential as the boundary between the droplet and the soliton state. Later, we calculate the Wigner function to extract information about the non classicality of these quantum states.</p>
+                <p><a href="https://arxiv.org/abs/2612.40908v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>sensing</category>
+            
+        </item>
+        
+        <item>
+            <title>One Quantum Circuit, Two Hamiltonians: When Discretization Creates Integrability</title>
+            <link>https://quantumcrier.com/posts/5925b59c.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/5925b59c.html</guid>
+            <pubDate>Thu, 24 Dec 2026 12:06:30 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that the very act of Trotterizing a quantum many‑body evolution can sometimes turn a chaotic Hamiltonian into an exactly solvable circuit, revealing a surprising route to integrability that could be exploited for low‑error simulations and benchmark problems. By linking one family of Goldilocks automata to the critical cluster‑state model—solvable as non‑interacting fermions—the work connects digital quantum simulation with well‑understood analytical techniques and suggests new ways to preserve conservation laws across discretized steps. The contrasting result for the second gate family, where a simple half‑turn phase makes the continuous dynamics chaotic yet the circuit integrable, warns that such “digitization‑induced” solvability is highly model‑specific and must be verified case by case.</p>
+                <p>Quantum computers simulate the dynamics of materials by discretizing time, replacing the continuous evolution by a quantum circuit of gates applied in layers, through Trotterization. The simulation is faithful only if the circuit maintains the conservation laws of the material. Quantum cellular automata share the layered form of a Trotter step and have been run on quantum processors. In the Goldilocks automata a qubit is rotated when its two neighbors differ, and for two families of gates these circuits are integrable, with an extensive set of conservation laws. We ask whether the continuous-time dynamics that these circuits discretize is integrable as well. For the first family it is. The dynamics is the cluster-state model of measurement-based quantum computing in a transverse field, tuned exactly to its quantum critical point. It is solvable as non-interacting fermions, and its conservation laws persist smoothly through Trotterization, each with a partner in the circuit at every step size. For the second family, which differs from the first only by an extra half turn of each qubit, our numerical evidence shows that the continuous-time dynamics is chaotic, so here discretization creates integrability. The reason is the half turn, which in the circuit becomes a phase gate between each pair of neighboring qubits, and these phases cancel between successive layers. Under the Jordan--Wigner map only the first family of gates gives non-interacting fermions in continuous time, and among rules on three neighboring qubits only the Goldilocks rule and its complement do. When we break integrability by mixing in a second rule, the sectors of the conserved currents fall into islands that the perturbation never connects at any strength, which the circuits cannot realize because they update every other qubit. Inside each island the dynamics becomes chaotic as the strength of the second rule grows.</p>
+                <p><a href="https://arxiv.org/abs/2612.40866v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>simulation</category>
+            
+            <category>sensing</category>
+            
+        </item>
+        
+        <item>
+            <title>TQI’s Top Quantum Research Stories of 2026</title>
+            <link>https://quantumcrier.com/posts/3bc89b04.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/3bc89b04.html</guid>
+            <pubDate>Thu, 24 Dec 2026 12:00:52 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This roundup spotlights the research breakthroughs that have been the engine behind the quantum sector’s rapid growth in 2026, underscoring how advances from error‑corrected qubits to scalable photonic interconnects are moving the field from laboratory demos toward commercial viability. By weaving together progress across hardware, algorithms and software ecosystems, the article illustrates the convergence of academic discoveries with industry roadmaps that investors and engineers alike need to track. Readers will appreciate the clear link between these stories and the emerging quantum‑ready applications—from cryptography to materials design—while also noting that many of the highlighted results still face scaling challenges before they can be deployed at scale.</p>
+                <p>Research is centered at the heart of the quantum industry. It’s not a complete exaggeration to suggest that the success of quantum companies is based — and will be based — on advances in science. But, this goes beyond that. Over the years, research stories have been among the most popular stories on The Quantum […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/24/tqis-top-quantum-research-stories-of-2026/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>research</category>
+            
+        </item>
+        
+        <item>
+            <title>PQC’s Impact on Quantum Finance</title>
+            <link>https://quantumcrier.com/posts/a18736f0.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/a18736f0.html</guid>
+            <pubDate>Thu, 24 Dec 2026 12:00:44 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article matters because it spotlights how post‑quantum cryptography will become the first line of defense for banks, trading platforms and digital asset custodians before large‑scale quantum computers ever materialize. By linking the NIST PQC standardization timeline to concrete use cases in quantum finance—such as secure multi‑party computation for risk analytics—it shows that the industry can start hardening its protocols today rather than waiting for a speculative “Q‑Day.” The piece also cautions that legacy systems and cross‑border regulatory alignment will be the biggest hurdles, underscoring why practitioners should begin migration plans now.</p>
+                <p>This week’s newsletter broadly discusses the impact that post-quantum cryptography (PQC) will on quantum finance and its subcategories. Post-Quantum Cryptography (PQC) will immediately overhaul financial cybersecurity and neutralize the “Q-Day” threat, while ha...</p>
+                <p><a href="https://www.insidequantumtechnology.com/news-archive/pqcs-impact-on-quantum-finance/">Read original at Inside Quantum Technology</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>cryptography</category>
+            
+        </item>
+        
+        <item>
+            <title>Integrability breaking in quantum circuits: a quantum cellular automata testbed</title>
+            <link>https://quantumcrier.com/posts/944b4c3b.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/944b4c3b.html</guid>
+            <pubDate>Thu, 24 Dec 2026 11:55:45 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article introduces a quantum‑cellular‑automata platform that lets experimentalists dial in a controlled integrability‑breaking perturbation and watch conserved fermionic currents evolve on real superconducting hardware. By linking the Goldilocks rule to free‑fermion dynamics and then mixing in a PXP‑style update, the work provides a concrete benchmark for how quickly many‑body quantum information spreads—a topic that has surged with recent studies of thermalization, many‑body scars and error mitigation in NISQ devices. Although the numerical evidence is limited to rings of up to sixteen qubits, the analytic proof of symmetry‑protected “current islands” offers a scalable diagnostic for coherence and gate fidelity in future larger processors.</p>
+                <p>Quantum processors now run integrable circuits, so the fate of their conservation laws under weak integrability breaking can be measured. We study the Goldilocks quantum cellular automata, circuits built from controlled gates on three neighboring qubits that map to free fermions for a family of gates and have run on superconducting hardware. The Goldilocks rule applies a gate to a qubit when exactly one of its two neighbors is in $|1\rangle$. We break integrability by mixing in, with strength $λ$, a second update rule, which applies a gate only when both neighbors are in $|0\rangle$, as in the PXP model. On a ring of $N$ qubits, both the unperturbed and the perturbed circuit are invariant under translation by two sites. Effects of first order in $λ$ build up over about $1/λ$ circuit steps. On this time scale, the terms of the perturbation that are quadratic in the fermion operators rotate some conserved quadratic charges into one another but leave unchanged every current that moves fermions by an even number $d$ of sites. In our numerical calculations on rings of up to 16 qubits, these currents change on this time scale only through terms that break fermion parity. We prove that when $N/\gcd(N,d)$ is a power of an odd prime, the quasimomentum sectors split into groups with disjoint current spectra. Translation symmetry thus separates the current spectrum into islands and forbids transitions between them at any $λ$. The islands give quantum processors an exact benchmark on rings too large for classical simulation.</p>
+                <p><a href="https://arxiv.org/abs/2612.40850v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>simulation</category>
+            
+        </item>
+        
+        <item>
+            <title>The Conversation: The Quantum Internet is Coming – Here’s What it Will Do and Why We Need It</title>
+            <link>https://quantumcrier.com/posts/c8c48176.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/c8c48176.html</guid>
+            <pubDate>Thu, 24 Dec 2026 11:41:40 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article spotlights the emerging quantum internet as the next evolutionary layer of global connectivity, promising provably secure communications, distributed quantum‑computing resources, and ultra‑precise sensor networks that classical infrastructure cannot match. It ties together recent milestones such as satellite‑based QKD demonstrations, city‑scale fiber links, and prototype quantum repeaters, showing how these building blocks are converging toward a scalable network rather than isolated point‑to‑point experiments. While the vision is compelling for both cybersecurity and future cloud‑style quantum services, readers should note that practical deployment still faces formidable challenges in hardware reliability, error correction, and standards development.</p>
+                <p>By Domenico Vicinanza, Associate Professor of Intelligent Systems and Data Science, Anglia Ruskin University For The Conversation In the last three decades, the internet has transformed daily life across the globe. Email and video calls have made it easy to connect with friends, family and work contacts wherever they are, ending the need for costly […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/24/the-conversation-the-quantum-internet-is-coming-heres-what-it-will-do-and-why-we-need-it/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>general</category>
+            
+        </item>
+        
+        <item>
+            <title>Real-Time Dynamic Decoding for Fast Transversal Architectures</title>
+            <link>https://quantumcrier.com/posts/55bb527f.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/55bb527f.html</guid>
+            <pubDate>Thu, 24 Dec 2026 10:42:24 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article tackles a bottleneck that has long limited fault‑tolerant quantum processors: the need for ultra‑fast, circuit‑aware decoding when logical gates are decided on‑the‑fly. By exploiting locality to compile detector‑error models and introducing TRAQ—a mixture‑of‑experts neural decoder that swaps in gate‑specific experts in real time—the authors demonstrate a hardware‑level solution on an FPGA that can keep pace with the constant‑round transversal architectures promising dramatically higher logical clock speeds. If the approach scales to larger codes, it could bridge the gap between theoretical error‑correction thresholds and practical, low‑latency control stacks, though its performance will still depend on accurate error models and the overhead of training many expert networks.</p>
+                <p>Large-scale fault-tolerant quantum computing relies on quantum error correction, which requires fast and accurate decoders to infer errors from syndrome measurements. Universal quantum circuits impose an additional requirement: decoded mid-circuit measurement outcomes determine subsequent logical operations, so the decoding problem itself must adapt in real time as the circuit executes. While literature mostly focused on memory experiments and fixed circuits, whose sequence of instructions is static and known in advance, decoding dynamic circuits in real time introduces novel challenges. Here, we develop methods for this dynamic decoding problem, focusing on fast transversal architectures. These architectures require only a constant number of syndrome extraction rounds per logical gate, significantly improving the logical clock speed, but introduce correlations across logical qubits that make dynamic decoding more challenging. To address these challenges, we first exploit the locality of the decoding problem to develop a detector error model (DEM) compiler that assembles precomputed components and updates them on the fly as measurement outcomes determine which gates are executed. This reuse of operation-specific components also guides the design of TRAQ (Transversal, Real-time, Adaptive Quantum decoder), a mixture-of-experts neural decoder in which gate-specific experts are selected dynamically to follow the executed circuit. We implement TRAQ on an FPGA, demonstrating real-time dynamic decoding of transversal surface code circuits, including feed-forward of decoded outcomes on chip, with a microsecond-level latency. Our work paves the way for integrating real-time dynamic decoding into large-scale fault-tolerant quantum computation.</p>
+                <p><a href="https://arxiv.org/abs/2612.40740v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>error_correction</category>
+            
+            <category>sensing</category>
+            
+        </item>
+        
+        <item>
+            <title>The maximum of the $I_{3322}$ Bell inequality up to local dimension four is $1/4$</title>
+            <link>https://quantumcrier.com/posts/c93b5f0b.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/c93b5f0b.html</guid>
+            <pubDate>Thu, 24 Dec 2026 10:13:39 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article settles a long‑standing question about the I₃₃₂₂ Bell inequality by proving that any quantum system with local dimension up to four cannot exceed the value 1/4, so a measured violation above this threshold certifies Schmidt number five or higher. It ties directly into recent efforts on device‑independent dimension witnesses, showing how tight analytical bounds and exhaustive computer‑checked certificates can delineate the power of finite‑dimensional entanglement. By narrowing the smallest dimension that can surpass 1/4 to between five and twelve, it gives experimentalists a clear benchmark for testing high‑dimensional quantum resources. The work also illustrates the growing role of exact numerical verification in advancing foundational results.</p>
+                <p>The $I_{3322}$ inequality is the simplest bipartite Bell inequality after CHSH, and its maximal quantum value is not attained in finite dimension. Let $β_k$ be its maximum when both local dimensions are at most $k$. Pauwels proved $β_2=1/4$ and left $k\ge 3$ open. We prove $β_3=β_4=1/4$. For qutrits, Jordan&#39;s lemma and a Cauchy--Schwarz estimate with one free multiplier per party reduce the claim to an inequality in two real parameters, tight at one point. Near that point two of its $25$ cases follow from a trigonometric identity; the rest follows from a certificate of 904 boxes that a short program checks in exact arithmetic. An example shows that this estimate does not extend to two arbitrary Jordan angles for one party. In dimension four we therefore keep one matrix element of the third observable of one party, and a further certificate, of 8989 boxes, completes the proof. Hence $I_{3322}\le1/4$ for every state of Schmidt number at most four, and a value above $1/4$ certifies Schmidt number at least five. The qutrit strategies with value $1/4$ are exactly the known one-parameter family on a maximally entangled pair of qubits. A rational strategy in local dimension twelve, of the chain type of Pál and Vértesi, has value above $1/4+6\times10^{-5}$, so the smallest $k$ with $β_k&gt;1/4$ satisfies $5\le k\le12$. By another exact certificate, open chains with at most eleven Schmidt coefficients have value at most $1/4-10^{-4}$. If the first two measurements of each party are projective, then $I_{3322}\le1/4$ in any finite dimension and for every state when each party has a single Jordan angle, and also when $\|A_1-A_2\|\le0.6196$ or $\|B_1-B_2\|\le0.6196$ in operator norm; in the two-qubit strategy these norms are $1/2$.</p>
+                <p><a href="https://arxiv.org/abs/2612.40716v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>algorithms</category>
+            
+            <category>sensing</category>
+            
+            <category>policy</category>
+            
+        </item>
+        
+        <item>
+            <title>Neural Network Prediction of Quantum Entanglement from Randomized Measurement Statistics</title>
+            <link>https://quantumcrier.com/posts/6b7485c2.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/6b7485c2.html</guid>
+            <pubDate>Thu, 24 Dec 2026 09:22:14 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that a neural network can translate the easily‑measured moments of a partially transposed density matrix—obtained via linear‑scaling randomized measurements—directly into quantitative concurrence values, eliminating the need for full tomography. By demonstrating accurate bipartite and genuine multipartite entanglement estimates even in regimes where traditional moment‑based witnesses fail, it pushes the practical verification of quantum resources toward the size scales required for near‑term processors. The approach dovetails with recent advances in shadow‑tomography‑style measurement schemes and suggests a scalable pathway for benchmarking and error‑mitigation on noisy intermediate‑scale quantum devices.</p>
+                <p>Entanglement sits at the heart of quantum information science, unlocking applications across modern physics. However, robust methods for its detection and quantification remain elusive. Measuring entanglement in a generic mixed state experimentally requires reconstructive quantum tomography, which demands an exponentially large number of measurements. We propose a machine learning assisted protocol that circumvents this bottleneck, quantifying entanglement between arbitrary subsystems using only a number of shots linear in subsystem size, and with no prior knowledge of the state or its spectrum. Randomized measurements characterize large quantum systems by analyzing the statistics of random operations, enabling access to quantities such as partial transpose (PT) moments, which we use to estimate entanglement. In this work, we employ a neural network that learns the nonlinear mapping between experimentally accessible PT moments and the concurrence based entanglement measure, bypassing the need for full state reconstruction. Our experiments demonstrate that PT moments carry sufficient information to predict bipartite as well as genuine multipartite concurrence measure of quantum entanglement. Interestingly, our results show that PT moments can be used to quantify entanglement in the regime where it goes undetected by the well known moment based detection criteria. Hence, the resulting framework makes entanglement quantification practical for a broad class of quantum systems, including those on near-term quantum devices.</p>
+                <p><a href="https://arxiv.org/abs/2612.40655v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>machine_learning</category>
+            
+            <category>sensing</category>
+            
+        </item>
+        
+        <item>
+            <title>Building fault-tolerant quantum computers: a systems roadmap</title>
+            <link>https://quantumcrier.com/posts/3b52ec39.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/3b52ec39.html</guid>
+            <pubDate>Thu, 24 Dec 2026 07:54:18 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article lays out a hardware‑agnostic roadmap that separates the truly intrinsic elements of fault‑tolerant quantum computation from those imposed by current device limitations, giving researchers a clear framework for when and how to upgrade system architecture as qubit performance improves. By defining three workload‑level criteria—logical reliability, closed‑loop timing, and resource overhead—it connects abstract error‑correction thresholds to concrete engineering decisions across superconducting, trapped‑ion, and photonic platforms. The roadmap therefore helps guide co‑design efforts that could accelerate the transition from isolated logical gates to scalable, integrated quantum‑classical processors, while reminding readers that architectural refinements will still depend on overcoming specific hardware bottlenecks.</p>
+                <p>Progress toward fault-tolerant quantum computing has largely been driven by improvements in physical qubit operations and demonstrations of quantum error suppression for a single logical encoding. As quantum processors advance from isolated logical operations toward large-scale fault-tolerant computation, the challenge increasingly extends beyond quantum hardware to the architecture of integrated quantum--classical execution. Yet it remains unclear which architectural functions are intrinsic to fault-tolerant computation, which arise from limitations of existing hardware, and how the architecture should evolve as these limitations are overcome. Here we propose a hardware-agnostic, three-stage architectural framework, centered on explicit commit points, that separates the intrinsic requirements of fault-tolerant computation from hardware-dependent mechanisms. We establish three workload-level criteria---logical reliability, closed-loop timing, and resource overhead---to assess architectural requirements and determine when architectural transitions become feasible. Within this framework, the core execution loop is intrinsic to fault-tolerant computation, whereas the necessity of additional architectural mechanisms depends on hardware capabilities. Cross-platform analyses illustrate how advances in hardware capabilities shift system bottlenecks and reshape architectural requirements. This roadmap establishes a foundation for the co-design and evolution of quantum hardware and classical architectures toward scalable fault-tolerant quantum computing.</p>
+                <p><a href="https://arxiv.org/abs/2612.40529v1">Read original at arXiv Quantum Physics</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>Researchers Connect More Than 100 Atoms to a Single Optical Fiber in Step Toward Quantum Networks</title>
+            <link>https://quantumcrier.com/posts/e8a45f6d.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/e8a45f6d.html</guid>
+            <pubDate>Wed, 23 Dec 2026 15:05:40 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article showcases a major scaling step for fiber‑based quantum interfaces by coupling over a hundred individually addressable atoms to a single nanofiber, a leap beyond the handful of atoms that could previously be linked. The longer trapping times and use of 200 optical tweezers bring such systems closer to practical quantum repeaters, where many atomic nodes must be synchronized along existing telecom fibers. While still a laboratory demonstration, the work dovetails with recent progress in integrated photonics and could accelerate the rollout of distributed quantum networks once coherence and error‑correction challenges are addressed.</p>
+                <p>Insider Brief Researchers at Waseda University and RIKEN developed a fiber-optic quantum interface connecting more than 100 individually addressable atoms to a single optical nanofiber. The team used 200 optical tweezers to trap an average of 155 cesium atoms, achieving trapping times of up to 460 milliseconds, roughly 10 times longer than earlier nanofiber traps. […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/23/researchers-connect-more-than-100-atoms-to-a-single-optical-fiber-in-step-toward-quantum-networks/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>research</category>
+            
+        </item>
+        
+        <item>
+            <title>PQC for Quantum Chemicals &amp; Quantum Life Science</title>
+            <link>https://quantumcrier.com/posts/b42c8631.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/b42c8631.html</guid>
+            <pubDate>Wed, 23 Dec 2026 12:00:06 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article matters because it highlights how the rollout of post‑quantum cryptography—driven by the imminent NIST standards—will ripple through the data‑intensive workflows of quantum chemistry and life‑science simulations, imposing short‑term compute and migration costs that researchers must budget for now. By framing PQC as a practical engineering hurdle rather than a purely theoretical security upgrade, it connects recent advances in secure key‑exchange protocols with the growing reliance on cloud‑based quantum simulation platforms. The piece warns that overlooking these overheads could slow drug‑discovery pipelines or materials design projects, while also pointing out that early adoption can future‑proof data integrity as quantum hardware matures.</p>
+                <p>PQC in Quantum Chemistry &amp; Quantum Life Science This week, IQT’s Quantum Chemical and Quantum Life Science provides a preview of the effects of Post-quantum cryptography in the two sectors. Post-quantum cryptography (PQC) will create near-term computational overhead and data-migration ...</p>
+                <p><a href="https://www.insidequantumtechnology.com/news-archive/pqc-for-quantum-chemicals-quantum-life-science/">Read original at Inside Quantum Technology</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>cryptography</category>
+            
+            <category>simulation</category>
+            
+        </item>
+        
+        <item>
+            <title>TQI’s Top Quantum Industry, Policy and Funding Stories of 2026</title>
+            <link>https://quantumcrier.com/posts/8ef3d9fa.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/8ef3d9fa.html</guid>
+            <pubDate>Wed, 23 Dec 2026 09:42:37 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This roundup spotlights how 2026 became a watershed year for quantum‑technology commercialization, with landmark government programs, multi‑billion‑dollar funding rounds and the first sizable supply‑chain contracts all appearing side by side. By cataloguing these milestones, the article shows that the sector is moving from isolated research labs toward an emerging industry ecosystem comparable to early semiconductor or AI markets. Readers should note, however, that while the headline deals signal rapid growth, many of the projects are still in prototype stages and will need sustained policy support to translate into widespread commercial products.</p>
+                <p>It’s probably not fair to say that 2026 marked the start of the quantum industry. The industry has grown and evolved over the last few years. However, this list of ten business, government and funding stories published on The Quantum Insider in 2026 offers evidence that the industry is rapidly emerging and is now the […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/23/tqis-top-quantum-industry-policy-and-funding-stories-of-2026/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>industry</category>
+            
+            <category>policy</category>
+            
+        </item>
+        
+        <item>
+            <title>AUDC and Quantum Chain Sign MoU to Explore Quantum-Secure Stablecoins</title>
+            <link>https://quantumcrier.com/posts/46aae624.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/46aae624.html</guid>
+            <pubDate>Wed, 23 Dec 2026 07:00:00 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article highlights one of the first coordinated efforts to embed post‑quantum cryptography into a national‑scale stablecoin ecosystem, addressing looming security concerns as quantum computers mature. It builds on recent NIST standardization progress and other pilot projects exploring quantum‑secure blockchains, positioning Australia and New Zealand at the forefront of resilient digital finance infrastructure. If the MoU yields a functional Quantum Chain platform for AUDD and NZDSC, it could give institutions a ready‑made, quantum‑resistant settlement layer for wholesale repo and other high‑value transactions, though the technology remains experimental and will still need regulatory clearance.</p>
+                <p>Insider Brief AUDC and Quantum Chain have signed an MoU to explore post-quantum cryptography-based stablecoin infrastructure across Australia and New Zealand. The proposed initiative will assess native issuance of AUDD and NZDSC on Quantum Chain‘s blockchain, including security, transaction performance and institutional applications such as wholesale repo settlement. The companies will also explore a joint […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/23/audc-quantum-chain-post-quantum-stablecoin-infrastructure/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>cryptography</category>
+            
+            <category>policy</category>
+            
+        </item>
+        
+        <item>
+            <title>RaCSS: A Rank-CVE Signature Scheme</title>
+            <link>https://quantumcrier.com/posts/023626e0.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/023626e0.html</guid>
+            <pubDate>Wed, 23 Dec 2026 00:22:44 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article introduces RaCSS, a new rank‑metric signature scheme that pushes the long‑standing trade‑off between tiny public keys and practical signature sizes to a level comparable with the leading NIST Round 2 candidates, delivering a 40‑byte key and sub‑10 kB signatures at 128‑bit security. By rigorously proving completeness, special soundness and honest‑verifier zero‑knowledge before applying an optimized Fiat‑Shamir transform, the authors provide one of the first fully vetted rank‑based constructions and even extend it to a linkable ring signature, opening doors for privacy‑preserving applications such as anonymous credentials. While the signatures remain larger than lattice‑based alternatives, RaCSS’s compact key footprint makes it attractive for constrained environments where storage is at a premium, and its emergence adds valuable diversity to the post‑quantum cryptographic toolbox.</p>
+                <p>The rank metric represents a promising foundation for post-quantum cryptography, presenting smaller public keys than the Hamming metric at comparable signature sizes. We revisit the rank-metric analogue of the CVE (Cayrel-V\&#39;eron-El Yousfi Alaoui) identification scheme and adapt it into a competitive signature scheme, RaCSS. Starting from a $5$-pass zero-knowledge identification protocol whose soundness rests on the Rank Syndrome Decoding problem, we give full proofs of completeness, special soundness, and honest-verifier zero-knowledge, then apply the Fiat-Shamir transform with modern optimizations to obtain a compact non-interactive signature scheme. At $128$ bits of security, RaCSS attains a public key of roughly $40$ bytes and a signature under $10$ kB, on par with the leading code- and rank-based candidates in Round 2 of the NIST Call For Additional Digital Signatures process. Building on this, we construct the first known linkable ring signature in the rank metric, and prove its </p>
+                <p><a href="https://eprint.iacr.org/2026/3556">Read original at IACR ePrint</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>algorithms</category>
+            
+            <category>cryptography</category>
+            
+        </item>
+        
+        <item>
+            <title>448th Supply Chain Management Wing, Quantum Research Sciences and IBM Achieve Historic Milestone: Deployment of the World’s First Commercial Quantum Computing Solution</title>
+            <link>https://quantumcrier.com/posts/718af645.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/718af645.html</guid>
+            <pubDate>Tue, 22 Dec 2026 23:27:05 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article marks the first time a commercial quantum computer has been put into an operational logistics workflow, showing that quantum hardware is moving beyond proof‑of‑concept labs and into real‑world decision making for the U.S. Air Force’s supply chain. By tackling the notoriously hard problem of predicting intermittent spare‑part demand, IBM’s system demonstrates a concrete use case where quantum algorithms could outperform classical methods, echoing recent advances in quantum optimization on cloud platforms. While the deployment is a milestone, it remains an early step—scalability and error mitigation will still need to improve before broader industry adoption becomes routine.</p>
+                <p>An announcement from the United States Air Force to mark the first known deployment of a quantum computing solution in an operational capacity to predict intermittently demanded spare-parts and make buy/repair decisions. Source</p>
+                <p><a href="https://quantumcomputingreport.com/448th-supply-chain-management-wing-quantum-research-sciences-and-ibm-achieve-historic-milestone-deployment-of-the-worlds-first-commercial-quantum-computing-solution/">Read original at Quantum Computing Report</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>industry</category>
+            
+            <category>research</category>
+            
+        </item>
+        
+        <item>
+            <title>Zurich Instruments to Supply ZQCS Control System with Real-Time Branching for 150-Qubit UK ProQure Testbed</title>
+            <link>https://quantumcrier.com/posts/c9923a52.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/c9923a52.html</guid>
+            <pubDate>Tue, 22 Dec 2026 23:26:37 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article matters because it marks one of the first instances where a commercial control system can perform real‑time conditional branching on a superconducting processor with more than 100 qubits, directly linking measurement outcomes to subsequent gate operations—a capability essential for fault‑tolerant error correction. By pairing Zurich Instruments’ ZQCS hardware with Riverlane’s decoder, the ProQure testbed demonstrates a tightly integrated hardware‑software stack that mirrors the co‑design approach seen in IBM’s and Google’s recent scaling efforts. Readers should note that while the platform enables dynamic QEC cycles on a 150‑qubit device, it is still a research testbed rather than a production‑grade logical qubit system.</p>
+                <p>Zurich Instruments will supply its ZQCS Quantum Control System to power IQM’s 150-qubit superconducting testbed for the UK ProQure program. Integrated with Riverlane&#39;s quantum error correction decoder, the platform will use real-time conditional branching to execute dynamic gate operations. Source</p>
+                <p><a href="https://quantumcomputingreport.com/zurich-instruments-to-supply-zqcs-control-system-with-real-time-branching-for-150-qubit-uk-proqure-testbed/">Read original at Quantum Computing Report</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>error_correction</category>
+            
+        </item>
+        
+        <item>
+            <title>IQM, QMatter, UCL, LRZ, and NVIDIA Run 52-Qubit Iterative QSCI Inside Million-Atom Drug-Target Simulation</title>
+            <link>https://quantumcrier.com/posts/6800e979.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/6800e979.html</guid>
+            <pubDate>Tue, 22 Dec 2026 23:19:15 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article demonstrates the first full‑scale, million‑atom drug‑target simulation that actually leverages a real quantum processor—IQM’s 54‑qubit device—as an accelerator within a classical HPC workflow, showing that iterative QSCI can be run at scale with practical error mitigation. By integrating NVIDIA’s CUDA‑Q orchestration and tying together multiple research groups, the work bridges the gap between proof‑of‑concept chemistry demos and production‑ready quantum‑enhanced pipelines, echoing recent advances in hybrid algorithms on superconducting and trapped‑ion platforms. The result is a concrete validation that near‑term QPUs can meaningfully contribute to strongly correlated electronic structure problems, though further qubit scaling and deeper error suppression will be needed before routine pharmaceutical applications become feasible.</p>
+                <p>A multi-institutional team simulated a million-atom drug-target system using a hybrid quantum-classical workflow combining classical HPC with IQM’s 54-qubit quantum processor. Orchestrated via NVIDIA CUDA-Q, the pipeline utilized iterative QSCI and advanced error mitigation to achieve high-order configurations, validating a scalable QPU-as-an-accelerator framework for future strongly correlated active sites. Source</p>
+                <p><a href="https://quantumcomputingreport.com/iqm-qmatter-ucl-lrz-and-nvidia-run-52-qubit-iterative-qsci-inside-million-atom-drug-target-simulation/">Read original at Quantum Computing Report</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>simulation</category>
+            
+        </item>
+        
+        <item>
+            <title>Podcast with Nicholas Sergeant, Vice President – General Manager Quantum Technology Solutions at GlobalFoundries</title>
+            <link>https://quantumcrier.com/posts/d783cb88.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/d783cb88.html</guid>
+            <pubDate>Tue, 22 Dec 2026 22:10:20 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article matters because it pulls back the curtain on what it really takes to shift quantum processors from small‑scale lab wafers to a commercial 300 mm fab, a step that will be essential for moving beyond prototype qubit counts toward reliable, production‑grade machines. Sergeant’s insights echo recent announcements from IBM and Intel about leveraging mature CMOS infrastructure, highlighting how foundry expertise can improve yield and performance now while price reductions follow once volume scales. For anyone tracking the race to practical quantum computers, the piece offers a timely reminder that manufacturing strategy—not just qubit physics—will be a decisive factor in the next generation of hardware.</p>
+                <p>Nicholas Sergeant explains what changes when quantum hardware moves from 4-, 6- and 8-inch lab lines into a 300-millimeter foundry. He argues that the main gain is reliability and performance as qubit counts grow, with lower prices coming after and also describes some of the considerations quantum hardware companies should think about when they decide to use a production foundry for their chips. Source</p>
+                <p><a href="https://quantumcomputingreport.com/podcast-with-nicholas-sergeant-vice-president-general-manager-quantum-technology-solutions-at-globalfoundries/">Read original at Quantum Computing Report</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>From Submarine Detection to Stolen Data, Congressional Report Outlines China’s Growing Quantum Ambitions</title>
+            <link>https://quantumcrier.com/posts/e8c6abaf.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/e8c6abaf.html</guid>
+            <pubDate>Tue, 22 Dec 2026 13:28:47 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article matters because it reveals that China is moving beyond isolated quantum experiments toward a coordinated national program that includes fault‑tolerant processors, space‑ground quantum networks and ultra‑precise sensing—capabilities that could reshape both defense and commercial sectors. By citing evidence of intercepted encrypted U.S. data, the report underscores how rapidly the threat timeline for quantum‑enabled decryption is tightening, echoing recent milestones from Google, IBM and academic groups on error‑corrected qubits. The piece serves as a timely reminder for policymakers and industry leaders to accelerate post‑quantum cryptography deployment and to monitor strategic investments in quantum hardware and infrastructure worldwide.</p>
+                <p>Insider’s Brief China is expanding its national quantum technology strategy to pursue fault-tolerant quantum computing, integrated space-ground quantum communications and high-precision quantum sensing, according to a congressional commission. The commission warns that China is already collecting encrypted American data in anticipation of future quantum computing capabilities that could enable its decryption. Chinese researchers are also […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/22/from-submarine-detection-to-stolen-data-congressional-report-outlines-chinas-growing-quantum-ambitions/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>sensing</category>
+            
+            <category>research</category>
+            
+            <category>policy</category>
+            
+        </item>
+        
+        <item>
+            <title>Infleqtion Agrees to Acquire Rydberg Technologies to Expand Quantum RF Sensing</title>
+            <link>https://quantumcrier.com/posts/1b42f37d.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/1b42f37d.html</guid>
+            <pubDate>Tue, 22 Dec 2026 13:21:19 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article matters because it marks the first major consolidation of Rydberg‑atom quantum sensing expertise with a commercial hardware platform, giving Infleqtion a clear path to ship compact, high‑dynamic‑range RF receivers that could outperform classical antennas in defence and spectrum‑monitoring markets. The move builds on recent breakthroughs in room‑temperature Rydberg sensors and the broader industry push to turn laboratory‑grade quantum detectors into rugged products, positioning the combined company alongside rivals such as Qnami and QuEra that are also targeting niche sensing applications. While the deal won’t close until 2027 and integration of photonic packaging with existing Infleqtion modules remains a technical hurdle, the acquisition signals serious momentum toward practical quantum‑enhanced RF technology.</p>
+                <p>Insider Brief Infleqtion has signed a definitive agreement to acquire Rydberg Technologies and its Berlin-based affiliate, Rydberg Photonics, to expand its quantum RF sensing capabilities. The proposed acquisition combines the companies’ Rydberg atom-based sensing and photonics expertise to develop smaller radio-frequency receivers for defence and commercial applications. The transaction is expected to close in 2027, […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/22/infleqtion-agrees-acquire-rydberg-technologies/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>sensing</category>
+            
+            <category>industry</category>
+            
+        </item>
+        
+        <item>
+            <title>Aalto University Secures €16.5 Million for Quantum and Space Research</title>
+            <link>https://quantumcrier.com/posts/022dd57c.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/022dd57c.html</guid>
+            <pubDate>Tue, 22 Dec 2026 13:04:23 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article highlights a major infusion of €16.5 million into Aalto University’s quantum‑hardware and space programmes, underscoring Finland’s strategic push to bridge scalable quantum processors with satellite platforms. The SQLab effort to build an autonomous quantum processing unit that co‑locates control, readout, memory and feedback tackles one of the field’s thorniest bottlenecks—integrated, low‑latency hardware for error‑corrected qubits—while the parallel VLEO satellite work could enable secure quantum‑communication links from orbit. Together these projects echo recent moves by Europe and the U.S. to fund end‑to‑end quantum stacks rather than isolated components, promising faster progress toward practical quantum advantage but still facing the usual challenges of cryogenic integration and space‑qualification. Readers should watch how the autonomous QPU architecture influences both terrestrial scaling roadmaps and future quantum‑network deployments.</p>
+                <p>Insider Brief The Technology Industries of Finland Centennial Foundation has awarded €16.5 million to two Aalto University-led research programmes covering scalable quantum computing and very low Earth orbit satellites. The €9 million SQLab project will develop an autonomous quantum processing unit that integrates qubit control, readout, memory and feedback to address quantum computing scalability challenges. […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/22/aalto-university-16-5-million-quantum-space-research/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+            <category>research</category>
+            
+        </item>
+        
+        <item>
+            <title>Canada Announces Second Phase of Quantum Champions Program with $200 Million in Proposed Funding</title>
+            <link>https://quantumcrier.com/posts/e695fe62.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/e695fe62.html</guid>
+            <pubDate>Tue, 22 Dec 2026 12:55:10 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article matters because a second‑round of Canada’s Quantum Champions Program puts up to $200 million on the table to push home‑grown firms toward fault‑tolerant quantum processors, directly addressing the funding gap that has slowed many startups after early proof‑of‑concept work. It dovetails with other national pushes such as the U.S. Q‑12 and Europe’s Quantum Flagship, signaling a maturing global ecosystem where governments are betting on industry to translate academic breakthroughs into commercial hardware. While the money is still proposed and limited to companies that cleared Phase 1, the infusion could accelerate chip design cycles, talent retention, and supply‑chain development across Canada’s nascent quantum sector.</p>
+                <p>Insider Brief Canada has announced Phase 2 of its Canadian Quantum Champions Program, with up to $200 million in proposed contributions to support domestic quantum computing companies. The funding aims to help eligible companies advance towards fault-tolerant quantum computing and strengthen Canada’s domestic technology capabilities. Companies that complete Phase 1 and meet eligibility requirements will […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/22/canada-quantum-champions-program-phase-2-200-million/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>industry</category>
+            
+        </item>
+        
+        <item>
+            <title>Quantum Search without Global Diffusion</title>
+            <link>https://quantumcrier.com/posts/14a00bf5.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/14a00bf5.html</guid>
+            <pubDate>Tue, 22 Dec 2026 12:44:26 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article shows that Grover‑style quadratic speedup can be retained even when the diffusion step is confined to a small subset of qubits rather than acting globally, dramatically lowering circuit depth and connectivity demands. By exploiting a recursive construction that works whenever the state‑preparation unitary and the marked‑state projector factor across a register partition, the authors open a hardware‑efficient pathway for unstructured search on devices with limited qubit coupling. The result dovetails with recent efforts to tailor amplitude‑amplification techniques to noisy intermediate‑scale quantum (NISQ) processors, suggesting that practical quantum‑search applications may become viable sooner than previously thought, provided the required factorisation conditions are met.</p>
+                <p>Quantum 10, 2314 (2026). https://doi.org/10.22331/q-2026-12-22-2314 Quantum search is among the most important techniques in quantum computing, offering fundamentally new approaches to optimisation and information processing. At its core is quantum amplitude amplification, which achieves a quadratic speedup over classical search approaches. This method alternates applications of two reflections: the oracle, which marks the targets, and the global diffusion operator, which reflects about the initial state and acts on every qubit that encodes the search space. We show that the quadratic speedup can be preserved for search problems such as single-target unstructured search, even when the operations between any two successive oracle calls are restricted to a small subset of these qubits. We present a recursive construction that, when the state preparation unitary and the projector onto the marked subspace factorise across a partition of the search register, acts on only one register at a t</p>
+                <p><a href="https://quantum-journal.org/papers/q-2026-12-22-2314/">Read original at Quantum journal</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>hardware</category>
+            
+        </item>
+        
+        <item>
+            <title>TQI’s 5 Most-Read Quantum Security Stories of 2026</title>
+            <link>https://quantumcrier.com/posts/74e36d23.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/74e36d23.html</guid>
+            <pubDate>Tue, 22 Dec 2026 12:43:40 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article underscores how quantum security has become the defining narrative of 2026, with readers flocking to stories about post‑quantum standards, lattice‑based key exchange and real‑world breaches exploiting quantum‑vulnerable protocols. By cataloguing the most‑read pieces, it reveals a rapid shift from theoretical risk assessments to concrete industry actions such as government mandates and commercial rollout of quantum‑resistant algorithms. The list also serves as a barometer for where investment and research momentum are heading, warning technologists that securing tomorrow’s infrastructure now is no longer optional.</p>
+                <p>As artificial intelligence and quantum computing matured in 2026, cryptography was — by no means an exaggeration and perhaps an understatement — one of the biggest topics in the quantum industry and unquestionably the biggest story in the quantum security sector. Here are the five security stories published this year that drew the most readers […]</p>
+                <p><a href="https://thequantuminsider.com/2026/12/22/tqis-5-most-read-quantum-security-stories-of-2026/">Read original at The Quantum Insider</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>cryptography</category>
+            
+        </item>
+        
+        <item>
+            <title>Commit Once, Prove Every Edit: Post-Quantum Image Provenance from Signed Lattice Commitments</title>
+            <link>https://quantumcrier.com/posts/54c544d0.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/54c544d0.html</guid>
+            <pubDate>Tue, 22 Dec 2026 10:10:28 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article introduces Stele, a post‑quantum image‑provenance scheme that lets a camera embed a tiny lattice commitment at capture and later prove any edit—cropping, blurring, resizing, etc.—without re‑hashing the whole file, addressing a long‑standing gap in C2PA workflows where even minor edits break existing signatures. By relying solely on quantum‑resistant primitives (Module‑SIS commitments, ML‑DSA‑65 signatures, SHAKE256 and AES) and avoiding gigabyte‑scale RAM or elliptic‑curve tricks, Stele offers a practical path for manufacturers to future‑proof media authenticity against both classical and quantum attacks. The approach still presumes a trusted hardware base in the camera, so adoption will hinge on integrating such secure enclaves into consumer devices, but it could dramatically streamline provenance verification across newsrooms, social platforms, and legal evidence pipelines.</p>
+                <p>Hardware signatures under the Coalition for Content Provenance and Authenticity (C2PA) standard authenticate photos at capture, but routine edits such as cropping, redaction, grayscale conversion, blurring, and resizing invalidate those signatures. Existing zero-knowledge provenance systems re-prove a camera hash in a large circuit, need gigabytes of camera RAM, or use pre-quantum elliptic curves. We present Stele, an image-edit provenance system without in-circuit hashing. At capture, the camera&#39;s trusted computing base decodes the JPEG into canonical pixels and computes a 2,560 B lattice commitment that is statistically hiding in zero-knowledge mode. The camera signs that digest with FIPS 204 ML-DSA-65. At edit time, an untrusted editor proves the edit by opening that commitment directly, with no hashing inside the proof. Stele relies only on quantum-resistant assumptions: Module-SIS, ML-DSA-65, SHAKE256, and AES. In the classical random-oracle and ideal-cipher models, we prove hones</p>
+                <p><a href="https://eprint.iacr.org/2026/3532">Read original at IACR ePrint</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>cryptography</category>
+            
+        </item>
         
         <item>
             <title>IBM Silicon Spin Qubit Team Demonstrates Multi-Code QEC and Sub-ppm Repetition Codes on 18-Qubit Processor</title>
@@ -48,6 +688,24 @@
             <category>algorithms</category>
             
             <category>simulation</category>
+            
+        </item>
+        
+        <item>
+            <title>When Delsarte meets Regev: a quantum algorithm for sampling dual points from Homogeneous spaces</title>
+            <link>https://quantumcrier.com/posts/35ee867e.html</link>
+            <guid isPermaLink="true">https://quantumcrier.com/posts/35ee867e.html</guid>
+            <pubDate>Mon, 21 Dec 2026 22:04:33 +0000</pubDate>
+            <description><![CDATA[
+                <p><strong>Curator's Take:</strong> This article lifts Regev’s celebrated quantum reduction from the specific LWE setting to a far broader class of “Learning With Orbits” problems by exploiting Delsarte’s association‑scheme machinery and representation theory on homogeneous spaces. By showing how to sample dual points efficiently in this generalized framework, it not only clarifies the source of hardness for many group‑action based cryptographic constructions but also opens a new avenue for quantum algorithm designers to target structured lattice‑like problems beyond lattices themselves. The result ties together recent advances in quantum reductions for LWE, group‑theoretic quantum algorithms, and post‑quantum security analyses, suggesting that future cryptosystems will need to consider these richer orbit‑based attacks.</p>
+                <p>Regev&#39;s quantum reduction has proved to be a fundamental quantum algorithm in cryptography, but also, more recently, in quantum computing. This reduction demonstrated that Learning With Errors ($\mathsf{LWE}$) is a problem particularly well-suited to cryptography by identifying its source of hardness and thereby providing strong guarantees regarding its difficulty. Regev&#39;s framework has also proved recently to be particularly useful in demonstrating algorithmic quantum advantages. We extend Regev&#39;s quantum reduction to a much more general context using objects from Delsarte&#39;s association scheme theory (tools originally useful for obtaining packing bounds), in particular Gelfand pairs and Fourier theory derived from homogeneous spaces via representation theory. We obtain a quantum reduction which identifies the Learning With Orbits ($\mathsf{LWO}$) problem and its source of hardness. $\mathsf{LWO}$ is a problem parametrized by the choice of a group and a set on which it acts. We show ho</p>
+                <p><a href="https://eprint.iacr.org/2026/3518">Read original at IACR ePrint</a></p>
+            ]]></description>
+            <author>Mark Eatherly</author>
+            
+            <category>algorithms</category>
+            
+            <category>cryptography</category>
             
         </item>
         
@@ -250,690 +908,6 @@
             <category>hardware</category>
             
             <category>sensing</category>
-            
-        </item>
-        
-        <item>
-            <title>High-fidelity coherent control of $^{87}$Sr nuclear-spin qubits in a cryogenic environment</title>
-            <link>https://quantumcrier.com/posts/7a56735d.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/7a56735d.html</guid>
-            <pubDate>Mon, 21 Dec 2026 14:15:17 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article demonstrates that the ten‑level nuclear‑spin manifold of $^{87}$Sr can be tamed into a high‑fidelity qubit by using strong magnetic fields inside a cryogenic tweezer array, achieving randomized‑benchmarking errors at the permille level and coherence times extending to several seconds with a simple spin‑echo. By showing that such precise control coexists with the low‑thermal‑radiation environment needed for Rydberg entangling gates, it bridges a key gap between alkaline‑earth atom hardware and scalable neutral‑atom processors. The result paves the way for cryogenic architectures that combine long‑lived nuclear‑spin memories with fast, optically mediated two‑qubit operations.</p>
-                <p>Nuclear spins of alkaline-earth atoms offer a promising qubit encoding for neutral-atom quantum processors. The isotope $^{87}$Sr features ten nuclear-spin states in its electronic ground state, but the equal energy spacing complicates the isolation of a qubit subspace. Furthermore, entangling gates in neutral-atom processors typically rely on coupling to Rydberg states, which are susceptible to the electromagnetic environment, in particular, to thermal radiation. Here, we demonstrate high-fidelity control of $^{87}$Sr nuclear-spin qubits in an optical tweezer array inside a cryogenic environment. We show that strong magnetic fields allow us to solve the control challenge of isolating a qubit subspace out of the ten-state nuclear-spin manifold and demonstrate qubit control characterized by randomized benchmarking at the permille infidelity level. Superconducting coils of large inductance generate the magnetic field, and we demonstrate a coherence time of several hundred milliseconds and its extension to the multi-second scale by a single spin-echo pulse. Our results show that high-fidelity control of a qubit embedded in a large nuclear spin is compatible with a shielded cryogenic environment, and they pave the way toward a full architecture for cryogenic quantum computation with alkaline-earth atoms.</p>
-                <p><a href="https://arxiv.org/abs/2612.34861v1">Read original at arXiv Condensed Matter</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-        </item>
-        
-        <item>
-            <title>Hydrodynamic quantum information spreading in quadratic open systems: A review</title>
-            <link>https://quantumcrier.com/posts/068632fa.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/068632fa.html</guid>
-            <pubDate>Mon, 21 Dec 2026 13:54:20 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows that even in the presence of Markovian loss, the familiar quasiparticle picture governing entanglement growth in clean, closed systems survives – only the internal state of each pair is damped into a mixed Gaussian form. By extending hydrodynamic descriptions to quadratic open fermion and boson models, it provides a concrete analytical framework for predicting how negativity and mutual information evolve under realistic dissipation, a step forward for designing error‑mitigation strategies in near‑term quantum devices. The work also maps out the limits of this picture, highlighting where the simple relation between negativity and Rényi‑½ mutual information breaks down and pointing toward future extensions to interacting Lindbladians.</p>
-                <p>We review recent progress on the spreading of quantum information in quadratic fermionic and bosonic systems subject to Markovian dissipation, focusing on the weakly-dissipative hydrodynamic limit. After introducing the logarithmic negativity as a measure of entanglement in mixed Gaussian states and the Lindblad dynamics of quadratic systems, we show that the dynamics of entanglement entropies, mutual information and negativity is described by a quasiparticle picture in which dissipation modifies the correlations of the quasiparticles but not their kinematics. In free models, the full correlation matrix of the entangled multiplets, including the off-diagonal correlations that determine the negativity, is transported ballistically. Dissipation turns the entangled pairs into mixed states: the negativity shows a damped ``rise and fall&#39;&#39;, and its relation with the Rényi-1/2 mutual information breaks down. The same framework describes localized losses, which generate entanglement across the impurity. We conclude with an overview of integrable Lindbladians beyond the quadratic case and of possible routes towards interacting systems.</p>
-                <p><a href="https://arxiv.org/abs/2612.34817v1">Read original at arXiv Condensed Matter</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>general</category>
-            
-        </item>
-        
-        <item>
-            <title>Pasqal And FPT to Deploy 100+ Qubit Quantum Computer in Vietnam</title>
-            <link>https://quantumcrier.com/posts/3e7ed8d1.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/3e7ed8d1.html</guid>
-            <pubDate>Mon, 21 Dec 2026 12:55:21 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it marks Pasqal’s first commercial delivery of a neutral‑atom processor and brings Asia its inaugural 100‑plus‑qubit quantum system, expanding the geographic footprint of high‑performance quantum hardware beyond the traditional US‑Europe hubs. The 140‑qubit Orion Gamma, slated for operation in 2027, demonstrates that neutral‑atom platforms are now scaling to sizes comparable with superconducting roadmaps such as IBM’s 1,000‑qubit vision, and it positions FPT to offer cloud‑based quantum services across the region. For developers and enterprises in Southeast Asia, the deployment promises local access to a new class of qubits that can be reconfigured on demand, potentially accelerating industry‑specific algorithm testing. However, readers should keep in mind that error rates and software tooling for neutral atoms are still maturing, so practical advantage will depend on how quickly those ecosystem gaps are closed.</p>
-                <p>Insider Brief Pasqal and FPT Corporation signed a seven-year agreement to deploy a 140-qubit neutral-atom quantum computer in Vietnam and offer quantum computing services across Asia. Expected to become operational in 2027, the Orion Gamma system will be Vietnam’s first quantum computer with more than 100 qubits and Pasqal’s first commercial quantum computer sale and […]</p>
-                <p><a href="https://thequantuminsider.com/2026/12/21/pasqal-and-fpt-to-deploy-100-qubit-quantum-computer-in-vietnam/">Read original at The Quantum Insider</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>industry</category>
-            
-        </item>
-        
-        <item>
-            <title>D-Wave Announces Seven Investor and Industry Events for Q1 2027</title>
-            <link>https://quantumcrier.com/posts/660460ac.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/660460ac.html</guid>
-            <pubDate>Mon, 21 Dec 2026 12:46:31 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article highlights D‑Wave’s push to broaden both investor support and user engagement ahead of its upcoming hardware roadmap, underscoring that quantum annealing is still seen as a viable commercial pathway in a market dominated by gate‑model roadmaps from IBM and Google. By lining up seven high‑profile investor events and the Qubits 2027 user conference, D‑Wave is signaling confidence that its next generation of larger‑scale annealers will attract capital and ecosystem partners, which could accelerate real‑world deployments in optimization problems. The flurry of meetings also reflects a broader trend of quantum startups courting traditional finance as funding cycles tighten, reminding readers that commercial traction now matters as much as raw qubit performance.</p>
-                <p>Insider Brief D-Wave Quantum announced plans to participate in seven investor and industry conferences during the first quarter of 2027. The schedule includes investor events hosted by Rosenblatt, Needham, Susquehanna, Cantor, StoneX and Morgan Stanley. D-Wave will also host its Qubits 2027 quantum computing user conference in Boca Raton, Florida, on February 8-9. PRESS RELEASE […]</p>
-                <p><a href="https://thequantuminsider.com/2026/12/21/d-wave-seven-investor-industry-events-q1-2027/">Read original at The Quantum Insider</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-        </item>
-        
-        <item>
-            <title>2026’s 10 Most Popular Quantum Tech Stories on TQI</title>
-            <link>https://quantumcrier.com/posts/41534bb3.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/41534bb3.html</guid>
-            <pubDate>Mon, 21 Dec 2026 11:52:46 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This roundup offers a quick pulse on what the quantum community is actually reading, revealing which breakthroughs, policy shifts and industry moves have captured the most interest in 2026. By highlighting the stories that drew the biggest audiences, it helps researchers, investors and developers spot emerging themes—from hardware scaling milestones to new software ecosystems—that are shaping the field’s direction. Readers can use these trends as a barometer for where attention—and likely funding—will flow next, while keeping an eye on any hype‑driven narratives that may need deeper scrutiny.</p>
-                <p>Each December we look back at the stories readers of The Quantum Insider chose to read most. Our editors don’t pick this list. It ranks the ten news stories published in 2026 that drew the most readers on our site between January 1 and December 12. Guides and explainers have a list of their own. […]</p>
-                <p><a href="https://thequantuminsider.com/2026/12/21/2026s-10-most-popular-quantum-tech-stories-on-tqi/">Read original at The Quantum Insider</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>general</category>
-            
-        </item>
-        
-        <item>
-            <title>India to Unveil Its First Domestically Designed Quantum Chip in Amaravati</title>
-            <link>https://quantumcrier.com/posts/48b9acc2.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/48b9acc2.html</guid>
-            <pubDate>Mon, 21 Dec 2026 10:56:32 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article marks a milestone for India’s quantum ecosystem, as the debut of a home‑grown quantum chip signals that the country is moving from research collaborations toward an indigenous hardware supply chain. By bundling announcements on manufacturing, control electronics and secure communications, the Amaravati Quantum Valley initiative aims to create a vertically integrated platform that could accelerate domestic startups and reduce reliance on imported technology. While the chip’s performance details remain pending, its launch underscores India’s intent to join the global race for scalable quantum processors alongside efforts in the US, Europe and China.</p>
-                <p>Insider Brief Andhra Pradesh is set to unveil India’s first domestically designed quantum chip at the Quantum Leap Day event in Vijayawada on December 21. The event will feature announcements covering quantum chip manufacturing, exports, control systems, software, cybersecurity and secure quantum communications. Amaravati Quantum Valley will also announce research initiatives and partnerships, including 13 […]</p>
-                <p><a href="https://thequantuminsider.com/2026/12/21/india-first-domestically-designed-quantum-chip-amaravati/">Read original at The Quantum Insider</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>industry</category>
-            
-            <category>research</category>
-            
-            <category>policy</category>
-            
-        </item>
-        
-        <item>
-            <title>Seoul Plans 14.3 Billion Won Investment in Quantum Industry for 2027</title>
-            <link>https://quantumcrier.com/posts/61215c17.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/61215c17.html</guid>
-            <pubDate>Mon, 21 Dec 2026 10:38:53 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because Seoul’s earmarked 14.3 billion‑won budget marks one of the first city‑level quantum strategies in Asia, signaling a shift from national‑only roadmaps to localized ecosystems that can accelerate technology transfer and talent pipelines. By funding eleven projects spanning industrial pilots, hardware development, commercialization hubs and specialist training, the plan dovetails with South Korea’s broader 63.1 billion‑won national agenda and mirrors similar municipal initiatives in Singapore and Europe aimed at turning quantum research into market‑ready solutions. The investment could give Korean startups a clearer path to scale, but its impact will hinge on coordinated industry partnerships and sustained funding beyond the 2027 tranche.</p>
-                <p>Insider Brief Seoul plans to invest 14.3 billion won in its quantum industry next year as part of a wider 63.1 billion won strategy running through 2030. The 2027 budget will support 11 projects covering industrial applications, technology development, commercialisation, research infrastructure and specialist training. The city will focus on applying quantum technology to sectors […]</p>
-                <p><a href="https://thequantuminsider.com/2026/12/21/seoul-14-3-billion-won-quantum-industry-investment-2027/">Read original at The Quantum Insider</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>industry</category>
-            
-            <category>research</category>
-            
-            <category>policy</category>
-            
-        </item>
-        
-        <item>
-            <title>Guest Post: Why Post-Quantum Cryptography Needs an AI Stress Test</title>
-            <link>https://quantumcrier.com/posts/d381469a.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/d381469a.html</guid>
-            <pubDate>Mon, 21 Dec 2026 09:28:50 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article highlights a timely convergence of two disruptive technologies—quantum‑ready cryptography and generative AI—by arguing that AI‑driven stress testing is essential to validate the real‑world resilience of emerging post‑quantum schemes before they become standards. It builds on recent NIST PQC round‑2 evaluations, pointing out that traditional mathematical proofs alone may miss implementation flaws that sophisticated AI models can uncover at scale. By urging policymakers and vendors to incorporate AI adversarial testing now, the piece underscores a practical step that could prevent costly retrofits once quantum computers reach cryptanalytic relevance.</p>
-                <p>Guest Post By Hassan Faizan, X-Labs Senior Security Researcher. For the past few years, there has been growing concern about the impact of quantum computing on modern cryptography. Governments, security researchers and technology companies are already working toward adopting post-quantum cryptography (PQC) to protect sensitive information against quantum attacks. However, recent advancements in AI have […]</p>
-                <p><a href="https://thequantuminsider.com/2026/12/21/ai-change-testing-post-quantum-cryptography/">Read original at The Quantum Insider</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>cryptography</category>
-            
-            <category>research</category>
-            
-            <category>policy</category>
-            
-        </item>
-        
-        <item>
-            <title>Open Quantum Institute, Google Quantum AI, Microsoft, and NVIDIA Catalog 24 Super-Quadratic Advantage Regimes</title>
-            <link>https://quantumcrier.com/posts/d5f25cb7.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/d5f25cb7.html</guid>
-            <pubDate>Mon, 21 Dec 2026 07:42:25 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it provides the first systematic, industry‑wide checklist for identifying problems where a quantum computer can truly beat classical methods beyond a quadratic speedup, cutting through a flood of heuristic claims that have clouded investment decisions. By explicitly accounting for end‑to‑end costs such as data loading and tomography, the catalog builds on recent fault‑tolerant algorithm roadmaps from Google, Microsoft and academic partners, showing which advantage regimes survive realistic resource estimates. The practical upshot is that enterprise buyers can now prioritize research and hardware development toward a handful of verifiable targets—though most still demand error‑corrected qubits that are not yet commercially available.</p>
-                <p>Researchers from major tech and quantum institutions published a comprehensive compendium evaluating 24 computational problems for genuine super-quadratic quantum advantages. The report emphasizes overcoming end-to-end bottlenecks like data-loading and tomography costs, offering enterprise buyers an algorithms-first checklist to separate verifiable fault-tolerant targets from heuristic claims. The post Open Quantum Institute, Google Quantum AI, Microsoft, and NVIDIA Catalog 24 Super-Quadratic Advantage Regimes appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/open-quantum-institute-google-quantum-ai-microsoft-and-nvidia-catalog-24-super-quadratic-advantage-regimes/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>algorithms</category>
-            
-            <category>industry</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Google.org and Google Quantum AI Award 16 Academic Projects Targeting Early Fault-Tolerant Algorithms and QPU Security</title>
-            <link>https://quantumcrier.com/posts/0b0b7246.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/0b0b7246.html</guid>
-            <pubDate>Mon, 21 Dec 2026 05:44:33 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article highlights Google’s strategic push to bridge the gap between noisy‑intermediate scale devices and fully fault‑tolerant quantum computers by funding work on minimal‑overhead primitives, error‑mitigation techniques and processor isolation. By supporting 16 projects across a dozen institutions, the grants accelerate research that could make early logical qubits practical for real‑world applications such as chemistry simulation or secure cloud services. The initiative also signals growing industry confidence that security‑focused hardware controls will be essential once quantum processors become widely accessible, though the modest funding per team means breakthroughs will likely emerge incrementally rather than overnight.</p>
-                <p>Google.org and Google Quantum AI have awarded 16 academic projects up to $100,000 each to advance early fault-tolerant quantum algorithms and QPU security. The grants support 25 researchers across 17 global institutions focusing on resource-minimal primitives, error mitigation, and cloud-based quantum processor isolation. The post Google.org and Google Quantum AI Award 16 Academic Projects Targeting Early Fault-Tolerant Algorithms and QPU Security appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/google-org-and-google-quantum-ai-award-16-academic-projects-targeting-early-fault-tolerant-algorithms-and-qpu-security/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>algorithms</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Quobly and STMicroelectronics Detail 28nm FD-SOI CMOS Architecture and Cryogenic Design Kit for 300mm Silicon Spin Qubits</title>
-            <link>https://quantumcrier.com/posts/1d990646.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/1d990646.html</guid>
-            <pubDate>Mon, 21 Dec 2026 04:51:23 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article is noteworthy because it demonstrates the first monolithic integration of silicon spin qubits with commercial‑grade 28 nm FD‑SOI logic on a single 300 mm wafer, showing that quantum hardware can be built using existing foundry processes rather than bespoke labs. By providing a cryogenic design kit and a layout that preserves qubit coherence while delivering high‑performance CMOS at millikelvin temperatures, the work bridges the gap between quantum device engineering and mainstream semiconductor manufacturing—a step that could accelerate scaling to larger processor arrays. It also hints at future hybrid architectures where superconducting interconnects link densely packed qubits, although practical deployment will still depend on overcoming challenges such as cryogenic power budgeting and error‑corrected gate fidelities. Readers should care because this approach offers a realistic pathway toward mass‑produced quantum chips that can leverage the massive ecosystem of silicon electronics.</p>
-                <p>Quobly and STMicroelectronics detailed a 28nm FD-SOI CMOS architecture and cryogenic design kit for silicon spin qubits at IEDM 2026. Their monolithic single-chip QSOI platform integrates commercial logic with qubits, improving cryogenic performance and simplifying thermal scaling. This approach enables standard foundry compatibility and a streamlined path toward superconducting interconnects. The post Quobly and STMicroelectronics Detail 28nm FD-SOI CMOS Architecture and Cryogenic Design Kit for 300mm Silicon Spin Qubits appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/quobly-and-stmicroelectronics-detail-28nm-fd-soi-cmos-architecture-and-cryogenic-design-kit-for-300mm-silicon-spin-qubits/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>industry</category>
-            
-        </item>
-        
-        <item>
-            <title>Google Quantum AI and Google.org Select Seven Projects and Add $1M for Fellowships Under REPLIQA</title>
-            <link>https://quantumcrier.com/posts/5198c3dd.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/5198c3dd.html</guid>
-            <pubDate>Mon, 21 Dec 2026 04:37:53 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article marks a notable expansion of Google’s REPLIQA program, now funding seven university teams and adding a $1 million fellowship pool that pushes the total investment to $11 million—a scale that signals serious corporate commitment to quantum‑enabled life‑science research. By targeting verifiable early‑stage quantum sensing and simulation for biology, the projects aim to bridge the gap between laboratory prototypes and practical applications such as drug discovery or biomolecular imaging, complementing recent advances in error‑mitigated algorithms on near‑term devices. The infusion of fellowships also helps cultivate a pipeline of talent who can translate theoretical breakthroughs into usable tools, though the field will still need to overcome hardware noise and scalability hurdles before these ideas become routine. Readers should watch how these collaborations shape both scientific outcomes and the emerging ecosystem of quantum‑biotech partnerships.</p>
-                <p>Google Quantum AI and Google.org selected seven REPLIQA research projects across top universities, focusing on the intersection of quantum tech and life sciences. They also added $1 million for early-career fellowships, bringing their total commitment to $11 million. The initiative aims to advance verifiable early-stage quantum sensing, simulation, and biological applications. The post Google Quantum AI and Google.org Select Seven Projects and Add $1M for Fellowships Under REPLIQA appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/google-quantum-ai-and-google-org-select-seven-projects-and-add-1m-for-fellowships-under-repliqa/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>simulation</category>
-            
-            <category>sensing</category>
-            
-            <category>research</category>
-            
-            <category>policy</category>
-            
-        </item>
-        
-        <item>
-            <title>CryptoCTBench: Can LLMs Write Correct, Constant-Time Cryptography? Evidence from ML-KEM and Ascon</title>
-            <link>https://quantumcrier.com/posts/2eb0183c.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/2eb0183c.html</guid>
-            <pubDate>Sun, 20 Dec 2026 09:23:15 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it provides the first systematic audit of whether today’s flagship large language models can produce implementation‑ready, side‑channel‑secure code for newly standardized post‑quantum primitives such as ML‑KEM‑768 and Ascon‑AEAD128. By showing that LLMs reliably generate functionally correct versions yet frequently miss constant‑time guarantees, the study highlights a new class of supply‑chain risk that complements recent concerns about AI‑generated software bugs and underscores the need for automated timing‑analysis tools before deploying AI‑written cryptography. Readers should care because as NIST’s standards become the backbone of future secure systems, any shortcut in verification could undermine both classical and quantum‑resistant security guarantees.</p>
-                <p>Large language models now generate cryptographic code, and NIST has standardized the post-quantum ML-KEM as FIPS 203 and the lightweight Ascon as SP 800-232, replacing the round-three Kyber and Ascon v1.2 submissions. With CryptoCTBench, a benchmark for LLM-generated implementations of both standards, we ask whether models implement the superseded versions, whether their correct code is constant-time on the processors it targets, whether prompting helps, and whether a passing self-test can hide a broken cipher. In short, the flagship models mostly write correct code, but correct is not the same as constant-time. We collected 780 generations of C code for Ascon-AEAD128 and ML-KEM-768 from 13 model entries under 3 prompt conditions, tested them against pinned vectors of both versions and for silent breakage, and checked the correct ones for divides on secret data per target, Valgrind taint and emulated Cortex-M0 cycle counts. The flagship models, chosen before the run, passed every offic</p>
-                <p><a href="https://eprint.iacr.org/2026/3486">Read original at IACR ePrint</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>algorithms</category>
-            
-            <category>cryptography</category>
-            
-            <category>machine_learning</category>
-            
-        </item>
-        
-        <item>
-            <title>Microsoft Accelerates Post-Quantum Cryptography Transition to End of 2027, Citing AI-Driven Cryptographic Threats</title>
-            <link>https://quantumcrier.com/posts/ebd08496.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/ebd08496.html</guid>
-            <pubDate>Sat, 19 Dec 2026 19:46:39 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article is noteworthy because Microsoft’s decision to fast‑track its hybrid post‑quantum rollout signals that industry leaders now view AI‑generated cryptanalytic breakthroughs as an immediate risk alongside the looming quantum threat. By moving the migration deadline up two years, the move dovetails with ongoing NIST PQC standardization efforts and puts pressure on vendors to adopt lattice‑based or code‑based schemes before they become legacy liabilities. For enterprises, the shift means earlier integration challenges but also a stronger security posture against both classical AI attacks and future quantum computers. The announcement underscores that the race to protect data is no longer solely about hardware quantum breakthroughs, but also about software‑level adversarial intelligence.</p>
-                <p>Microsoft has announced a major acceleration of its post-quantum cryptography (PQC) transition timeline, moving its target date for migrating critical products and services to hybrid cryptography from 2029 to the end of 2027. The decision is driven by recent findings from frontier AI labs demonstrating that artificial intelligence can discover novel attacks against the mathematical foundations of classical cryptography, compounding the long-term threat posed by future quantum computers. The post Microsoft Accelerates Post-Quantum Cryptography Transition to End of 2027, Citing AI-Driven Cryptographic Threats appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/microsoft-accelerates-post-quantum-cryptography-transition-to-end-of-2027-citing-ai-driven-cryptographic-threats/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>cryptography</category>
-            
-        </item>
-        
-        <item>
-            <title>Who’s News: Strategic Appointments at Equal1, NVision, eleQtron, UBC Blusson QMI, QuSecure, and Zapata Quantum</title>
-            <link>https://quantumcrier.com/posts/27c09d29.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/27c09d29.html</guid>
-            <pubDate>Sat, 19 Dec 2026 17:22:44 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> These appointments signal a rapid maturation of the quantum‑technology ecosystem as leading researchers and seasoned executives move into roles that shape product roadmaps and industry standards. Bringing Peter Shor onto QuSecure’s advisory board underscores a growing focus on algorithmic security and error‑corrected computation, while the new scientific boards at NVision, eleQtron and Zapata Quantum weave cutting‑edge academic expertise directly into commercial development. The hires at Equal1, UBC Blusson QMI and other firms also reflect an expanding talent pipeline that can accelerate hardware‑software integration and help translate recent breakthroughs in quantum algorithms into marketable solutions.</p>
-                <p>Recent strategic appointments in the quantum technology sector include Kelyn Brannon as CFO at Equal1, Dr. Marko Lončar joining NVision&#39;s Scientific Advisory Board, and eleQtron establishing its inaugural SAB with prominent quantum researchers. Additionally, UBC Blusson QMI appointed Stewart Fast as Managing Director, while QuSecure named pioneering mathematician Dr. Peter Shor to its Scientific Advisory Board. The post Who’s News: Strategic Appointments at Equal1, NVision, eleQtron, UBC Blusson QMI, QuSecure, and Zapata Quantum appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/whos-news-strategic-appointments-at-equal1-nvision-eleqtron-ubc-blusson-qmi-qusecure-and-zapata-quantum/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>algorithms</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>KPMG and TRENDONE Publish “Quantum Action is now” Financial Services Study Mapping PQC Compliance and Hybrid Pilot Benchmarks</title>
-            <link>https://quantumcrier.com/posts/7f6f4563.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/7f6f4563.html</guid>
-            <pubDate>Sat, 19 Dec 2026 16:40:59 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article underscores how the quantum‑security deadline set by the EU is already outpacing strategic planning in Europe’s financial sector, with only about four percent of firms having a formal quantum roadmap. By cataloguing early hybrid classical‑quantum pilots in portfolio optimization and fraud detection, the study shows that practical use cases are emerging even as regulators push for post‑quantum cryptography migration by 2030‑35—a timeline echoed in recent NIST PQC standardization efforts. The warning about “harvest‑now, decrypt‑later” attacks on legacy financial data adds urgency, signalling that firms must act now to protect long‑term records while experimenting with quantum‑enhanced analytics.</p>
-                <p>KPMG and TRENDONE’s 2026 study reveals that only 4% of European financial firms have a quantum strategy, despite upcoming EU mandates requiring PQC migration by 2030 and 2035. The report highlights emerging hybrid classical-quantum applications in portfolio optimization and fraud detection, while warning that long-lived financial data is already vulnerable to harvest-now, decrypt-later attacks. The post KPMG and TRENDONE Publish “Quantum Action is now” Financial Services Study Mapping PQC Compliance and Hybrid Pilot Benchmarks appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/kpmg-and-trendone-publish-quantum-action-is-now-financial-services-study-mapping-pqc-compliance-and-hybrid-pilot-benchmarks/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>algorithms</category>
-            
-            <category>policy</category>
-            
-        </item>
-        
-        <item>
-            <title>Germany Commissions QUBE II Quantum Key Distribution CubeSat and Launches 2029 QUBE III Follow-On Mission</title>
-            <link>https://quantumcrier.com/posts/1b52df09.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/1b52df09.html</guid>
-            <pubDate>Sat, 19 Dec 2026 16:10:51 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article highlights Germany’s move to field the QUBE II QKD CubeSat, putting Europe on a fast‑track toward operational space‑based quantum encryption after China’s Micius and U.S. prototype missions. By leveraging a low‑cost CubeSat platform, the program demonstrates that secure key distribution can be scaled to constellations, paving the way for a continental quantum‑secure network once QUBE III validates long‑term reliability in 2029. The effort also underscores the need for compatible ground stations and standards before such services become commercially viable.</p>
-                <p>Germany has commissioned the QUBE II quantum key distribution CubeSat at OHB System AG to begin in-orbit optical key exchanges following its May 2026 launch. Additionally, funding has been announced for the QUBE III follow-on mission, scheduled for 2029 to test operational space-based quantum communication technologies for European networks. The post Germany Commissions QUBE II Quantum Key Distribution CubeSat and Launches 2029 QUBE III Follow-On Mission appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/germany-commissions-qube-ii-quantum-key-distribution-cubesat-and-launches-2029-qube-iii-follow-on-mission/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>cryptography</category>
-            
-            <category>industry</category>
-            
-        </item>
-        
-        <item>
-            <title>German Industry Association DIVQSec Publishes Position Paper Advocating Phased Hybrid PQC and QKD Deployment</title>
-            <link>https://quantumcrier.com/posts/d5d289ae.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/d5d289ae.html</guid>
-            <pubDate>Sat, 19 Dec 2026 16:03:15 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article marks a rare convergence of industry and standards bodies on a concrete roadmap that blends post‑quantum algorithms with quantum key distribution, signalling that the security community is moving beyond theoretical debates toward actionable hybrid defenses. By positioning PQC as an algorithmic safeguard and QKD as a physical layer, DIVQSec’s proposal dovetails with recent NIST standardisation progress and the growing rollout of metropolitan‑scale QKD networks in Europe, offering a pragmatic path for enterprises to future‑proof their data pipelines. The phased approach also acknowledges current cost and infrastructure constraints, reminding readers that while hybrid deployment can mitigate near‑term risks, full quantum‑resistant security will still depend on mature hardware and interoperable standards.</p>
-                <p>The German Industry Association for Quantum Security (DIVQSec) has released a position paper advocating a phased, hybrid deployment combining classical cryptography, post-quantum cryptography (PQC), and quantum key distribution (QKD). The consortium emphasizes that PQC and QKD serve as complementary layers—providing algorithmic and physical security, respectively—to protect long-term communications against future quantum threats. The post German Industry Association DIVQSec Publishes Position Paper Advocating Phased Hybrid PQC and QKD Deployment appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/german-industry-association-divqsec-publishes-position-paper-advocating-phased-hybrid-pqc-and-qkd-deployment/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>algorithms</category>
-            
-            <category>cryptography</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Germany Launches €9.08 Million ($9.7 Million USD) OrQa Consortium to Accelerate Quantum Communication Technology Transfer</title>
-            <link>https://quantumcrier.com/posts/8fa2f4c1.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/8fa2f4c1.html</guid>
-            <pubDate>Sat, 19 Dec 2026 15:55:09 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article highlights Germany’s €9 million OrQa consortium as one of the first large‑scale, government‑backed programmes aimed at moving quantum communication from laboratory demos to real‑world network components. By uniting 13 research and industry partners around entanglement distribution, hybrid security architectures and a shared testbed, the effort dovetails with Europe’s broader push for a continental quantum internet and complements parallel U.S. and Chinese investments in secure quantum links. If successful, the consortium could provide ready‑to‑deploy hardware and standards that accelerate commercial QKD services, though the four‑year timeline underscores that many technical hurdles—especially scaling entanglement over long distances—remain to be solved.</p>
-                <p>Germany has launched the €9.08 million OrQa consortium, a four-year initiative coordinated by Fraunhofer IOF and PTB to accelerate the integration of quantum communication research into operational networks. The 13-partner project focuses on advancing entanglement distribution, quantum networking, hybrid security architectures, and testbed access through 2030. The post Germany Launches €9.08 Million ($9.7 Million USD) OrQa Consortium to Accelerate Quantum Communication Technology Transfer appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/germany-launches-e9-08-million-9-7-million-usd-orqa-consortium-to-accelerate-quantum-communication-technology-transfer/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>research</category>
-            
-            <category>policy</category>
-            
-        </item>
-        
-        <item>
-            <title>Quantinuum’s Three Helios Preprints Signal Shift From 2D Benchmarking to 3D Physics and Adaptive Execution</title>
-            <link>https://quantumcrier.com/posts/a573c220.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/a573c220.html</guid>
-            <pubDate>Sat, 19 Dec 2026 15:44:38 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows that Quantinuum is turning its 98‑qubit Helios chip into a genuine scientific workhorse by tackling three‑dimensional many‑body problems and lattice gauge simulations without the usual SWAP overhead, a step beyond the routine two‑dimensional benchmark suites that have dominated recent hardware demos. The new QUACs adaptive execution framework, which leverages ancilla‑driven feedback to cut both runtime and error rates roughly in half, demonstrates how software‑level innovations can unlock substantially larger effective circuit depths on near‑term devices. Together these advances signal a maturing ecosystem where co‑design of hardware connectivity, physics‑aware algorithms, and dynamic control is becoming essential for moving quantum advantage from toy models toward real‑world scientific applications.</p>
-                <p>Quantinuum’s December 2026 preprints highlight breakthroughs on the 98-qubit Helios processor, moving beyond 2D benchmarks to 3D physics and adaptive execution. Two studies use all-to-all connectivity to simulate 3D spin ice and 3+1D lattice gauge theory without SWAP-gate overhead. Meanwhile, the QUACs framework uses ancilla-driven adaptivity to halve runtimes and error rates, successfully executing complex 500-qubit equivalent circuits. The post Quantinuum’s Three Helios Preprints Signal Shift From 2D Benchmarking to 3D Physics and Adaptive Execution appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/quantinuums-three-helios-preprints-signal-shift-from-2d-benchmarking-to-3d-physics-and-adaptive-execution/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Moth Benchmarks Quantum-Powered Go Feature Layer Across Quantinuum’s Helios and IBM’s Nighthawk r2</title>
-            <link>https://quantumcrier.com/posts/325ce487.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/325ce487.html</guid>
-            <pubDate>Sat, 19 Dec 2026 15:12:44 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it provides one of the first systematic, cross‑platform benchmarks of a quantum‑enhanced machine‑learning component applied to a classic AI problem—Go—using both Quantinuum’s trapped‑ion Helios and IBM’s superconducting Nighthawk r2 processors. By feeding quantum‑generated board‑influence maps from a transverse‑field Ising model into a neural network, Moth demonstrates a repeatable calibration workflow that can be used to compare hardware generations, even though the current performance only reaches amateur club level and does not yet show a quantum speedup. The work signals a growing interest in hybrid quantum‑classical pipelines for real‑world ML tasks and offers a concrete testbed for future advances toward practical quantum advantage.</p>
-                <p>Moth has benchmarked its hybrid Go-playing system, MothGo, on Quantinuum’s Helios and IBM’s Nighthawk r2 processors by integrating quantum-generated board-influence maps into a neural network. While the system currently matches an amateur club strength of 6 to 8 kyu without claiming quantum advantage, it serves as a repeatable multi-generation calibration benchmark utilizing transverse-field Ising model physics. The post Moth Benchmarks Quantum-Powered Go Feature Layer Across Quantinuum’s Helios and IBM’s Nighthawk r2 appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/moth-benchmarks-quantum-powered-go-feature-layer-across-quantinuums-helios-and-ibms-nighthawk-r2/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>machine_learning</category>
-            
-        </item>
-        
-        <item>
-            <title>Alice &amp; Bob’s “Shor Cuts” Paper Trims Logical Qubits, Toffoli Gates, and Shots for Factoring RSA-2048</title>
-            <link>https://quantumcrier.com/posts/90538318.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/90538318.html</guid>
-            <pubDate>Sat, 19 Dec 2026 14:46:51 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows that the new “Shor Cuts” techniques can shrink the resource envelope for breaking RSA‑2048 from thousands of logical qubits and billions of Toffoli gates to roughly 1,200 logical qubits with a 20 % gate reduction, moving the cryptanalytic target much closer to the capabilities projected for early fault‑tolerant processors. By tightening both the classical pre‑/post‑processing and the quantum phase‑estimation steps, the work complements recent advances in surface‑code error correction and modular arithmetic optimizations that have been chipping away at Shor’s overhead. While still far from a practical attack on today’s RSA keys, the results tighten the timeline for when quantum‑grade cryptography will become essential and give hardware planners a clearer benchmark for required qubit counts and gate fidelities.</p>
-                <p>Researchers from Alice &amp; Bob and CISPA have released the &#34;Shor Cuts&#34; paper, significantly reducing the logical qubits, Toffoli gates, and shots required to factor RSA-2048 using Shor&#39;s algorithm. By optimizing classical pre-processing, quantum phase accumulation, and post-processing, the method cuts expected total Toffoli gates by up to 20% or compresses the footprint down to 1,200 logical qubits. These hardware-agnostic improvements narrow the gap between theoretical cryptanalysis and future fault-tolerant quantum hardware roadmaps. The post Alice &amp; Bob’s “Shor Cuts” Paper Trims Logical Qubits, Toffoli Gates, and Shots for Factoring RSA-2048 appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/alice-bobs-shor-cuts-paper-trims-logical-qubits-toffoli-gates-and-shots-for-factoring-rsa-2048/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>algorithms</category>
-            
-            <category>error_correction</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>PhiWorks Raises $2 Million Pre-Seed Round to Commercialize Rottnest Quantum Kernel</title>
-            <link>https://quantumcrier.com/posts/9c088b35.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/9c088b35.html</guid>
-            <pubDate>Sat, 19 Dec 2026 01:36:43 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article highlights PhiWorks’ $2 million pre‑seed round aimed at commercializing the Rottnest Quantum Kernel, a software stack that tackles compilation, orchestration, scheduling and runtime for quantum processors that could eventually host thousands or even millions of physical qubits. By focusing on the full software stack rather than just low‑level gate control, PhiWorks joins recent industry moves such as IBM’s Qiskit Runtime and Google’s Cirq extensions to address the looming “software bottleneck” as hardware scales toward fault‑tolerant machines. The funding signals growing investor confidence that robust middleware will be a decisive factor in turning large‑scale quantum chips into practical, application‑ready systems, though its real impact will depend on successful integration with emerging hardware platforms.</p>
-                <p>PhiWorks, a spin-out from the Centre for Quantum Software and Information at the University of Technology Sydney (UTS), has closed a $2 million USD pre-seed funding round led by Ground State Ventures (formerly QDNL Participations). The company is developing the Rottnest Quantum Kernel, a software stack designed to handle compilation, orchestration, scheduling, and runtime operations for quantum processors scaling to thousands or millions of physical qubits. The post PhiWorks Raises $2 Million Pre-Seed Round to Commercialize Rottnest Quantum Kernel appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/phiworks-raises-2-million-pre-seed-round-to-commercialize-rottnest-quantum-kernel/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>industry</category>
-            
-        </item>
-        
-        <item>
-            <title>Elevate Quantum and Quantum Machines Establish Open Testbed Pairing 27-Qubit IBM Quantum Falcon Chip with Third-Party Control</title>
-            <link>https://quantumcrier.com/posts/5e5e46cc.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/5e5e46cc.html</guid>
-            <pubDate>Sat, 19 Dec 2026 00:21:22 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article highlights the creation of an open testbed that pairs IBM’s 27‑qubit Falcon superconducting chip with Quantum Machines’ third‑party control electronics, giving researchers direct hardware access beyond cloud queues. It builds on IBM’s recent program to make legacy processors available and reflects a broader industry push toward modular, interoperable quantum stacks. By enabling custom pulse‑level experiments and cross‑vendor benchmarking on a real device, the collaboration could speed up error‑mitigation research and control‑software development, even though the Falcon chip is older than IBM’s latest Eagle or Osprey processors. Readers should care because it lowers barriers for academia and startups to conduct hands‑on hardware work, accelerating ecosystem growth.</p>
-                <p>Elevate Quantum and Quantum Machines are establishing an open quantum hardware testbed in Albuquerque, New Mexico, utilizing a 27-qubit IBM Quantum Falcon processor integrated with Quantum Machines control electronics. They will be taking advantage of a new IBM program to make the legacy IBM Quantum Falcon chip available to select organizations to support research, education, and ecosystem growth. The post Elevate Quantum and Quantum Machines Establish Open Testbed Pairing 27-Qubit IBM Quantum Falcon Chip with Third-Party Control appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/elevate-quantum-and-quantum-machines-establish-open-testbed-pairing-27-qubit-ibm-quantum-falcon-chip-with-third-party-control/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Atom Computing Opens Toronto Research and Development Office for Quantum Photonics</title>
-            <link>https://quantumcrier.com/posts/e86e85d5.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/e86e85d5.html</guid>
-            <pubDate>Fri, 18 Dec 2026 22:35:01 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it signals a strategic push to marry neutral‑atom qubits with advanced photonic control—a combination that could dramatically improve gate speed and interconnect density in future quantum processors. By establishing an R&amp;D hub in Toronto, Atom Computing taps into Canada’s strong optics research ecosystem and recent government incentives for quantum technologies, echoing similar moves by Pasqal and QuEra to localize photonics expertise. If the team can translate these optical advances into scalable hardware, it would accelerate the path toward fault‑tolerant neutral‑atom machines, though integration challenges remain before commercial impact is realized.</p>
-                <p>Atom Computing, a Boulder, Colorado-based developer of neutral-atom quantum computers, is opening a new research and development office in Toronto, Ontario. The facility expands the company&#39;s international operations and is designated to advance photonics and optical technologies required for future hardware generations. The post Atom Computing Opens Toronto Research and Development Office for Quantum Photonics appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/atom-computing-opens-toronto-research-and-development-office-for-quantum-photonics/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>research</category>
-            
-            <category>policy</category>
-            
-        </item>
-        
-        <item>
-            <title>Silicon Quantum Computing and Maybell Quantum Partner on Modular Cryogenic Infrastructure for 2027 Sydney Deployment</title>
-            <link>https://quantumcrier.com/posts/eb369eb2.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/eb369eb2.html</guid>
-            <pubDate>Fri, 18 Dec 2026 21:33:13 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it marks one of the first announced deployments of a purpose‑built, modular cryogenic platform for silicon spin qubits outside North America, signaling that the hardware ecosystem needed for large‑scale fault‑tolerant processors is beginning to mature globally. By teaming with Maybell Quantum’s ColdCloud system, Silicon Quantum Computing can accelerate its 2033 universal‑computer target while also providing a testbed that other silicon‑based teams can emulate, echoing similar moves by Intel and IBM to lock in scalable cooling infrastructure early. The partnership underscores the practical challenge of integrating thousands of qubits at millikelvin temperatures, so readers should watch how quickly the Sydney installation can deliver reliable uptime and whether it spurs broader adoption of modular cryogenics across the industry.</p>
-                <p>Silicon Quantum Computing (SQC) has entered into a multi-year agreement with Maybell Quantum to deploy the ColdCloud cryogenic cooling platform at SQC&#39;s facility in Sydney, Australia, in 2027. The infrastructure deployment supports SQC&#39;s stated roadmap objective of delivering a universal, fault-tolerant quantum computer by 2033. The post Silicon Quantum Computing and Maybell Quantum Partner on Modular Cryogenic Infrastructure for 2027 Sydney Deployment appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/silicon-quantum-computing-and-maybell-quantum-partner-on-modular-cryogenic-infrastructure-for-2027-sydney-deployment/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>general</category>
-            
-        </item>
-        
-        <item>
-            <title>EigenOrbit Reruns Quantum Resource Estimates for RSA-2048 and Lattice Attacks</title>
-            <link>https://quantumcrier.com/posts/6e46291b.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/6e46291b.html</guid>
-            <pubDate>Fri, 18 Dec 2026 19:00:09 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it validates and refines the most widely cited quantum resource estimates for breaking RSA‑2048, confirming Craig Gidney’s 2025 numbers while showing how realistic variations in hardware error rates can shift physical qubit counts by orders of magnitude. By extending the analysis to Anthropic’s lattice‑based algorithm, EigenOrbit highlights that post‑quantum cryptography threats are not limited to factoring and that emerging algorithms may demand very different resource profiles. The updated threat register gives policymakers and industry engineers a clearer benchmark for when current superconducting or trapped‑ion platforms could become dangerous, but it also underscores that the estimates remain highly sensitive to error‑correction overheads and gate fidelities still under development.</p>
-                <p>Insider Brief EigenOrbit has rerun published quantum resource estimates for factoring RSA-2048 and evaluated the cost formula for an Anthropic lattice algorithm, adding the results to its quantum threat register. Its analysis reproduced Craig Gidney’s 2025 RSA-2048 estimate and modelled how different hardware error rates could affect the physical qubit requirements. The company’s register tracks […]</p>
-                <p><a href="https://thequantuminsider.com/2026/12/18/eigenorbit-quantum-resource-estimates-rsa-2048-lattice-attacks/">Read original at The Quantum Insider</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>algorithms</category>
-            
-        </item>
-        
-        <item>
-            <title>Highly correlated charge jumps in gamma-irradiated semiconductor quantum devices</title>
-            <link>https://quantumcrier.com/posts/5a7658be.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/5a7658be.html</guid>
-            <pubDate>Fri, 18 Dec 2026 18:54:08 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows for the first time that high‑energy gamma rays can trigger clusters of charge‑trap events in silicon‑germanium quantum‑dot devices, producing correlated voltage jumps across sensors spaced by hundreds of nanometres. By coupling Geant4‑based radiation transport with an electrostatic model, the authors pinpoint trap locations several microns away and demonstrate that the effect saturates after roughly ten hours—a crucial insight for designing spin‑qubit processors that must operate reliably in realistic radiation environments such as space or near cryogenic electronics. The work bridges a gap between superconducting‑qubit radiation studies and semiconductor spin qubits, suggesting that mitigation strategies (e.g., trap engineering or shielding) will be needed before large‑scale silicon quantum computers can be deployed.</p>
-                <p>Background ionizing radiation is a concern for solid state quantum computing technology due to observations of errors correlated over many superconducting qubits fabricated on the same substrate. The effect of ionizing radiation has not been studied for spin qubits based on semiconductor quantum dots. We perform experiments that show a systematic shift of the loading voltages of a pair of Si/SiGe quantum dot charge sensors when exposed to a source of gamma radiation approximately 1000 times higher than background. The shift is interpreted as originating from the filling of traps near the sensors as bursts of carriers are generated by Compton scattering of gamma rays. Many discrete jumps occur during the shifts, and we find that these jumps are highly correlated between the two sensors, which are separated by 420 nm. After shifting saturates on a timescale of 10 hours, these jumps largely cease. We develop a numerical approach that combines Monte Carlo simulations for charge transport (Geant4/G4CMP) with an electrostatic model of the distribution of correlated jump amplitudes. Our results indicate that the traps inducing the jumps are likely several microns away from the sensors and that multiple traps are filled for each jump. This work lays the groundwork for future research aimed at understanding charge-induced radiation effects in spin qubits.</p>
-                <p><a href="https://arxiv.org/abs/2612.31347v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>simulation</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Flexible quantum error correction in silicon</title>
-            <link>https://quantumcrier.com/posts/d9c44cdb.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/d9c44cdb.html</guid>
-            <pubDate>Fri, 18 Dec 2026 18:53:17 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article proves that a silicon‑based spin‑qubit processor can run multiple rounds of full error‑correcting codes—including surface, color and concatenated schemes—by using its native exchange‑only swap gate to reconfigure connectivity on the fly, achieving logical error rates below one in a million syndrome cycles. By demonstrating leakage detection turned into erasure errors and showing that even quasi‑one‑dimensional silicon arrays can host flexible QEC, it bridges the gap between the scalability promised by CMOS manufacturing and the demanding interaction patterns traditionally thought to require two‑dimensional layouts. The work also flags rare, spatially localized time‑correlated faults that current error models miss, underscoring the next challenge of extending these techniques to larger code distances for fault‑tolerant silicon quantum computers.</p>
-                <p>Quantum computers are expected to solve problems intractable for conventional machines, but their information is fragile. Quantum error-correcting codes address this fragility by encoding information redundantly across many physical qubits and repeatedly checking for errors with multi-qubit measurements that leave the encoded information intact. This requires both many qubits and the ability to realize the specific interactions each code demands. Cryogenically controlled silicon spin qubits can be manufactured and integrated at scale, but their dense wiring requirements steer system designs toward quasi-one-dimensional arrays, raising concerns about whether the requisite interactions are achievable. Here we demonstrate multi-round quantum error correction with three distinct codes (surface, color, and concatenated) on an exchange-only silicon processor whose native swap operation dynamically reconfigures connectivity. We additionally show that leakage can be effectively mitigated and, once detected, converted into more easily corrected erasure errors. We use repetition codes to suppress logical errors to fewer than one per million rounds of syndrome extraction, consistent with an error model parameterized with local characterization data. Finally, complementary stability experiments reveal rare, spatially localized but time-correlated errors that the model does not capture. These results demonstrate that manufacturable silicon arrays can support flexible, repeated error correction, and represent continued progress toward understanding their system-level performance.</p>
-                <p><a href="https://arxiv.org/abs/2612.31343v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>error_correction</category>
-            
-            <category>sensing</category>
-            
-        </item>
-        
-        <item>
-            <title>Computational complexity of sample-based quantum diagonalization</title>
-            <link>https://quantumcrier.com/posts/df9902e3.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/df9902e3.html</guid>
-            <pubDate>Fri, 18 Dec 2026 18:48:15 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows that sample‑based quantum diagonalization can solve ground‑state energy problems whose difficulty matches integer factoring, placing the method squarely in the class FNP∩FBQP and giving it a provable quantum advantage over classical diagonalization. By tying SKQD’s convergence guarantees to sparsity in a known product basis, the work bridges recent advances in variational eigensolvers and phase‑estimation techniques with rigorous complexity theory. The construction of locally interacting Hamiltonians where SKQD outperforms any classical solver provides one of the first concrete, classically verifiable examples of quantum advantage for chemistry‑style problems. Nonetheless, the need for an approximately sparse ground state may restrict the immediate practical impact to specially engineered instances.</p>
-                <p>Sample-based quantum diagonalization (SQD) methods estimate ground-state energies by classically diagonalizing a Hamiltonian in a subspace spanned by configurations sampled from a quantum computer. One such algorithm, sample-based Krylov quantum diagonalization (SKQD), admits a convergence guarantee under conditions similar to those for quantum phase estimation, with the additional requirement that the ground state be approximately sparse in a known product basis. This sparsity condition raises the question of whether such methods can outperform classical algorithms for approximating ground states. Here we construct a family of local Hamiltonians for which estimating the ground-state energy to a specified inverse-polynomial accuracy is at least as hard as integer factoring, and show that SKQD achieves that accuracy in polynomial time. More generally, we show that finding a polynomially sized set of configurations on which classical diagonalization certifies low energy is solvable by SKQD and complete for $\mathsf{FNP} \cap \mathsf{FBQP}$, the class of search problems solvable on a quantum computer and verifiable on a classical one. Thus SKQD achieves the full computational power of sample-based methods and can realize any instance of classically verifiable quantum advantage. These hard instances illustrate problem features that can lead to SKQD outperforming classical solvers. We characterize corresponding parameter regimes in which our improved convergence bounds guarantee inverse-polynomial accuracy for SKQD but only constant accuracy for a classical analogue of SKQD, the truncated power method.</p>
-                <p><a href="https://arxiv.org/abs/2612.31330v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>algorithms</category>
-            
-        </item>
-        
-        <item>
-            <title>Multimodal Characterization of Interfacial Niobium Silicide in Niobium Superconducting Quantum Devices</title>
-            <link>https://quantumcrier.com/posts/4ae5b955.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/4ae5b955.html</guid>
-            <pubDate>Fri, 18 Dec 2026 18:24:15 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This study shows that the niobium‑silicide layers that inevitably form at Nb/Si interfaces during standard thermal processing do not dominate microwave loss in superconducting resonators, easing a long‑standing concern for engineers scaling Nb‑based qubits. By combining high‑resolution microscopy with loss measurements, the authors demonstrate that even aggressive anneals only modestly increase two‑level system dissipation, complementing recent findings on surface oxides and substrate cleaning as the primary decoherence culprits. The result gives foundries confidence to use conventional silicon‑compatible thermal steps without sacrificing coherence, though further work will be needed to confirm that the same resilience holds for more complex multi‑qubit circuits.</p>
-                <p>As superconducting quantum devices approach coherence limits, elucidation of the microscopic origins of decoherence has become increasingly critical. Among the many superconducting materials and substrates under consideration for quantum computing applications, niobium (Nb) thin films on silicon (Si) substrates have gained significant traction due to the relatively high superconducting transition temperature of Nb and the vast knowledge of Si processing that can be leveraged from the microelectronics industry. However, the Nb/Si buried interfaces are susceptible to interdiffusion, leading to the formation of niobium silicides whose impact on superconducting quantum device performance remains underexplored. Here, we utilize multimodal materials characterization to investigate the evolution of the Nb/Si interface under controlled thermal treatments. Most prominently, scanning transmission electron microscopy and X-ray diffraction reveal a bilayer silicide region that thickens with annealing and ultimately develops NbSi2 crystallites. Despite these substantial interfacial transformations, coplanar waveguide resonators exhibit negligible changes in power-independent microwave loss and only modest increases in two-level system loss at the most extreme annealing conditions. Overall, these results demonstrate that interfacial silicide formation does not constitute a dominant source of microwave loss in Nb superconducting devices, thus informing the development of fabrication strategies that incorporate elevated-temperature processing without compromising quantum coherence.</p>
-                <p><a href="https://arxiv.org/abs/2612.31282v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>simulation</category>
-            
-        </item>
-        
-        <item>
-            <title>Virtually transparent: a quantum computing framework for tunnelling of the third kind</title>
-            <link>https://quantumcrier.com/posts/ebbd16ed.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/ebbd16ed.html</guid>
-            <pubDate>Fri, 18 Dec 2026 17:55:19 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article matters because it demonstrates that a quantum‑computing platform can tackle a genuinely relativistic field‑theoretic phenomenon—tunnelling of the third kind—that has no analogue in ordinary single‑particle quantum mechanics, showing the technology’s reach beyond simple lattice models. By combining tensor‑network methods with a novel factorised Padé approximant, the authors achieve non‑perturbative precision for a scalar Yukawa theory, echoing recent breakthroughs in quantum simulations of gauge fields and hinting at new analytic tools for high‑energy physics. The work suggests that future quantum processors could become practical laboratories for probing rare, higher‑order effects with unprecedented accuracy, though scaling to larger, more realistic theories will still require substantial hardware advances.</p>
-                <p>Tunnelling of the third kind, that is barrier penetration by conversion to a virtual freely-propagating species, is a relativistic field-theoretic effect with no equivalent in single-particle quantum mechanics. We present a quantum-computing framework for simulating this phenomenon non-perturbatively for a scalar Yukawa theory, which we implement using tensor-networks. As it is a process that is controlled by one interaction vertex on each side of the wall, it suggests a new kind of factorised Padé approximant, with one factor per side. The measured non-perturbative transmission is captured by this factorised Pade approximant with striking accuracy. As it is a higher-order effect, it establishes the possibility of precision physics on such platforms.</p>
-                <p><a href="https://arxiv.org/abs/2612.31227v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>sensing</category>
-            
-        </item>
-        
-        <item>
-            <title>Algebraic approach to decoherence: why boundary terms are harmless</title>
-            <link>https://quantumcrier.com/posts/e1a7bd20.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/e1a7bd20.html</guid>
-            <pubDate>Fri, 18 Dec 2026 17:21:54 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article shows that the conventional partial‑trace picture can misrepresent decoherence whenever the system is not a clean tensor factor, and introduces an algebraic framework that splits purity into classical and quantum pieces based on the observable algebra’s centre. By eliminating boundary‑term ambiguities it gives hardware designers a more reliable way to model noise in coupled qubits or resonators, especially for velocity‑dependent interactions or gauge‑constrained setups. The method aligns with recent operator‑algebra approaches to error mitigation, pointing toward cleaner characterisation of decoherence without having to arbitrarily redefine the system–environment split.</p>
-                <p>Decoherence is usually described by tracing out an environment, which presupposes that the system is a tensor factor of the global Hilbert space. This assumption fails, or becomes ambiguous, in many situations, from identical particles to gauge theories. It already does for two harmonic oscillators: a boundary term in the action leaves the dynamics unchanged but redefines the canonical momenta, and thereby changes the purity obtained by partial trace. We formulate decoherence instead in terms of the algebra generated by the accessible observables. The reduced state is then a classical distribution over sectors labelled by the centre of this algebra, each carrying a quantum state, so that purity and entropy split into classical and quantum contributions. We apply this framework to coupled qubits and oscillators. Defining the system through its position and velocity yields results free of boundary-term ambiguities. For interactions non-linear in the velocity, a variable that one would naively assign to the environment now enters the algebra as a classical variable, and decoherence indicators reflect its statistical spread.</p>
-                <p><a href="https://arxiv.org/abs/2612.31186v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-        </item>
-        
-        <item>
-            <title>AFOSR and LPS Open FY2027 INQS Solicitation Targeting Up to Eight Novel Qubit Awards for Fault-Tolerant Systems</title>
-            <link>https://quantumcrier.com/posts/9507ab92.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/9507ab92.html</guid>
-            <pubDate>Fri, 18 Dec 2026 17:13:10 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This solicitation is a rare boost for high‑risk, high‑reward qubit research, explicitly targeting non‑incremental architectures that could leapfrog the error‑correction bottleneck still hampering most quantum hardware roadmaps. By pairing modest theory grants with substantially larger experimental awards, AFOSR and LPS are creating a pipeline from novel modeling to proof‑of‑concept devices, echoing recent pushes toward topological and bosonic qubits that promise true fault tolerance. The program’s eight‑award cap and sizable funding levels signal strong government commitment to diversifying the qubit ecosystem beyond incremental improvements in superconducting or trapped‑ion platforms. Researchers who can demonstrate a clear path to scalable error correction should view the January 26 white‑paper deadline as an urgent opportunity.</p>
-                <p>The AFOSR and LPS opened the FY2027 INQS solicitation to fund up to eight awards for non-incremental qubit architectures supporting fault-tolerant quantum computing. The program features two tiers: Level 1 provides up to $300,000 over two years for theoretical modeling, while Level 2 offers up to $1.5 million over three years for experimental demonstrations. White papers are due by January 26, 2027, followed by full proposals due April 2, 2027. The post AFOSR and LPS Open FY2027 INQS Solicitation Targeting Up to Eight Novel Qubit Awards for Fault-Tolerant Systems appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/afosr-and-lps-open-fy2027-inqs-solicitation-targeting-up-to-eight-novel-qubit-awards-for-fault-tolerant-systems/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Quantum repeater false heralds: high-loss channel impacts</title>
-            <link>https://quantumcrier.com/posts/50987564.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/50987564.html</guid>
-            <pubDate>Fri, 18 Dec 2026 16:38:48 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article spotlights a hidden bottleneck in quantum‑repeaters: even rare false heralds can cripple performance when channel loss exceeds 30 dB, turning an otherwise promising architecture into a near‑dead end. By quantifying how a modest $10^{-3}$ false‑herald probability slashes the entanglement rate by five orders of magnitude, the work underscores why near‑deterministic photon sources and ultra‑reliable detection are now as critical as long‑lived memories. The analysis dovetails with recent pushes toward multiplexed repeaters and low‑loss fiber links, warning designers that scaling up pump rates or channel count without tightening herald fidelity will simply amplify the problem rather than solve it.</p>
-                <p>Heralding the arrival of photonic qubits at remote quantum memories is a crucial operation in many quantum repeater architectures. Here we investigate the largely overlooked impact of false arrival heralds in highly lossy channels. Falsely confirmed links with missing photons can propagate through successive nesting levels, leading to failed swaps and repeated link preparation. Together with the additional memory modes occupied by false heralds, this imposes more stringent requirements on quantum memories. For a four-link repeater with 32 dB loss per arm and a pair generation probability of 0.02 per trial, we find that a false herald probability of $10^{-3}$ reduces the detected rate by nearly five orders of magnitude, even with unlimited memory capacity and no retrieval decay. At fixed pair rate and false herald probability per trial, lower pair probabilities require higher pump repetition rates or more multiplexed channels, increasing false heralds and memory demand. Our findings highlight the advantages of near-deterministic entanglement sources and the importance of reliable arrival heralding in highly lossy channels.</p>
-                <p><a href="https://arxiv.org/abs/2612.31116v1">Read original at arXiv Quantum Physics</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>hardware</category>
-            
-        </item>
-        
-        <item>
-            <title>Zapata Quantum Launches Dynamic Q-Day Clock Modeling 2030 ECC and 2031 RSA-2048 Threat Horizons</title>
-            <link>https://quantumcrier.com/posts/b544f26b.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/b544f26b.html</guid>
-            <pubDate>Fri, 18 Dec 2026 16:28:39 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article is noteworthy because Zapata’s new Q‑Day Clock translates the often‑vague “post‑quantum” timeline into concrete dates that enterprises can actually act on, flagging a 2030 horizon for breaking secp256k1 and 2031 for RSA‑2048. By feeding live hardware roadmaps and cryptanalysis advances into its Quantum Pilot platform, Zapata provides the most up‑to‑date risk assessment yet, echoing recent industry pushes such as NIST’s migration guidance and the growing market for quantum‑resistant solutions. The tool’s broader horizon scans—covering drug discovery and finance—highlight how the same hardware progress that threatens encryption will also unlock commercial quantum advantage, underscoring why organizations must parallelly invest in both security upgrades and quantum‑ready R&amp;D. Readers should note, however, that these dates remain probabilistic forecasts; unexpected breakthroughs or setbacks could shift the timeline, so the clock is best used as a strategic planning aid rather than a definitive deadline.</p>
-                <p>Zapata Quantum has launched a dynamic Q-Day Clock dashboard estimating that elliptic-curve cryptography (secp256k1) and RSA-2048 could be broken by 2030 and 2031, respectively. Powered by the Quantum Pilot platform, the tool continuously updates threat timelines based on real-time hardware roadmaps and cryptanalysis research. Designed to help enterprises plan post-quantum migrations, the platform also evaluates timelines for commercial quantum advantages in fields like drug discovery and finance. The post Zapata Quantum Launches Dynamic Q-Day Clock Modeling 2030 ECC and 2031 RSA-2048 Threat Horizons appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/zapata-quantum-launches-dynamic-q-day-clock-modeling-2030-ecc-and-2031-rsa-2048-threat-horizons/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>cryptography</category>
-            
-            <category>simulation</category>
-            
-            <category>industry</category>
-            
-            <category>research</category>
-            
-        </item>
-        
-        <item>
-            <title>Google Quantum AI and KTH Estimate Parallelized Quantum Fleet Could Cut secp256k1 On-Spend Attack Time to 21 Seconds</title>
-            <link>https://quantumcrier.com/posts/498bbd6a.html</link>
-            <guid isPermaLink="true">https://quantumcrier.com/posts/498bbd6a.html</guid>
-            <pubDate>Fri, 18 Dec 2026 16:21:06 +0000</pubDate>
-            <description><![CDATA[
-                <p><strong>Curator's Take:</strong> This article demonstrates that a coordinated fleet of error‑corrected quantum processors could run Shor’s algorithm in parallel and recover a secp256k1 private key in roughly 21 seconds, turning what was once a theoretical threat into an imminent practical risk for Bitcoin and other proof‑of‑work blockchains. The result builds on recent advances from Google’s Quantum AI lab in scaling superconducting qubits and KTH’s work on distributed quantum execution, showing that the required hardware depth may be achievable sooner than many security forecasts assumed. Consequently, the analysis adds urgency to the industry’s migration toward post‑quantum signature schemes, while reminding readers that the timeline still hinges on achieving sufficiently low error rates across a large, synchronized quantum network.</p>
-                <p>Researchers from Google Quantum AI and KTH estimate that parallelizing Shor&#39;s algorithm across a fleet of quantum computers could reduce the attack time on secp256k1 private keys to just 21 seconds. This dramatic speedup significantly increases the success probability of on-spend attacks across major proof-of-work blockchains, highlighting an urgent need for migration to post-quantum signatures. The post Google Quantum AI and KTH Estimate Parallelized Quantum Fleet Could Cut secp256k1 On-Spend Attack Time to 21 Seconds appeared first on Quantum Computing Report .</p>
-                <p><a href="https://quantumcomputingreport.com/google-quantum-ai-and-kth-estimate-parallelized-quantum-fleet-could-cut-secp256k1-on-spend-attack-time-to-21-seconds/">Read original at Quantum Computing Report</a></p>
-            ]]></description>
-            <author>Mark Eatherly</author>
-            
-            <category>algorithms</category>
-            
-            <category>cryptography</category>
-            
-            <category>research</category>
             
         </item>
         
