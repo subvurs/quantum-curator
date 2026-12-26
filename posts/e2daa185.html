@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows | Quantum Crier</title>
+    <meta name="description" content="The OpenID Foundation (OIDF) and its Connect Working Group began active work on post-quantum (PQ) migration in 2026, following the publication of ML-DSA for JOS">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 26, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/algorithms.html" class="topic-tag topic-algorithms">algorithms</a>
+            
+            <a href="/topics/cryptography.html" class="topic-tag topic-cryptography">cryptography</a>
+            
+            <a href="/topics/research.html" class="topic-tag topic-research">research</a>
+            
+        </div>
+        <h1>Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv CS (cs.CR, cs.ET)</strong></span>
+            <span class="date">December 23, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article delivers the first concrete performance numbers for post‑quantum OpenID Connect, quantifying how ML‑DSA signatures and hybrid TLS 1.3 affect real‑world login flows. It shows that while hybrid key agreement adds only a few microseconds of CPU time, the larger PQ token sizes dominate overhead, potentially adding extra round trips on mobile links and exceeding browser cookie limits. By grounding recent RFC 9964 and RFC 10024 specifications in measured data, it gives standards bodies and developers a realistic picture of the trade‑offs involved in migrating to post‑quantum authentication. The results suggest that careful choice of ML‑DSA parameters—and possibly larger TCP windows or cookie extensions—will be essential before PQ OpenID Connect can be deployed at scale.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>The OpenID Foundation (OIDF) and its Connect Working Group began active work on post-quantum (PQ) migration in 2026, following the publication of ML-DSA for JOSE (RFC 9964) and hybrid ML-KEM key agreement for TLS 1.3 (RFC 10024). Most of the debate concerns interoperability and crypto agility; quantitative data on the cost of migration remains scarce. We measure that cost at three layers: JWS token signatures, TLS 1.3 handshakes, and a complete OpenID Connect Authorization Code flow with private_key_jwt client authentication. We compare seven configurations, from classical (RS256/ES256, ECDSA certificates, X25519) to full PQ (ML-DSA-65 tokens and certificates, X25519MLKEM768), on five machines with an identical pinned toolchain. Hybrid key agreement adds about 2.3 KB and 43-267 microseconds of CPU (17-31%) per handshake. ML-DSA-44 ID Tokens are 5.9 times larger than ES256 tokens; signing is 15-23 times slower, but verification only 1.25-1.74 times slower. Full PQ at ML-DSA-44 adds 1.5-9.3 ms to an end-to-end login over ES256 (+40-91%) and 0.4-5.0 ms over RS256. The dominant risk is size rather than computation. ML-DSA-65 and ML-DSA-87 certificate chains exceed the typical TCP initial congestion window and add one round trip per connection (about +150 ms per login on a 60 ms mobile link in our model); ML-DSA-44 chains fit only without SCTs. ML-DSA-65 ID Tokens also exceed the 4,096-byte cookie size that browsers must support. We also show that platform-specific builds of the bundled OpenSSL can distort PQ benchmarks by up to an order of magnitude. We relate these findings to open questions in the OIDF discussion: algorithm negotiation (OSKAN), JWK Set robustness, hybrid versus composite signatures, and cache-bounded algorithm withdrawal. We release our benchmark harness.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.40065v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv CS (cs.CR, cs.ET) &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Post-Quantum%20OpenID%20Connect%3A%20Measuring%20the%20Performance%20Overhead%20of%20ML-DSA%20Token%20Signatures%20and%20Hybrid%20TLS%20in%20Authorization%20Code%20Flows&url=https://quantumcrier.com/posts/e2daa185.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/e2daa185.html&title=Post-Quantum%20OpenID%20Connect%3A%20Measuring%20the%20Performance%20Overhead%20of%20ML-DSA%20Token%20Signatures%20and%20Hybrid%20TLS%20in%20Authorization%20Code%20Flows" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

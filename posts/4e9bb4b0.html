@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Analysis of Additional Signatures for Post-Quantum Cryptography | Quantum Crier</title>
+    <meta name="description" content="The diversification of post-quantum digital signatures makes implementation-level performance evidence important for cryptographic migration. This paper analyse">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Performance Analysis of Additional Signatures for Post-Quantum Cryptography">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+<meta property="og:image" content="https://eprint.iacr.org/img/iacrlogo.png">
+<meta name="twitter:image" content="https://eprint.iacr.org/img/iacrlogo.png">
+<meta name="twitter:card" content="summary_large_image">
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 26, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/cryptography.html" class="topic-tag topic-cryptography">cryptography</a>
+            
+            <a href="/topics/research.html" class="topic-tag topic-research">research</a>
+            
+        </div>
+        <h1>Performance Analysis of Additional Signatures for Post-Quantum Cryptography</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>IACR ePrint</strong></span>
+            <span class="date">December 23, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+    <div class="post-hero-image">
+        <img src="https://eprint.iacr.org/img/iacrlogo.png" alt="Performance Analysis of Additional Signatures for Post-Quantum Cryptography" loading="eager"
+             onerror="this.parentElement.style.display='none'">
+    </div>
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article supplies the first large‑scale, implementation‑level performance portrait of virtually every signature candidate that survived to NIST’s Round 3, filling a critical data gap as standards bodies and vendors move from theory to deployment. By benchmarking 293 configurations on a common AWS Windows platform, it shows that legacy finalists such as ML‑DSA‑44 and Falcon‑512 still lead in key‑generation, signing and verification speed, while the newer schemes (e.g., MAYO‑2) are now quantified for the first time—information that will directly shape library choices for TLS, code‑signing and IoT firmware updates. Readers should note, however, that results reflect a single cloud instance and may shift on different CPUs or operating systems, so further cross‑platform testing will be needed before final migration decisions.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>The diversification of post-quantum digital signatures makes implementation-level performance evidence important for cryptographic migration. This paper analyses a benchmark of liboqs 0.18.0-dev conducted on an Amazon Web Services (AWS) EC2 \texttt{t3.medium} instance running 64-bit Windows. The benchmark covers 293 complete parameter-set and interface configurations across 12 signature families. These encompass ML-DSA, Falcon, SLH-DSA, CROSS and eight of the nine additional signature candidates that advanced to round three of the NIST process in May 2026. Detailed case studies cover all 109 measured configurations of the eight remaining Round 3 candidates, including 12 SDitH3 variants. ML-DSA-44 achieves the lowest reported mean key-generation latency (172.386~$\mu$s); ML-DSA-44-extmu has the lowest signing mean (465.777~$\mu$s), while Falcon-512 achieves the lowest mean verification latency (90.906~$\mu$s). Among the eight additional candidates, MAYO-2 has the lowest observed signing</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://eprint.iacr.org/2026/3596" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at IACR ePrint &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Performance%20Analysis%20of%20Additional%20Signatures%20for%20Post-Quantum%20Cryptography&url=https://quantumcrier.com/posts/4e9bb4b0.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/4e9bb4b0.html&title=Performance%20Analysis%20of%20Additional%20Signatures%20for%20Post-Quantum%20Cryptography" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
