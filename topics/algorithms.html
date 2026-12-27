@@ -32,7 +32,7 @@
             <div class="header-content">
                 <a href="/" class="site-logo">
                     <span class="logo-text">Quantum Crier</span>
-                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 26, 2026</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 27, 2026</span>
                 </a>
                 <nav class="main-nav">
                     <a href="/">Home</a>
@@ -63,20 +63,25 @@
 
     
     
-    <article class="featured-card featured-card--wide no-image" style="margin-bottom: var(--space-xl);">
+    <article class="featured-card featured-card--wide" style="margin-bottom: var(--space-xl);">
+        
+        <div class="featured-image">
+            <img src="https://eprint.iacr.org/img/iacrlogo.png" alt="" loading="eager"
+                 onerror="this.closest('.featured-card').classList.add('no-image');this.parentElement.style.display='none'">
+        </div>
         
         <div class="featured-content">
             <h3 class="post-title">
-                <a href="/posts/f9a6f75e.html">Trading qubit count for runtime in fermionic quantum computation and simulation</a>
+                <a href="/posts/09672ec0.html">PQ-SAE: A Hybrid Post-Quantum Handshake for WPA3-SAE</a>
             </h3>
-            <p class="post-summary">Quantum computation and many-body simulation are limited by the number of qubits available in current quantum devices, making it highly desirable to reduce the number of qubits that quantum algorithms require. In this work, we consider circuits of matchgates (equivalent to non-interacting fermionic ...</p>
+            <p class="post-summary">WPA3 uses Simultaneous Authentication of Equals (SAE), a Dragonfly-based password-authenticated key exchange whose elliptic-curve operations are vulnerable to Shor’s algorithm on a sufficiently capable quantum computer. This paper presents PQ-SAE, an experimental hybrid extension that adds Module-La...</p>
             <div class="post-commentary">
-                <blockquote>This article shows how a modest amount of non‑Gaussian “magic” can be leveraged to shrink the qubit footprint of fermionic simulations, letting near‑term devices tackle larger problems by paying extra classical runtime instead of adding hardware. By systematically pruning qubits that never feel the non‑Gaussian gates and quantifying the sampling overhead in terms of robustness of non‑Gaussianity, the authors extend matchgate‑based algorithms to impurity‑driven dynamics with rigorously bounded errors. The result is a concrete trade‑off strategy—akin to magic‑state budgeting—that could immediately broaden the scale of chemistry and materials simulations accessible on today’s noisy quantum processors.</blockquote>
+                <blockquote>This article matters because it demonstrates the first practical hybrid upgrade of WPA 3’s SAE handshake by embedding a lattice‑based KEM alongside the traditional elliptic‑curve exchange, directly addressing the looming quantum threat to Wi‑Fi authentication. By integrating ML‑KEM‑512/768/1024 into hostapd and wpa_supplicant and measuring frame size, latency, and key‑agreement performance, the work shows how post‑quantum security can be layered onto existing infrastructure without discarding legacy compatibility. The results highlight both the feasibility of a near‑term rollout via firmware updates and the engineering trade‑offs—larger authentication frames and modest latency increases—that must be managed as the ecosystem moves toward quantum‑resistant networking standards.</blockquote>
             </div>
             <div class="post-meta">
-                <span class="post-source">arXiv Quantum Physics</span>
-                <span class="post-date">December 24, 2026</span>
-                <a href="https://arxiv.org/abs/2612.41324v1" class="post-link" target="_blank" rel="noopener">Read Original &rarr;</a>
+                <span class="post-source">IACR ePrint</span>
+                <span class="post-date">December 25, 2026</span>
+                <a href="https://eprint.iacr.org/2026/3624" class="post-link" target="_blank" rel="noopener">Read Original &rarr;</a>
             </div>
         </div>
     </article>
@@ -85,6 +90,20 @@
     
     
     <div class="compact-list">
+        
+        <article class="compact-article">
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/f9a6f75e.html">Trading qubit count for runtime in fermionic quantum computation and simulation</a>
+                </h4>
+                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Quantum computation and many-body simulation are limited by the number of qubits available in current quantum devices, making it highly desirable to r...</p>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv Quantum Physics</span>
+                    <span class="post-date">December 24, 2026</span>
+                </div>
+            </div>
+        </article>
         
         <article class="compact-article">
             
@@ -4822,20 +4841,6 @@
                 <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Insider Brief PRESS RELEASE — D-Wave Quantum Inc. (NASDAQ: QBTS) (“D-Wave” or the “Company”), the only dual-platform quantum computing company providi...</p>
                 <div class="compact-meta">
                     <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">October 28, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/5d9b0780.html">NIST Releases Final IR 8547 Establishing Definitive Post-Quantum Cryptography Transition Timeline and Deprecation Schedules</a>
-                </h4>
-                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">NIST has released its final roadmap, NIST IR 8547, for transitioning to post-quantum cryptography (PQC) standards, with federal agencies facing bindin...</p>
-                <div class="compact-meta">
-                    <span class="post-source">Quantum Computing Report</span>
                     <span class="post-date">October 28, 2026</span>
                 </div>
             </div>

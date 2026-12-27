@@ -32,7 +32,7 @@
             <div class="header-content">
                 <a href="/" class="site-logo">
                     <span class="logo-text">Quantum Crier</span>
-                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 26, 2026</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 27, 2026</span>
                 </a>
                 <nav class="main-nav">
                     <a href="/">Home</a>
@@ -58,25 +58,30 @@
             <a href="/">Home</a> &raquo; <a href="/topics/">Topics</a> &raquo;
         </nav>
         <h1>research</h1>
-        <p class="page-subtitle">312 curated articles</p>
+        <p class="page-subtitle">306 curated articles</p>
     </header>
 
     
     
-    <article class="featured-card featured-card--wide no-image" style="margin-bottom: var(--space-xl);">
+    <article class="featured-card featured-card--wide" style="margin-bottom: var(--space-xl);">
+        
+        <div class="featured-image">
+            <img src="https://eprint.iacr.org/img/iacrlogo.png" alt="" loading="eager"
+                 onerror="this.closest('.featured-card').classList.add('no-image');this.parentElement.style.display='none'">
+        </div>
         
         <div class="featured-content">
             <h3 class="post-title">
-                <a href="/posts/432a37f9.html">Post-quantum migration of a deployed quantum-computing web platform: key-storage repair, ML-DSA attestation and remote readiness measurement</a>
+                <a href="/posts/09672ec0.html">PQ-SAE: A Hybrid Post-Quantum Handshake for WPA3-SAE</a>
             </h3>
-            <p class="post-summary">Data encrypted today can be recorded and decrypted once a large quantum computer exists, and the standards that answer this threat, ML-KEM (FIPS 203) and ML-DSA (FIPS 204), were published in 2024. We give a reproducible account of a partial, measured migration of a small platform that runs on manage...</p>
+            <p class="post-summary">WPA3 uses Simultaneous Authentication of Equals (SAE), a Dragonfly-based password-authenticated key exchange whose elliptic-curve operations are vulnerable to Shor’s algorithm on a sufficiently capable quantum computer. This paper presents PQ-SAE, an experimental hybrid extension that adds Module-La...</p>
             <div class="post-commentary">
-                <blockquote>This article provides one of the first measured case studies of moving a production quantum‑computing web service onto the newly standardized post‑quantum algorithms ML‑KEM and ML‑DSA, showing how critical flaws in key storage and certificate forging can be remedied with AES‑256‑GCM/HKDF and lattice‑based signatures. By publishing a reproducible audit and remote readiness probes, it gives other cloud‑based quantum platforms a practical blueprint for hybrid TLS deployment and compliance verification. The work also highlights that while ML‑DSA attestation secures the server’s own logs, it does not yet guarantee the correctness of the quantum computation itself, pointing to an important trust gap that will need further research.</blockquote>
+                <blockquote>This article matters because it demonstrates the first practical hybrid upgrade of WPA 3’s SAE handshake by embedding a lattice‑based KEM alongside the traditional elliptic‑curve exchange, directly addressing the looming quantum threat to Wi‑Fi authentication. By integrating ML‑KEM‑512/768/1024 into hostapd and wpa_supplicant and measuring frame size, latency, and key‑agreement performance, the work shows how post‑quantum security can be layered onto existing infrastructure without discarding legacy compatibility. The results highlight both the feasibility of a near‑term rollout via firmware updates and the engineering trade‑offs—larger authentication frames and modest latency increases—that must be managed as the ecosystem moves toward quantum‑resistant networking standards.</blockquote>
             </div>
             <div class="post-meta">
-                <span class="post-source">arXiv CS (cs.CR, cs.ET)</span>
-                <span class="post-date">December 24, 2026</span>
-                <a href="https://arxiv.org/abs/2612.41225v1" class="post-link" target="_blank" rel="noopener">Read Original &rarr;</a>
+                <span class="post-source">IACR ePrint</span>
+                <span class="post-date">December 25, 2026</span>
+                <a href="https://eprint.iacr.org/2026/3624" class="post-link" target="_blank" rel="noopener">Read Original &rarr;</a>
             </div>
         </div>
     </article>
@@ -85,6 +90,20 @@
     
     
     <div class="compact-list">
+        
+        <article class="compact-article">
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/432a37f9.html">Post-quantum migration of a deployed quantum-computing web platform: key-storage repair, ML-DSA attestation and remote readiness measurement</a>
+                </h4>
+                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Data encrypted today can be recorded and decrypted once a large quantum computer exists, and the standards that answer this threat, ML-KEM (FIPS 203) ...</p>
+                <div class="compact-meta">
+                    <span class="post-source">arXiv CS (cs.CR, cs.ET)</span>
+                    <span class="post-date">December 24, 2026</span>
+                </div>
+            </div>
+        </article>
         
         <article class="compact-article">
             
@@ -5223,134 +5242,6 @@
                 <div class="compact-meta">
                     <span class="post-source">The Quantum Insider</span>
                     <span class="post-date">October 28, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/10/Quantum-research-meets-commercial-potential-1.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/b0b06d6c.html">Intel’s Classiq Deal May Signal a Pivot From Quiet Quantum Effort To Active Commercialization</a>
-                </h4>
-                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Insider Brief Intel, a pioneer in quantum computing, has been relatively quiet about its technology and nearly silent about how it is pursing commerci...</p>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">October 28, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/10/image-215.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/074be3a2.html">Quantinuum and GE Vernova Target High-Temperature Superconductivity Using Helios Trapped-Ion Hardware</a>
-                </h4>
-                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Quantinuum and GE Vernova are collaborating to model high-temperature superconductivity (HTS) using Quantinuum&#39;s Helios quantum computer. This partner...</p>
-                <div class="compact-meta">
-                    <span class="post-source">Quantum Computing Report</span>
-                    <span class="post-date">October 28, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://quantumcomputingreport.com/wp-content/uploads/2026/10/image-211.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/1f4736d9.html">IonQ Secures $7.5 Million Phase 2 AFRL Allocation to Expand Rome, NY Quantum Network with Free-Space Optics and Frequency Conversion</a>
-                </h4>
-                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">IonQ has received a $7.5 million Phase 2 allocation from the Air Force Research Laboratory (AFRL) to expand its quantum networking in Rome, New York. ...</p>
-                <div class="compact-meta">
-                    <span class="post-source">Quantum Computing Report</span>
-                    <span class="post-date">October 27, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/10/c5pxrfejq3w.jpg" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/bedfa12a.html">Guest Post: The Next Threat to Encryption May Not Need a Quantum Computer</a>
-                </h4>
-                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Guest Post by Ofir Joseph, Quantum Communication Researcher, University of Haifa, and Head of the Cybersecurity Program, Academic College of Tel Aviv–...</p>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">October 27, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/ab28fec2.html">HTM: A Hybrid Classical-Quantum Computation Model</a>
-                </h4>
-                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Classical and quantum computers have achieved collaborative computation and completed applications across numerous fields. Nevertheless, the absence o...</p>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">October 27, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/10/Quantinuum-and-GE-in-quantum-waves-1.png" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/c744288e.html">Quantinuum and GE Vernova Collaborate to Advance High-Temperature Superconductivity Research</a>
-                </h4>
-                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Insider Brief PRESS RELEASE — Quantinuum and GE Vernova’s Advanced Research Center are launching a collaboration to apply quantum computing to one of ...</p>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">October 27, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-thumbnail">
-                <img src="https://thequantuminsider.com/wp-content/uploads/2026/10/Bluefors_Machiel-Blok_V3-frame-at-1m56s.jpg" alt="" loading="lazy"
-                     onerror="this.parentElement.style.display='none'">
-            </div>
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/058e0307.html">Beyond Binary Quantum Computing: Exploring Higher-Dimensional Qudits</a>
-                </h4>
-                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Quantum computing is often talked about in terms of qubits, the quantum equivalent of a classical binary bit. But what if the most efficient way to pr...</p>
-                <div class="compact-meta">
-                    <span class="post-source">The Quantum Insider</span>
-                    <span class="post-date">October 27, 2026</span>
                 </div>
             </div>
         </article>
