@@ -1546,6 +1546,23 @@ months), and the clock's own gate, not this export, ages them.
 Tests: `tests/test_qday_export.py` (6). Companion fix on the clock side:
 StaleSignalGate now ages `published_at` (qday-clock, same date).
 
+### 2026-12-28 — opportunity gate: pre-registered, backtested, NOT wired
+
+Mark asked for a rare, emphatic MUST REVIEW line for opportunities the
+Curator can see across communities. Built as a pre-registered pair of
+deterministic triggers (`docs/OPPORTUNITY_GATE_PREREGISTRATION.md`;
+`quantum_curator/intel/opportunity_gate.py`; `scripts/opportunity_backtest.py`;
+11 tests) — no LLM decides a fire. Backtest over the full archive
+(6,265 rows, Apr 21 → Dec 28): GAP (stated need, no supply) 0 fires at the
+pre-registered threshold — null; COLLISION (rare concept pair across source
+kinds) 73 fires, 2.0/week, outside the 5–40 band, and mostly one story told
+twice (paper + write-up, vendor blog + press release) rather than two
+different things colliding. Verdict sheets with blank columns in
+`docs/opportunity_backtest/`. Disposition: not wired, per the gate's own
+rule; v0.1 candidates recorded in the pre-registration §9. Also recorded
+there: "low coverage" cannot be the trigger (102 of 126 strong press items
+and 80 of 82 strong research items since Nov 15 had no echo at all).
+
 ### What is intentionally NOT yet done
 
 The Q-day Clock daily cron (08:00 UTC on
