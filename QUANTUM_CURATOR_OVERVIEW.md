@@ -1546,6 +1546,28 @@ months), and the clock's own gate, not this export, ages them.
 Tests: `tests/test_qday_export.py` (6). Companion fix on the clock side:
 StaleSignalGate now ages `published_at` (qday-clock, same date).
 
+### 2026-12-28 — new source: Pre-Q-Day Watch (daily PQ web measurement)
+
+Pre-Q-Day Watch (SPIES Lab, Texas A&M; Wang & Saxena, arXiv:2612.25886;
+scans since 2026-12-05) measures ~15,000 sites daily for post-quantum key
+exchange and for P-256 CA chains Chrome will distrust on 2027-03-15. Its
+Atom feed (`feed.xml`) is now a builtin RSS source, 12 h interval, under
+the standards/policy section. Two defaults were wrong for it and are fixed
+generically: (1) every feed entry shares one `<link>` and differs only by
+an `<id>` fragment, so `RSSFetcher._entry_url` now prefers an id that
+extends the link — without it `save_article` would overwrite one row daily;
+(2) the terse entries score 0.2 on the keyword model, under the 0.3 fetch
+floor, so a source may declare `metadata["min_relevance"]`
+(`aggregator.relevance_floor_for`); the stored score stays honest.
+`register_builtin_sources` now syncs builtin metadata onto an existing DB
+row so K11 picks the floor up on its next `init`. Evidence hint for the
+digest: "measurement (daily web scan)". Live fetch 2026-12-28: 2 entries,
+distinct URLs, dates from `<updated>`, relevance 0.20, topic cryptography,
+kept. Tests +7. Not yet done: a measured-series signal class on the Q-day
+Clock side (needs its own pre-registration); daily archiving of the
+tracker's `data.json` (its repo keeps one commit, no history); a data-use
+note to the lab (no LICENSE file; paper CC BY 4.0).
+
 ### What is intentionally NOT yet done
 
 The Q-day Clock daily cron (08:00 UTC on
