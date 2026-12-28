@@ -1343,13 +1343,25 @@ def share_intel_summary(days: int, prior_days: int, link: str, dry_run: bool,
     type=int,
     default=5000,
     show_default=True,
-    help="Cap on number of articles considered.",
+    help=(
+        "Safety cap on articles in the manifest, applied after the "
+        "publication window and topic filter; the oldest are dropped with "
+        "a warning. Keep it above the window's article count."
+    ),
+)
+@click.option(
+    "--window-days",
+    type=int,
+    default=None,
+    show_default="1095 (36 months, the Q-day Clock StaleSignalGate floor)",
+    help="Only articles published within this many days are exported.",
 )
 def qday_export(
     output: Path,
     signing_key: Path | None,
     min_relevance: float,
     limit: int,
+    window_days: int | None,
 ):
     """Export a signed Curator manifest for the Q-day Clock.
 
@@ -1357,13 +1369,14 @@ def qday_export(
     qday_clock.core.schemas. The Q-day Clock package must be importable
     for signing to work.
     """
-    from .qday_export import write_manifest
+    from .qday_export import DEFAULT_WINDOW_DAYS, write_manifest
 
     final = write_manifest(
         output_path=output,
         signing_key_path=signing_key,
         min_relevance=min_relevance,
         limit=limit,
+        window_days=window_days if window_days is not None else DEFAULT_WINDOW_DAYS,
     )
 
     n_articles = len(final.get("articles", []))
