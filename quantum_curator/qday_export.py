@@ -25,7 +25,8 @@ from __future__ import annotations
 
 import json
 import subprocess
-from datetime import datetime, timezone
+import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -86,9 +87,27 @@ def _row_counts(conn) -> dict[str, int]:
     return counts
 
 
+#: Publication window for the manifest, in days. 36 months — the Q-day
+#: Clock's StaleSignalGate floor (full weight to 18 months, linear decay
+#: to zero at 36), so the clock's own aging rule, not this export,
+#: decides when a signal stops counting. Before 2026-12-27 the export had
+#: no date window at all: ``list_articles`` returned the ``limit`` most
+#: recently *fetched* rows, which at ~17 rows/day made the horizon ~6
+#: months and moved it with intake rate and outage backfills. Signals
+#: left the clock silently, in fetch order, two to three years before
+#: the clock's methodology said they would.
+DEFAULT_WINDOW_DAYS: int = 36 * 30 + 15  # 1095
+
+#: Upper bound on rows pulled from SQLite before the topic filter. Not a
+#: policy knob: it only keeps a runaway table from being read whole.
+_DB_QUERY_CAP: int = 200_000
+
+
 def _build_article_refs(
     min_relevance: float,
     limit: int,
+    window_days: int = DEFAULT_WINDOW_DAYS,
+    now: datetime | None = None,
 ) -> list[dict]:
     """Pull articles from the DB and shape them into CuratorArticleRef dicts.
 
@@ -98,8 +117,20 @@ def _build_article_refs(
     axis extractors. The Q-day Clock gate stack (RoadmapWeightCapGate,
     SingleSourceCapGate, etc.) handles any over-weighting from press
     releases that haven't passed curator review.
+
+    Selection is by **publication date**: every row published within
+    ``window_days`` of ``now`` is a candidate. ``limit`` is a safety cap
+    applied *after* the topic filter, dropping the oldest-published refs
+    first and warning on stderr, so an under-sized cap degrades toward
+    the old behaviour visibly rather than silently.
     """
-    rows = list_articles(min_relevance=min_relevance, limit=limit)
+    now = now or datetime.now(tz=timezone.utc)
+    published_since = now - timedelta(days=window_days)
+    rows = list_articles(
+        min_relevance=min_relevance,
+        limit=_DB_QUERY_CAP,
+        published_since=published_since,
+    )
 
     refs: list[dict] = []
     for art in rows:
@@ -130,8 +161,19 @@ def _build_article_refs(
         refs.append(ref)
 
     # Stable ordering so the manifest is deterministic across runs with
-    # the same DB snapshot. published_at desc, then post_id asc for ties.
+    # the same DB snapshot. published_at asc, then post_id asc for ties.
     refs.sort(key=lambda r: (r["published_at"], r["post_id"]), reverse=False)
+
+    if len(refs) > limit:
+        dropped = len(refs) - limit
+        print(
+            f"qday-export: WARNING --limit {limit} is below the {len(refs)} "
+            f"articles published in the last {window_days} days; dropping the "
+            f"{dropped} oldest. Raise --limit so the window, not the cap, "
+            f"sets the Q-day Clock's horizon.",
+            file=sys.stderr,
+        )
+        refs = refs[dropped:]
     return refs
 
 
@@ -150,6 +192,7 @@ def _iso_utc(dt: datetime) -> str:
 def build_manifest(
     min_relevance: float = 0.0,
     limit: int = 5000,
+    window_days: int = DEFAULT_WINDOW_DAYS,
 ) -> dict:
     """Build the unsigned manifest body.
 
@@ -159,7 +202,9 @@ def build_manifest(
     """
     conn = get_connection()
     try:
-        articles = _build_article_refs(min_relevance=min_relevance, limit=limit)
+        articles = _build_article_refs(
+            min_relevance=min_relevance, limit=limit, window_days=window_days
+        )
         counts = _row_counts(conn)
     finally:
         conn.close()
@@ -222,6 +267,7 @@ def write_manifest(
     min_relevance: float = 0.0,
     limit: int = 5000,
     indent: int = 2,
+    window_days: int = DEFAULT_WINDOW_DAYS,
 ) -> dict:
     """Build, optionally sign, and write the manifest to ``output_path``.
 
@@ -233,7 +279,7 @@ def write_manifest(
     Returns the dict that was written so callers can log the article
     count, signature fingerprint, etc.
     """
-    body = build_manifest(min_relevance=min_relevance, limit=limit)
+    body = build_manifest(min_relevance=min_relevance, limit=limit, window_days=window_days)
     final = sign_manifest(body, signing_key_path) if signing_key_path else body
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

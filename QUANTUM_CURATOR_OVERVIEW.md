@@ -1521,6 +1521,31 @@ not the refresh job. Fixed in
 - No new cloud spend — the qday-export step runs entirely on K11
   with the local signing key; no LLM or API calls.
 
+### 2026-12-27 — export selects by publication window, not fetch order
+
+Found while tracing why two Q-day Clock signals vanished between the
+Dec 22 and Dec 27 manifests: `qday-export` had no date window. It took
+the `--limit` (5,000) most recently **fetched** rows, so at ~17 rows/day
+the clock's horizon was ~6 months, shifted with intake rate and outage
+backfills, and dropped articles in fetch order (43 left between those
+two manifests, some younger by publication date than ones that stayed).
+The clock's own StaleSignalGate promises full weight to 18 months and
+decay to zero at 36; the export was cutting signals two to three years
+early, unrecorded.
+
+Fix: `list_articles(published_since=...)`; `_build_article_refs` selects
+every row published within `--window-days` (default `DEFAULT_WINDOW_DAYS`
+= 1095, the clock's 36-month floor) and applies `--limit` afterwards as a
+safety cap that drops the oldest-published refs with a stderr warning.
+The K11 run script still passes `--limit 5000`; with ~3.4k topic-relevant
+articles in the window today that cap does not bind, and the Mac copy of
+`run_curator_daily.sh` now passes `--limit 20000 --window-days 1095`
+(sync to K11 when reachable). Expected effect: the next manifest grows to
+every Q-day-relevant row the DB holds (the table is younger than 36
+months), and the clock's own gate, not this export, ages them.
+Tests: `tests/test_qday_export.py` (6). Companion fix on the clock side:
+StaleSignalGate now ages `published_at` (qday-clock, same date).
+
 ### What is intentionally NOT yet done
 
 The Q-day Clock daily cron (08:00 UTC on

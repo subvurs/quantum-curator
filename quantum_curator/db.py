@@ -540,8 +540,14 @@ def list_articles(
     min_relevance: float = 0.0,
     curated: bool | None = None,
     limit: int = 100,
+    published_since: datetime | None = None,
 ) -> list[RawArticle]:
-    """List articles with optional filtering."""
+    """List articles with optional filtering.
+
+    ``since`` filters on ``fetched_at`` (when we saw it); ``published_since``
+    filters on ``published_at`` (when the source dated it). Rows with no
+    ``published_at`` are excluded by a ``published_since`` filter.
+    """
     conn = get_connection()
     query = "SELECT * FROM raw_articles WHERE relevance_score >= ?"
     params: list[Any] = [min_relevance]
@@ -549,6 +555,12 @@ def list_articles(
     if since:
         query += " AND fetched_at >= ?"
         params.append(since.isoformat())
+
+    if published_since:
+        # ISO-8601 text compares lexicographically for the date/time
+        # prefix; a trailing offset never reorders at this granularity.
+        query += " AND published_at IS NOT NULL AND published_at >= ?"
+        params.append(published_since.strftime("%Y-%m-%dT%H:%M:%S"))
 
     if curated is not None:
         query += " AND curated = ?"
