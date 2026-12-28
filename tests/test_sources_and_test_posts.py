@@ -52,6 +52,17 @@ def test_dec_2026_sources_registered_with_probed_feeds():
     assert by_name["arXiv CS (cs.CR, cs.ET)"]["arxiv_categories"] == ["cs.CR", "cs.ET"]
 
 
+def test_pre_q_day_watch_source_registered_with_relevance_floor():
+    """Added 2026-12-28: a measurement tracker whose terse daily entries score
+    ~0.2 on the keyword model; it declares its own fetch-time floor."""
+    by_name = {s["name"]: s for s in BUILTIN_SOURCES}
+    src = by_name["Pre-Q-Day Watch"]
+    assert src["feed_url"] == "https://spies-at-tamu.github.io/pre-q-day-watch/feed.xml"
+    assert src["metadata"]["min_relevance"] == 0.0
+    assert src["metadata"]["kind"] == "measurement_tracker"
+    assert src.get("enabled", True) is True
+
+
 def test_register_applies_enabled_flag_and_feed_update_to_existing_rows(isolated_db):
     # Pre-existing rows as the K11 DB had them on Dec 5.
     db.save_source(Source(name="Microsoft Quantum Blog", source_type=SourceType.RSS,

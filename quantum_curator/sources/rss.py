@@ -59,6 +59,7 @@ class RSSFetcher:
             url = entry.get("link", "")
             if not url:
                 return None
+            url = self._entry_url(url, entry.get("id", ""))
 
             # Get title
             title = entry.get("title", "")
@@ -124,6 +125,29 @@ class RSSFetcher:
         except Exception as e:
             print(f"Error parsing RSS entry: {e}")
             return None
+
+    @staticmethod
+    def _entry_url(link: str, entry_id: str) -> str:
+        """Pick the URL that identifies *this* entry.
+
+        Some Atom feeds give every entry the same ``<link>`` (the page the
+        feed describes) and distinguish entries only by an ``<id>`` that
+        extends that link with a fragment — e.g. Pre-Q-Day Watch, whose
+        daily changes all link to the tracker page and carry ids like
+        ``.../pre-q-day-watch/#2026-12-27``. ``save_article`` keys on URL,
+        so without this every day's entry would overwrite the previous
+        one and the archive would hold a single row. When the id is an
+        http(s) URL that begins with the link and is longer than it, use
+        the id; otherwise the link stands.
+        """
+        if (
+            isinstance(entry_id, str)
+            and entry_id.startswith(("http://", "https://"))
+            and entry_id.startswith(link)
+            and len(entry_id) > len(link)
+        ):
+            return entry_id
+        return link
 
     def _clean_html(self, html: str) -> str:
         """Strip HTML tags and clean up text."""

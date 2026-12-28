@@ -32,6 +32,18 @@ def is_publisher_test_post(article: RawArticle) -> bool:
     return bool(_TEST_POST_TITLE_RE.search(title) or _TEST_POST_URL_RE.search(url))
 
 
+def relevance_floor_for(source: Source | None, default: float) -> float:
+    """The relevance score below which an article from ``source`` is dropped
+    at fetch time: ``source.metadata["min_relevance"]`` when it is a number,
+    else ``default`` (``settings.min_relevance_score``)."""
+    if source is None:
+        return default
+    floor = (source.metadata or {}).get("min_relevance")
+    if isinstance(floor, (int, float)) and not isinstance(floor, bool):
+        return float(floor)
+    return default
+
+
 class Aggregator:
     """Aggregate articles from multiple sources with deduplication and scoring."""
 
@@ -158,9 +170,18 @@ class Aggregator:
                 if isinstance(result, str) and result:
                     article.image_url = result
 
-        # Filter by minimum relevance
+        # Filter by minimum relevance. A source may declare its own floor in
+        # ``metadata["min_relevance"]`` (measurement trackers publish terse
+        # numeric entries that score ~0.2 on the keyword model while being
+        # exactly what the Q-day Clock wants; the stored score stays honest,
+        # only the drop threshold changes for that source).
         min_score = self.settings.min_relevance_score
-        filtered = [a for a in scored_articles if a.relevance_score >= min_score]
+        by_source_id = {source.id: source for source, _ in pending}
+        filtered = [
+            a
+            for a in scored_articles
+            if a.relevance_score >= relevance_floor_for(by_source_id.get(a.source_id), min_score)
+        ]
 
         # Filter out articles older than max_article_age_days
         max_age = timedelta(days=self.settings.max_article_age_days)

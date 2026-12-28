@@ -192,6 +192,28 @@ BUILTIN_SOURCES: list[dict[str, Any]] = [
         "feed_url": "https://eprint.iacr.org/rss/rss.xml",
         "fetch_interval_hours": 12,
     },
+    {
+        # Added 2026-12-28. Pre-Q-Day Watch (SPIES Lab, Texas A&M; Wang &
+        # Saxena, arXiv:2612.25886): a daily TLS scan of ~15,000 sites
+        # (Tranco top 10k + every .edu/.gov/.mil in the top 1M) for
+        # post-quantum key exchange and for P-256 CA keys that Chrome will
+        # distrust on 2027-03-15. The Atom feed carries one entry per day
+        # ("99 sites moved off P-256 CAs, 2707 left; 1 switched on
+        # post-quantum key exchange"). Two things the defaults get wrong
+        # for it, both handled generically: every entry shares one <link>
+        # and differs only by an <id> fragment (RSSFetcher._entry_url), and
+        # the terse text scores 0.2 on the keyword model, under the 0.3
+        # floor (per-source min_relevance below). A measurement, not an
+        # article: feeds the Clock's pqc_migration axis and is a candidate
+        # for a measured-series signal class there. Not in the repo as a
+        # LICENSE file; the paper is CC BY 4.0 — attribution required.
+        "name": "Pre-Q-Day Watch",
+        "source_type": SourceType.RSS,
+        "url": "https://spies-at-tamu.github.io/pre-q-day-watch/",
+        "feed_url": "https://spies-at-tamu.github.io/pre-q-day-watch/feed.xml",
+        "fetch_interval_hours": 12,
+        "metadata": {"min_relevance": 0.0, "kind": "measurement_tracker"},
+    },
 
     # --- Quantum News Sites ---
     {
@@ -344,6 +366,13 @@ def register_builtin_sources() -> list[Source]:
             # registry listing.
             if "enabled" in source_data:
                 source.enabled = bool(source_data["enabled"])
+            # Builtin metadata keys win over the DB row's (a per-source
+            # relevance floor set in code must reach a box whose row
+            # predates it); keys the builtin does not name are kept.
+            if "metadata" in source_data:
+                merged = dict(source.metadata or {})
+                merged.update(source_data["metadata"])
+                source.metadata = merged
         else:
             source = Source(**source_data)
         db.save_source(source)

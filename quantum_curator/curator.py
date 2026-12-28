@@ -153,6 +153,8 @@ def _evidence_hint(post: CuratedPost) -> str:
         return "company announcement"
     if src in {"NIST News"}:
         return "policy or standards"
+    if src == "Pre-Q-Day Watch":
+        return "measurement (daily web scan)"
     if src == "IACR ePrint":
         return "preprint (cryptology ePrint)"
     return "news report"
