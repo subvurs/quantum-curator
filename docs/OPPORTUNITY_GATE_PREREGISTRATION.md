@@ -218,3 +218,100 @@ counts: COLLISION on B falls to roughly 35, before (a) and (b) remove
 the lexical and same-organisation cases — inside the band if those
 account for a third or more, which the sheet suggests. None of this is
 applied until the v0 verdicts are in.
+
+## 10. Pre-registration v0.1 (2026-12-28) — third trigger: convergence (`CONVERGENCE`)
+
+Written before the first run of this trigger. Triggers 1 and 2 are
+unchanged; their v0 results stand in §9 and their verdicts are still
+pending. This section adds a third trigger whose shape came from the manual
+read of the Nov–Dec corpus (recorded in
+`commercialization/OPPORTUNITY_PATHS_20261228.txt` in the Subvurs tree):
+Slurm 26.11 shipped QPU scheduling in mid-November and five organisations
+(IQM with MQSC, Alice & Bob, Pasqal, Quantinuum, IBM with NVIDIA) announced
+integrations against it within ten days. The honest caveat is stated up
+front: the trigger is informed by that one case, so the Slurm case cannot
+count as evidence for it; the backtest's other fires can.
+
+- **What it counts.** Distinct organisations whose own announcements name
+  the same standard, interface or platform within a **14-day** window.
+  **Fire when ≥ 3** distinct organisations do. Fire date = the third
+  organisation's article. One fire per term per **30 days**; later
+  organisations joining inside that window are recorded as echoes.
+- **Articles considered.** Non-research kinds only (press, vendor, policy)
+  with relevance ≥ 0.3. A preprint does not announce an organisation's
+  commitment.
+- **Organisation extraction (deterministic).** The leading capitalised
+  phrase of the title up to the first announcement verb (Announces,
+  Launches, Integrates, Demonstrates, Partners, Joins, Deploys, …), split
+  on "and", "&" and commas, each part normalised (lower-case; trailing
+  "Quantum Computers", "Quantum", "Computing", "Technologies", "Inc",
+  "Ltd", "Corp" removed), at most 3 organisations and 6 tokens per phrase.
+  Vendor-blog sources map to their organisation (IonQ Blog → ionq, AWS
+  Quantum Computing Blog → aws, Microsoft Quantum Blog → microsoft, Google
+  Research Blog → google, Infleqtion Newsroom → infleqtion). Titles with
+  no extractable phrase contribute nothing. Measured on the 2,181 press
+  rows of the archive the rule extracts a phrase from 54 %; known noise:
+  headline fragments ("Magnet-Free Structured Light Control Could") are
+  treated as organisations and matter only if they also name a term.
+- **Vocabulary (pre-registered, closed list, whole-word, case-insensitive;
+  multi-word terms matched as phrases).** HPC/scheduling and runtime
+  interfaces: `slurm`, `hres`, `qdmi`, `qrmi`, `openqse`, `cuda-q`,
+  `nvqlink`, `cuda-q qec`, `qir`, `openqasm`, `openpulse`, `qiskit
+  functions`, `quantum functions catalog`, `pennylane`, `cirq`, `braket`,
+  `qecx`, `mqt`, `qhal`. Cryptography standards: `ml-kem`, `ml-dsa`,
+  `slh-dsa`, `fn-dsa`, `fips 203`, `fips 204`, `fips 205`, `fips 140-3`,
+  `cnsa 2.0`, `cnsa 1.0`, `x25519mlkem768`, `nist ir 8547`, `sp 800-227`,
+  `etsi gs qkd 016`, `qkd 016`, `common criteria`, `eucc`, `emvco`,
+  `tls 1.3`, `ipsec`, `wpa3`, `hybrid tls`. Facilities and sector
+  standards: `en 50600`, `iso/iec 22237`, `open compute`, `ocp`, `do-160`,
+  `iec 62443`, `pci dss`. Programmes that function as a shared interface
+  for vendors: `proqure`, `eurohpc`, `quantum+x`, `genesis mission`. The
+  list is closed for v0.1; additions are a v0.2.
+- **Acceptance band for this trigger alone:** 3–25 fires over the ~36-week
+  archive. Sweep reported, never chosen from: min_orgs ∈ {3, 4}, window ∈
+  {7, 14, 30}.
+- **Verdicts and gate:** as §6–§7. The Slurm fire, if it appears, is
+  marked `CALIBRATION` on the sheet and excluded from the precision count.
+
+## 11. Backtest record — v0.1 CONVERGENCE, run 2026-12-28 (results)
+
+Run immediately after §10 was written. Two extraction rules were amended
+after the first run and are disclosed here as **v0.1.1**, with before and
+after: (a) "&" now joins a name — the first run split "Alice & Bob" into
+two organisations and manufactured a three-organisation NVQLink fire on
+2026-10-22 from what were two; (b) "Joint Undertaking" and "Module" are
+stripped from organisation names — "EuroHPC Joint Undertaking" had counted
+separately from "EuroHPC". Corpus B fires 12 → 11; the Oct 22 NVQLink
+fire is the one removed. Triggers 1 and 2 are untouched.
+
+| | Corpus A | Corpus B (primary) |
+|---|---|---|
+| CONVERGENCE fires (min_orgs 3, window 14 d) | 6 | 11 |
+| Echoes (organisations joining inside 30 d) | 18 | 34 |
+| Own band 3–25 | ACCEPT | ACCEPT |
+| Sweep (min_orgs, window) → fires, B | | (3,7) 10 · (3,14) 11 · (3,30) 15 · (4,7) 5 · (4,14) 6 · (4,30) 9 |
+
+The eleven Corpus B fires, by term: `braket` (Jun 24: AWS, Classiq, Hatch),
+`fips 140-3` (Aug 21), `eurohpc` (Sep 8: EuroHPC, QUDORA, Sparrow), `cuda-q`
+(Sep 15: Infleqtion, NVIDIA, Quandela), `nvqlink` (Sep 15: Anyon, NVIDIA,
+Quandela), `quantum functions catalog` (Nov 14: Q-CTRL, Kipu, JIJ — three
+vendors onto IBM's catalogue in three days), `hres` and `slurm` (Nov 17 —
+**CALIBRATION**, the case that motivated the trigger, excluded from
+precision), `cuda-q` (Nov 21: NVIDIA, Quantum Machines, Quantum Motion,
+QUDORA), `proqure` (Dec 5: Aegiq, Diraq, IonQ — six more join as echoes),
+`nvqlink` (Dec 13: Qblox, Quantinuum, Quantum Machines).
+
+Reading, provisional (Claude, not a verdict): the trigger finds what it was
+meant to find — organisations converging on a shared interface — and the
+dominant story in the archive is NVIDIA's NVQLink/CUDA-Q becoming the de
+facto QPU-to-GPU interface across control-electronics and QPU vendors (three
+fires, Sep–Dec). One fire is an extractor false positive: `fips 140-3`
+counts "Crypto4A" and "Crypto4A QASM" as two organisations, so that fire
+has two real organisations, not three; left in place as precision data
+rather than tuned away. Known limits unchanged from §10: 54 % title
+coverage, headline fragments treated as organisations, closed vocabulary.
+Combined fire rate with COLLISION's 73 is 2.3/week, so the gate as a whole
+is still outside its band until COLLISION's v0.1 echo exclusion is
+pre-registered and run. Review sheets regenerated with CONVERGENCE rows
+(tagged CALIBRATION where applicable); no verdicts had been entered, so
+nothing was overwritten. Tests 11 → 18.

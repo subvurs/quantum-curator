@@ -43,6 +43,8 @@ def review_sheet(report: dict, corpus_label: str) -> str:
         f"* GAP fires: {p['gap_fires']} (suppressed by supply: {p['gap_suppressed_by_supply']})",
         f"* COLLISION fires: {p['collision_fires']} (echoes within dedup window: {p['collision_echoes']}; "
         f"echo-hinted: {sum(1 for f in report['fires'] if f['evidence'].get('echo_hint'))})",
+        f"* CONVERGENCE fires (v0.1): {p.get('convergence_fires', 0)} (echoes: {p.get('convergence_echoes', 0)}) "
+        f"→ own band 3–25: **{p.get('convergence_band_3_25', 'n/a')}**",
         f"* total: {p['total_fires']} = {p['fires_per_week']} / week → acceptance band 5–40: **{p['acceptance_band_5_40']}**",
         "",
         "Verdict column is for the human judge: OPPORTUNITY / KNOWN / NOISE, judged as",
@@ -58,14 +60,19 @@ def review_sheet(report: dict, corpus_label: str) -> str:
     ordered = sorted(report["fires"], key=lambda f: (bool(f["evidence"].get("echo_hint")), f["fired_at"]))
     for i, f in enumerate(ordered, 1):
         hint = "echo?" if f["evidence"].get("echo_hint") else ""
+        if f["trigger"] == "CONVERGENCE" and f["evidence"].get("term") in ("slurm", "hres", "qdmi", "qrmi"):
+            hint = "CALIBRATION"  # pre-registration §10: the case that motivated the trigger is excluded from precision
         arts = "<br>".join(
             f"{a['published_at']} · {a['source']} · {a['kind']} · {a['title'][:110]}"
             + (f" · _gap: \"{a['gap_phrase']}\"_" if a.get("gap_phrase") else "")
+            + (f" · _orgs: {', '.join(a['organisations'])}_" if a.get("organisations") else "")
             for a in f["articles"]
         )
         ev = f["evidence"]
         if f["trigger"] == "GAP":
             evs = f"cosine {ev['cosine']}; shared: {', '.join(ev['shared_terms'][:6])}"
+        elif f["trigger"] == "CONVERGENCE":
+            evs = f"term **{ev['term']}** named by {ev['n_organisations']} organisations: {', '.join(ev['organisations'])}"
         else:
             rp = ev["rare_pairs"][0]
             evs = f"rare pair {rp['terms'][0]} + {rp['terms'][1]} (baseline {rp['baseline_docs_180d']} docs/180 d); pair cosine {ev.get('pair_cosine', '?')}; shared: {', '.join(ev['shared_terms'][:6])}"
@@ -98,7 +105,8 @@ def main() -> int:
     p = report["primary"]
     print(
         f"{len(arts)} articles, {report['weeks']} weeks: GAP {p['gap_fires']} (+{p['gap_suppressed_by_supply']} suppressed), "
-        f"COLLISION {p['collision_fires']} (+{p['collision_echoes']} echoes), total {p['total_fires']} = {p['fires_per_week']}/wk -> {p['acceptance_band_5_40']}"
+        f"COLLISION {p['collision_fires']} (+{p['collision_echoes']} echoes), CONVERGENCE {p['convergence_fires']} "
+        f"(+{p['convergence_echoes']} echoes, band {p['convergence_band_3_25']}), total {p['total_fires']} = {p['fires_per_week']}/wk -> {p['acceptance_band_5_40']}"
     )
     return 0
 

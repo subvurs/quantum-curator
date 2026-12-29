@@ -1559,7 +1559,13 @@ kinds) 73 fires, 2.0/week, outside the 5–40 band, and mostly one story told
 twice (paper + write-up, vendor blog + press release) rather than two
 different things colliding. Verdict sheets with blank columns in
 `docs/opportunity_backtest/`. Disposition: not wired, per the gate's own
-rule; v0.1 candidates recorded in the pre-registration §9. Also recorded
+rule; v0.1 candidates recorded in the pre-registration §9. **v0.1 (same
+day):** third trigger CONVERGENCE — ≥ 3 organisations naming the same
+standard/interface within 14 days (closed vocabulary) — pre-registered §10,
+backtested §11: 11 fires on the full archive, inside its 3–25 band; the
+dominant finding is NVIDIA NVQLink/CUDA-Q becoming the de facto QPU–GPU
+interface (three fires Sep–Dec). Two extraction amendments disclosed as
+v0.1.1 (12 → 11 fires). Also recorded
 there: "low coverage" cannot be the trigger (102 of 126 strong press items
 and 80 of 82 strong research items since Nov 15 had no echo at all).
 

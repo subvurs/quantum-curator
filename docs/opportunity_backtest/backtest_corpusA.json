@@ -1,5 +1,5 @@
 {
- "preregistration_version": "2026-12-28.0",
+ "preregistration_version": "2026-12-28.1",
  "n_articles": 4142,
  "span_days": 249,
  "weeks": 35.6,
@@ -8,15 +8,18 @@
   "gap_suppressed_by_supply": 0,
   "collision_fires": 47,
   "collision_echoes": 3,
-  "total_fires": 47,
-  "fires_per_week": 1.32,
+  "convergence_fires": 6,
+  "convergence_echoes": 18,
+  "convergence_band_3_25": "ACCEPT",
+  "total_fires": 53,
+  "fires_per_week": 1.49,
   "acceptance_band_5_40": "OUTSIDE_BAND"
  },
  "weekly": {
   "2026-W26": 1,
   "2026-W28": 2,
   "2026-W35": 1,
-  "2026-W38": 1,
+  "2026-W38": 3,
   "2026-W39": 4,
   "2026-W40": 1,
   "2026-W41": 2,
@@ -24,9 +27,9 @@
   "2026-W43": 3,
   "2026-W44": 6,
   "2026-W45": 2,
-  "2026-W47": 5,
+  "2026-W47": 7,
   "2026-W48": 1,
-  "2026-W49": 3,
+  "2026-W49": 5,
   "2026-W50": 6,
   "2026-W51": 2
  },
@@ -287,6 +290,90 @@
     "window_days": 14,
     "pair_cosine": 0.347,
     "echo_hint": false
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-09-15",
+   "key": "CONVERGENCE:cuda-q:2026-09-15",
+   "articles": [
+    {
+     "id": "478d1743-8957-4e8f-b23d-88ac6a7109e5",
+     "title": "Infleqtion Integrates qLDPC With NVIDIA CUDA-Q Logical",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-09-14",
+     "relevance": 1.0,
+     "organisations": [
+      "infleqtion"
+     ]
+    },
+    {
+     "id": "d6885d9f-7491-4062-b048-6b0221be34a8",
+     "title": "Quandela and NVIDIA Outline Photonic QPU Integration Architecture via NVQLink",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-09-15",
+     "relevance": 0.9500000000000001,
+     "organisations": [
+      "quandela",
+      "nvidia"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "cuda-q",
+    "organisations": [
+     "infleqtion",
+     "nvidia",
+     "quandela"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-09-15",
+   "key": "CONVERGENCE:nvqlink:2026-09-15",
+   "articles": [
+    {
+     "id": "22316626-f8e5-4d61-807a-9d550d73ff43",
+     "title": "Anyon Computing Unveils Open-Source Real-Time Control Plane Powered by NVIDIA NVQLink",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-09-15",
+     "relevance": 0.55,
+     "organisations": [
+      "anyon"
+     ]
+    },
+    {
+     "id": "d6885d9f-7491-4062-b048-6b0221be34a8",
+     "title": "Quandela and NVIDIA Outline Photonic QPU Integration Architecture via NVQLink",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-09-15",
+     "relevance": 0.9500000000000001,
+     "organisations": [
+      "quandela",
+      "nvidia"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "nvqlink",
+    "organisations": [
+     "anyon",
+     "nvidia",
+     "quandela"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
    },
    "verdict": null,
    "note": ""
@@ -2298,6 +2385,90 @@
    "note": ""
   },
   {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-11-17",
+   "key": "CONVERGENCE:hres:2026-11-17",
+   "articles": [
+    {
+     "id": "cde8e67c-c634-488b-ac01-2e2170fd4ee7",
+     "title": "IQM and MQSC Demonstrate Open-Source Slurm 26.11 QPU Scheduling Using QDMI and Hierarchical Resources",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-17",
+     "relevance": 0.35,
+     "organisations": [
+      "iqm",
+      "mqsc"
+     ]
+    },
+    {
+     "id": "22c4b0f2-9de4-4d73-816f-57177f32bc75",
+     "title": "Alice & Bob Details QRMI and Slurm 26.11 Hierarchical Resource Integration for Cat-Qubit Systems at SC26",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-17",
+     "relevance": 0.8999999999999999,
+     "organisations": [
+      "alice & bob"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "hres",
+    "organisations": [
+     "alice & bob",
+     "iqm",
+     "mqsc"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-11-17",
+   "key": "CONVERGENCE:slurm:2026-11-17",
+   "articles": [
+    {
+     "id": "cde8e67c-c634-488b-ac01-2e2170fd4ee7",
+     "title": "IQM and MQSC Demonstrate Open-Source Slurm 26.11 QPU Scheduling Using QDMI and Hierarchical Resources",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-17",
+     "relevance": 0.35,
+     "organisations": [
+      "iqm",
+      "mqsc"
+     ]
+    },
+    {
+     "id": "22c4b0f2-9de4-4d73-816f-57177f32bc75",
+     "title": "Alice & Bob Details QRMI and Slurm 26.11 Hierarchical Resource Integration for Cat-Qubit Systems at SC26",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-17",
+     "relevance": 0.8999999999999999,
+     "organisations": [
+      "alice & bob"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "slurm",
+    "organisations": [
+     "alice & bob",
+     "iqm",
+     "mqsc"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
    "trigger": "COLLISION",
    "fired_at": "2026-11-18",
    "key": "COLLISION:frontier+simulability:2026-11-18",
@@ -2672,6 +2843,58 @@
    "note": ""
   },
   {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-12-03",
+   "key": "CONVERGENCE:cuda-q:2026-12-03",
+   "articles": [
+    {
+     "id": "f3be8dc3-43b3-428e-b69c-2fbdc62c1b43",
+     "title": "Q-CTRL Launches Fire Opal FTQC Software Suite and Releases Open-Source Clifford+T Synthesizer for Qiskit and NVIDIA CUDA-Q",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-12-02",
+     "relevance": 0.7,
+     "organisations": [
+      "q-ctrl"
+     ]
+    },
+    {
+     "id": "6d9198c2-e7be-42a3-a5ba-f35021124192",
+     "title": "Quantum Machines Releases End-to-End Latency Telemetry for OPX1000 and NVIDIA CUDA-Q QEC Decoding Over NVQLink",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-12-02",
+     "relevance": 0.35,
+     "organisations": [
+      "quantum machines"
+     ]
+    },
+    {
+     "id": "d9c490d5-31c8-4819-91e9-c4c91887a1e0",
+     "title": "Welinq Benchmarks Fault-Tolerant Distributed Lattice Surgery and 10× Faster GPU Error Sampling with NVIDIA CUDA-Q",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-12-03",
+     "relevance": 0.35,
+     "organisations": [
+      "welinq"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "cuda-q",
+    "organisations": [
+     "q-ctrl",
+     "quantum machines",
+     "welinq"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
    "trigger": "COLLISION",
    "fired_at": "2026-12-05",
    "key": "COLLISION:factoring+toffoli:2026-12-05",
@@ -2801,6 +3024,58 @@
     "window_days": 14,
     "pair_cosine": 0.22,
     "echo_hint": false
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-12-06",
+   "key": "CONVERGENCE:proqure:2026-12-06",
+   "articles": [
+    {
+     "id": "98e799bb-e5eb-440a-8f67-57abcaa4ce15",
+     "title": "IonQ | IonQ Selected for UK ProQure Program to Build 256-Qubit System",
+     "source": "IonQ Blog",
+     "kind": "vendor",
+     "published_at": "2026-12-05",
+     "relevance": 1.0,
+     "organisations": [
+      "ionq"
+     ]
+    },
+    {
+     "id": "96557abc-1b4e-4e3b-b1c9-c1307d115630",
+     "title": "OQC Wins ProQure Contract to Test Quantum Error Correction and Algorithms",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-12-05",
+     "relevance": 1.0,
+     "organisations": [
+      "oqc"
+     ]
+    },
+    {
+     "id": "510f942e-2f99-4e33-9cb0-dbfa2e9ce14e",
+     "title": "Rigetti Secures £8.5 Million ($11.04 Million USD) UK ProQure Contract to Deploy 108-Qubit Chiplet Testbed",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-12-06",
+     "relevance": 1.0,
+     "organisations": [
+      "rigetti"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "proqure",
+    "organisations": [
+     "ionq",
+     "oqc",
+     "rigetti"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
    },
    "verdict": null,
    "note": ""
@@ -3623,6 +3898,48 @@
    "min_shared": 3,
    "fires": 23,
    "echoes": 3
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 3,
+   "window_days": 7,
+   "fires": 6,
+   "echoes": 18
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 3,
+   "window_days": 14,
+   "fires": 6,
+   "echoes": 18
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 3,
+   "window_days": 30,
+   "fires": 9,
+   "echoes": 18
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 4,
+   "window_days": 7,
+   "fires": 4,
+   "echoes": 11
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 4,
+   "window_days": 14,
+   "fires": 5,
+   "echoes": 11
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 4,
+   "window_days": 30,
+   "fires": 6,
+   "echoes": 12
   }
  ],
  "corpus": "/private/tmp/claude-501/-Users-mvm-Desktop-subvurs/8773bdf0-f653-43bb-9f61-778221f1cb23/scratchpad/manifest.json"

@@ -1,5 +1,5 @@
 {
- "preregistration_version": "2026-12-28.0",
+ "preregistration_version": "2026-12-28.1",
  "n_articles": 6265,
  "span_days": 251,
  "weeks": 35.9,
@@ -8,21 +8,24 @@
   "gap_suppressed_by_supply": 0,
   "collision_fires": 73,
   "collision_echoes": 11,
-  "total_fires": 73,
-  "fires_per_week": 2.04,
-  "acceptance_band_5_40": "OUTSIDE_BAND"
+  "convergence_fires": 11,
+  "convergence_echoes": 34,
+  "convergence_band_3_25": "ACCEPT",
+  "total_fires": 84,
+  "fires_per_week": 2.34,
+  "acceptance_band_5_40": "REJECT_TOO_LOOSE"
  },
  "weekly": {
-  "2026-W26": 2,
+  "2026-W26": 3,
   "2026-W27": 1,
   "2026-W28": 2,
   "2026-W29": 2,
   "2026-W32": 7,
   "2026-W33": 3,
-  "2026-W34": 1,
+  "2026-W34": 2,
   "2026-W35": 2,
-  "2026-W37": 2,
-  "2026-W38": 2,
+  "2026-W37": 3,
+  "2026-W38": 4,
   "2026-W39": 4,
   "2026-W40": 1,
   "2026-W41": 3,
@@ -30,11 +33,11 @@
   "2026-W43": 3,
   "2026-W44": 5,
   "2026-W45": 5,
-  "2026-W46": 4,
-  "2026-W47": 4,
+  "2026-W46": 5,
+  "2026-W47": 7,
   "2026-W48": 1,
-  "2026-W49": 4,
-  "2026-W50": 7,
+  "2026-W49": 5,
+  "2026-W50": 8,
   "2026-W51": 3
  },
  "fires": [
@@ -105,6 +108,48 @@
     "window_days": 14,
     "pair_cosine": 0.245,
     "echo_hint": true
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-06-24",
+   "key": "CONVERGENCE:braket:2026-06-24",
+   "articles": [
+    {
+     "id": "6614520a-c392-48c3-bf59-3f7e13519a2a",
+     "title": "AWS Deepens Strategic Collaboration with QuEra to Bring Fault-Tolerant Quantum Computing to Amazon Braket",
+     "source": "AWS Quantum Computing Blog",
+     "kind": "vendor",
+     "published_at": "2026-06-15",
+     "relevance": 1.0,
+     "organisations": [
+      "aws"
+     ]
+    },
+    {
+     "id": "00d09a77-04ba-4761-ac46-407175ec76b1",
+     "title": "Classiq and Hatch Advance Quantum Chemistry with AWS and Amazon Braket",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-06-24",
+     "relevance": 1.0,
+     "organisations": [
+      "classiq",
+      "hatch"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "braket",
+    "organisations": [
+     "aws",
+     "classiq",
+     "hatch"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
    },
    "verdict": null,
    "note": ""
@@ -1327,6 +1372,58 @@
    "note": ""
   },
   {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-08-21",
+   "key": "CONVERGENCE:fips 140-3:2026-08-21",
+   "articles": [
+    {
+     "id": "62bcd2a3-c9a2-40fd-9579-44bef5c5e1b5",
+     "title": "Eclypses Partners with Sterling to Deploy Payload-Level Post-Quantum Cryptography across Federal Systems",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-08-19",
+     "relevance": 0.55,
+     "organisations": [
+      "eclypses"
+     ]
+    },
+    {
+     "id": "1cf1f10f-e561-4c4e-8892-8e6867f19ffa",
+     "title": "Crypto4A Achieves World-First FIPS 140-3 Level 3 Validation for Quantum-Safe HSM Module",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-08-20",
+     "relevance": 0.55,
+     "organisations": [
+      "crypto4a"
+     ]
+    },
+    {
+     "id": "0feef230-75b6-466a-9718-b5eb02e6b166",
+     "title": "Crypto4A QASM Module Achieves FIPS 140-3 Level 3 Validation",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-08-21",
+     "relevance": 0.55,
+     "organisations": [
+      "crypto4a qasm"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "fips 140-3",
+    "organisations": [
+     "crypto4a",
+     "crypto4a qasm",
+     "eclypses"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
    "trigger": "COLLISION",
    "fired_at": "2026-08-28",
    "key": "COLLISION:cpu+megaquop:2026-08-28",
@@ -1579,6 +1676,58 @@
    "note": ""
   },
   {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-09-08",
+   "key": "CONVERGENCE:eurohpc:2026-09-08",
+   "articles": [
+    {
+     "id": "74aba484-65ad-4cda-97e0-55e0c02f82b7",
+     "title": "Sparrow Quantum Receives EuroHPC Funding for Photonic Quantum Project",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-08-26",
+     "relevance": 0.75,
+     "organisations": [
+      "sparrow"
+     ]
+    },
+    {
+     "id": "5a967047-1cf0-4a7f-bedd-36ba0706a720",
+     "title": "EuroHPC Joint Undertaking Selects 13 European QPU Startups for Quantum Grand Challenge",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-08-27",
+     "relevance": 0.35,
+     "organisations": [
+      "eurohpc"
+     ]
+    },
+    {
+     "id": "dcd98973-b0cb-4e61-856f-7bfa713f0c2f",
+     "title": "QUDORA Joins EuroHPC Quantum Grand Challenge With Near Field Quantum Control Project",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-09-08",
+     "relevance": 0.35,
+     "organisations": [
+      "qudora"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "eurohpc",
+    "organisations": [
+     "eurohpc",
+     "qudora",
+     "sparrow"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
    "trigger": "COLLISION",
    "fired_at": "2026-09-15",
    "key": "COLLISION:ftqc+qec:2026-09-15",
@@ -1637,6 +1786,90 @@
     "window_days": 14,
     "pair_cosine": 0.207,
     "echo_hint": false
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-09-15",
+   "key": "CONVERGENCE:cuda-q:2026-09-15",
+   "articles": [
+    {
+     "id": "478d1743-8957-4e8f-b23d-88ac6a7109e5",
+     "title": "Infleqtion Integrates qLDPC With NVIDIA CUDA-Q Logical",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-09-14",
+     "relevance": 1.0,
+     "organisations": [
+      "infleqtion"
+     ]
+    },
+    {
+     "id": "d6885d9f-7491-4062-b048-6b0221be34a8",
+     "title": "Quandela and NVIDIA Outline Photonic QPU Integration Architecture via NVQLink",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-09-15",
+     "relevance": 0.9500000000000001,
+     "organisations": [
+      "quandela",
+      "nvidia"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "cuda-q",
+    "organisations": [
+     "infleqtion",
+     "nvidia",
+     "quandela"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-09-15",
+   "key": "CONVERGENCE:nvqlink:2026-09-15",
+   "articles": [
+    {
+     "id": "22316626-f8e5-4d61-807a-9d550d73ff43",
+     "title": "Anyon Computing Unveils Open-Source Real-Time Control Plane Powered by NVIDIA NVQLink",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-09-15",
+     "relevance": 0.55,
+     "organisations": [
+      "anyon"
+     ]
+    },
+    {
+     "id": "d6885d9f-7491-4062-b048-6b0221be34a8",
+     "title": "Quandela and NVIDIA Outline Photonic QPU Integration Architecture via NVQLink",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-09-15",
+     "relevance": 0.9500000000000001,
+     "organisations": [
+      "quandela",
+      "nvidia"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "nvqlink",
+    "organisations": [
+     "anyon",
+     "nvidia",
+     "quandela"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
    },
    "verdict": null,
    "note": ""
@@ -3888,6 +4121,58 @@
    "note": ""
   },
   {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-11-14",
+   "key": "CONVERGENCE:quantum functions catalog:2026-11-14",
+   "articles": [
+    {
+     "id": "75a9579b-515e-403f-81a4-1576fee61634",
+     "title": "Q-CTRL Deploys Fire Opal Dynamics Simulator on IBM Quantum Functions, Achieving 12× Speedup on Nighthawk",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-12",
+     "relevance": 0.55,
+     "organisations": [
+      "q-ctrl"
+     ]
+    },
+    {
+     "id": "2438982c-de65-4fa2-bd5c-d538cd7c91cf",
+     "title": "Kipu Quantum Launches Rimay Quantum Feature Extraction in IBM Quantum Functions Catalog",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-13",
+     "relevance": 0.55,
+     "organisations": [
+      "kipu"
+     ]
+    },
+    {
+     "id": "4655a674-dddb-4dfb-b62b-94b077cfa969",
+     "title": "JIJ Launches SQOA Solver in IBM Quantum Functions Catalog to Tackle Combinatorial Optimization Beyond Qubit Counts",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-14",
+     "relevance": 1.0,
+     "organisations": [
+      "jij"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "quantum functions catalog",
+    "organisations": [
+     "jij",
+     "kipu",
+     "q-ctrl"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
    "trigger": "COLLISION",
    "fired_at": "2026-11-16",
    "key": "COLLISION:cross-platform+ghz:2026-11-16",
@@ -4017,6 +4302,90 @@
     "window_days": 14,
     "pair_cosine": 0.106,
     "echo_hint": false
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-11-17",
+   "key": "CONVERGENCE:hres:2026-11-17",
+   "articles": [
+    {
+     "id": "cde8e67c-c634-488b-ac01-2e2170fd4ee7",
+     "title": "IQM and MQSC Demonstrate Open-Source Slurm 26.11 QPU Scheduling Using QDMI and Hierarchical Resources",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-17",
+     "relevance": 0.35,
+     "organisations": [
+      "iqm",
+      "mqsc"
+     ]
+    },
+    {
+     "id": "22c4b0f2-9de4-4d73-816f-57177f32bc75",
+     "title": "Alice & Bob Details QRMI and Slurm 26.11 Hierarchical Resource Integration for Cat-Qubit Systems at SC26",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-17",
+     "relevance": 0.8999999999999999,
+     "organisations": [
+      "alice & bob"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "hres",
+    "organisations": [
+     "alice & bob",
+     "iqm",
+     "mqsc"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-11-17",
+   "key": "CONVERGENCE:slurm:2026-11-17",
+   "articles": [
+    {
+     "id": "cde8e67c-c634-488b-ac01-2e2170fd4ee7",
+     "title": "IQM and MQSC Demonstrate Open-Source Slurm 26.11 QPU Scheduling Using QDMI and Hierarchical Resources",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-17",
+     "relevance": 0.35,
+     "organisations": [
+      "iqm",
+      "mqsc"
+     ]
+    },
+    {
+     "id": "e794143e-8019-4bcf-9939-7b74a1833ac2",
+     "title": "Quantinuum Details Nexus Hybrid Workflow Runtime Integration with Slurm and OpenQSE at SC26",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-17",
+     "relevance": 0.55,
+     "organisations": [
+      "quantinuum"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "slurm",
+    "organisations": [
+     "iqm",
+     "mqsc",
+     "quantinuum"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
    },
    "verdict": null,
    "note": ""
@@ -4158,6 +4527,60 @@
     "window_days": 14,
     "pair_cosine": 0.371,
     "echo_hint": true
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-11-21",
+   "key": "CONVERGENCE:cuda-q:2026-11-21",
+   "articles": [
+    {
+     "id": "2e4a7341-0cae-4b0f-ab93-a70fe702600d",
+     "title": "QUDORA Integrates NVIDIA CUDA-Q into Its Quantum Software Development Kit",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-11-17",
+     "relevance": 0.7,
+     "organisations": [
+      "qudora"
+     ]
+    },
+    {
+     "id": "909b46e0-df7a-41f9-b87b-400f59f37dcf",
+     "title": "Quantum Machines Demonstrates Sub-Microsecond Surface-Code Decoding on OPX1000 Using NVIDIA CUDA-Q QEC and NVQLink",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-17",
+     "relevance": 0.35,
+     "organisations": [
+      "quantum machines"
+     ]
+    },
+    {
+     "id": "6a7e74ef-1d5d-4103-962c-f7bb07dd4ff2",
+     "title": "Quantum Motion and NVIDIA Integrate CUDA-Q Backend into QUICHE for End-to-End Quantum Chemistry Workflows",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-11-21",
+     "relevance": 0.35,
+     "organisations": [
+      "quantum motion",
+      "nvidia"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "cuda-q",
+    "organisations": [
+     "nvidia",
+     "quantum machines",
+     "quantum motion",
+     "qudora"
+    ],
+    "n_organisations": 4,
+    "window_days": 14
    },
    "verdict": null,
    "note": ""
@@ -4472,6 +4895,58 @@
     "window_days": 14,
     "pair_cosine": 0.155,
     "echo_hint": true
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-12-05",
+   "key": "CONVERGENCE:proqure:2026-12-05",
+   "articles": [
+    {
+     "id": "98e799bb-e5eb-440a-8f67-57abcaa4ce15",
+     "title": "IonQ | IonQ Selected for UK ProQure Program to Build 256-Qubit System",
+     "source": "IonQ Blog",
+     "kind": "vendor",
+     "published_at": "2026-12-05",
+     "relevance": 1.0,
+     "organisations": [
+      "ionq"
+     ]
+    },
+    {
+     "id": "a3e656ea-6771-43a6-bc74-0e756b2d51a3",
+     "title": "Aegiq Secures £14 Million Contract to Develop Quantum Computer For UK",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-12-05",
+     "relevance": 0.8999999999999999,
+     "organisations": [
+      "aegiq"
+     ]
+    },
+    {
+     "id": "24671459-1d0c-4124-a015-653aecdcb612",
+     "title": "Diraq Expands Into UK With £14 Million Quantum Computing Contract",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-12-05",
+     "relevance": 1.0,
+     "organisations": [
+      "diraq"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "proqure",
+    "organisations": [
+     "aegiq",
+     "diraq",
+     "ionq"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
    },
    "verdict": null,
    "note": ""
@@ -5158,6 +5633,58 @@
    "note": ""
   },
   {
+   "trigger": "CONVERGENCE",
+   "fired_at": "2026-12-13",
+   "key": "CONVERGENCE:nvqlink:2026-12-13",
+   "articles": [
+    {
+     "id": "6d9198c2-e7be-42a3-a5ba-f35021124192",
+     "title": "Quantum Machines Releases End-to-End Latency Telemetry for OPX1000 and NVIDIA CUDA-Q QEC Decoding Over NVQLink",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-12-02",
+     "relevance": 0.35,
+     "organisations": [
+      "quantum machines"
+     ]
+    },
+    {
+     "id": "0cc3eb27-e7ec-4146-aab5-72b958edd25d",
+     "title": "Quantinuum Demonstrates Real-Time GPU Decoding During Quantum Computation",
+     "source": "The Quantum Insider",
+     "kind": "press",
+     "published_at": "2026-12-02",
+     "relevance": 1.0,
+     "organisations": [
+      "quantinuum"
+     ]
+    },
+    {
+     "id": "3a849a62-284a-441c-937f-bcf5796886f6",
+     "title": "Qblox Reports 6.1 Microsecond GPU Round-Trip Latency With NVIDIA NVQLink and DGX Spark",
+     "source": "Quantum Computing Report",
+     "kind": "press",
+     "published_at": "2026-12-13",
+     "relevance": 0.8999999999999999,
+     "organisations": [
+      "qblox"
+     ]
+    }
+   ],
+   "evidence": {
+    "term": "nvqlink",
+    "organisations": [
+     "qblox",
+     "quantinuum",
+     "quantum machines"
+    ],
+    "n_organisations": 3,
+    "window_days": 14
+   },
+   "verdict": null,
+   "note": ""
+  },
+  {
    "trigger": "COLLISION",
    "fired_at": "2026-12-15",
    "key": "COLLISION:stabilization+twin-field:2026-12-15",
@@ -5557,6 +6084,48 @@
    "min_shared": 3,
    "fires": 39,
    "echoes": 7
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 3,
+   "window_days": 7,
+   "fires": 10,
+   "echoes": 30
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 3,
+   "window_days": 14,
+   "fires": 11,
+   "echoes": 34
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 3,
+   "window_days": 30,
+   "fires": 15,
+   "echoes": 42
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 4,
+   "window_days": 7,
+   "fires": 5,
+   "echoes": 23
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 4,
+   "window_days": 14,
+   "fires": 6,
+   "echoes": 24
+  },
+  {
+   "trigger": "CONVERGENCE",
+   "min_orgs": 4,
+   "window_days": 30,
+   "fires": 9,
+   "echoes": 29
   }
  ],
  "corpus": "/private/tmp/claude-501/-Users-mvm-Desktop-subvurs/8773bdf0-f653-43bb-9f61-778221f1cb23/scratchpad/raw_articles_dump_20261228.json"

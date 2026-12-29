@@ -164,8 +164,95 @@ def test_collision_requires_different_kinds_and_relevance() -> None:
 
 def test_backtest_report_shape_and_band() -> None:
     rep = run_backtest(_collision_corpus(with_baseline=False))
-    assert rep["preregistration_version"] == "2026-12-28.0"
+    assert rep["preregistration_version"] == "2026-12-28.1"  # v0.1 added CONVERGENCE
     assert rep["primary"]["collision_fires"] == 1 and rep["primary"]["gap_fires"] == 0
     assert rep["primary"]["acceptance_band_5_40"] == "REJECT_TOO_TIGHT"
     assert all(f["verdict"] is None for f in rep["fires"])
     assert any(s["trigger"] == "GAP" for s in rep["sweep"]) and any(s["trigger"] == "COLLISION" for s in rep["sweep"])
+
+
+# ---------------------------------------------------------------------------
+# Trigger 3 (v0.1): CONVERGENCE — pre-registration §10
+# ---------------------------------------------------------------------------
+
+from quantum_curator.intel.opportunity_gate import (  # noqa: E402
+    PREREGISTRATION_VERSION,
+    detect_convergence,
+    extract_organisations,
+    standards_in,
+)
+
+
+def test_preregistration_version_bumped_for_third_trigger() -> None:
+    assert PREREGISTRATION_VERSION == "2026-12-28.1"
+
+
+def test_extract_organisations_splits_and_normalises() -> None:
+    assert extract_organisations("IQM and MQSC Demonstrate Open-Source Slurm 26.11 QPU Scheduling", "Quantum Computing Report") == ["iqm", "mqsc"]
+    assert extract_organisations("Alice & Bob Details QRMI and Slurm Integration", "Quantum Computing Report") == ["alice & bob"]
+    assert extract_organisations("EuroHPC Joint Undertaking Selects 13 European QPU Startups", "Quantum Computing Report") == ["eurohpc"]
+    assert extract_organisations("IQM Quantum Computers Reports Q3 2026 Results", "The Quantum Insider") == ["iqm"]
+    assert extract_organisations("IonQ | IonQ Achieves Record 1 kHz Quantum Interconnect Speed", "IonQ Blog") == ["ionq"]
+    # vendor blog with an unparseable title still yields the vendor
+    assert extract_organisations("Using AI agents with Amazon Braket", "AWS Quantum Computing Blog") == ["aws"]
+    # no announcement verb → nothing
+    assert extract_organisations("Quantum computers keep breaking records", "The Quantum Insider") == []
+
+
+def test_standards_vocabulary_is_whole_word() -> None:
+    assert standards_in("QPUs scheduled via Slurm 26.11 HRES plugins") == ["slurm", "hres"]
+    assert standards_in("a new threshold for decoders") == []  # 'hres' inside 'threshold' must not match
+    assert standards_in("supports ML-KEM-768 hybrid key exchange") == []  # ml-kem-768 is a different token
+    assert standards_in("supports ML-KEM in TLS 1.3") == ["ml-kem", "tls 1.3"]
+
+
+def _press(i: str, title: str, day: int, source: str = "Quantum Computing Report", rel: float = 0.7) -> Article:
+    return _a(i, title, "summary", source, day, rel)
+
+
+def test_convergence_fires_on_three_orgs_in_window_and_dedups_followers() -> None:
+    arts = _ambient() + [
+        _press("c1", "VendorA Integrates Processors Into Slurm 26.11 Scheduling", day=0),
+        _press("c2", "VendorB Details QRMI and Slurm Integration for Cat Qubits", day=3),
+        _press("c3", "VendorC Demonstrates Slurm HRES Plugin for Neutral Atoms", day=9),
+        _press("c4", "VendorD Joins Slurm QPU Scheduling Effort", day=20),  # inside dedup window → echo
+    ]
+    fires, echoes = detect_convergence(arts)
+    slurm = [f for f in fires if f.evidence["term"] == "slurm"]
+    assert len(slurm) == 1
+    f = slurm[0]
+    assert f.fired_at == (T0 + timedelta(days=9)).date().isoformat()
+    assert f.evidence["n_organisations"] == 3 and set(f.evidence["organisations"]) == {"vendora", "vendorb", "vendorc"}
+    assert any(e.evidence["term"] == "slurm" for e in echoes)
+
+
+def test_convergence_needs_three_distinct_orgs_within_window() -> None:
+    two = _ambient() + [
+        _press("c1", "VendorA Integrates Processors Into Slurm Scheduling", day=0),
+        _press("c2", "VendorA Expands Slurm Integration", day=2),  # same org twice
+        _press("c3", "VendorB Details Slurm Integration", day=3),
+    ]
+    assert detect_convergence(two)[0] == []
+    spread = _ambient() + [
+        _press("c1", "VendorA Integrates Processors Into Slurm Scheduling", day=0),
+        _press("c2", "VendorB Details Slurm Integration", day=10),
+        _press("c3", "VendorC Demonstrates Slurm Plugin", day=25),  # third org outside 14 d of the first
+    ]
+    assert detect_convergence(spread)[0] == []
+    assert len(detect_convergence(spread, window_days=30)[0]) == 1
+
+
+def test_convergence_ignores_research_and_low_relevance() -> None:
+    arts = _ambient() + [
+        _press("c1", "VendorA Integrates Processors Into Slurm Scheduling", day=0),
+        _press("c2", "VendorB Details Slurm Integration", day=3),
+        _a("r1", "VendorC Demonstrates Slurm Plugin", "summary", "arXiv Quantum Physics", 5, 0.9),  # research kind
+        _press("c4", "VendorD Announces Slurm Support", day=6, rel=0.2),  # below relevance floor
+    ]
+    assert detect_convergence(arts)[0] == []
+
+
+def test_backtest_report_carries_convergence_fields() -> None:
+    rep = run_backtest(_collision_corpus(with_baseline=False))
+    assert "convergence_fires" in rep["primary"] and "convergence_band_3_25" in rep["primary"]
+    assert any(s["trigger"] == "CONVERGENCE" for s in rep["sweep"])
