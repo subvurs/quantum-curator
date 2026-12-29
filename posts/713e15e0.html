@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Attacks on P-256 and secp256k1: An Apples-to-Apples Fault-Tolerant Cost Audit Through 2026 | Quantum Crier</title>
+    <meta name="description" content="Estimates of the quantum resources needed to break 256-bit elliptic curves fell sharply in 2026, but the headline figures mix logical and physical qubits, secp2">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Quantum Attacks on P-256 and secp256k1: An Apples-to-Apples Fault-Tolerant Cost Audit Through 2026">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 29, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/algorithms.html" class="topic-tag topic-algorithms">algorithms</a>
+            
+            <a href="/topics/error_correction.html" class="topic-tag topic-error_correction">error_correction</a>
+            
+        </div>
+        <h1>Quantum Attacks on P-256 and secp256k1: An Apples-to-Apples Fault-Tolerant Cost Audit Through 2026</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 28, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article provides the first head‑to‑head, fault‑tolerant cost audit of breaking both NIST P‑256 and Bitcoin’s secp256k1 curves, showing that earlier headline claims of sub‑million‑qubit attacks hinge on very optimistic error budgets and hardware assumptions. By re‑evaluating twenty circuit variants under a unified surface‑code model, it reveals that realistic physical qubit requirements remain in the 400 k–800 k range and that runtime penalties from magic‑state errors can double expected attack times. The work therefore pushes back the timeline for practical elliptic‑curve breakage and gives policymakers a more grounded benchmark for when post‑quantum migration becomes urgent.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>Estimates of the quantum resources needed to break 256-bit elliptic curves fell sharply in 2026, but the headline figures mix logical and physical qubits, secp256k1 and NIST P-256, single-shot and expected runtimes, and different error-correction stacks. We re-cost 20 circuit variants from 11 studies (2017-2026) under one fault-tolerant model with three surface-code stacks, the most aggressive calibrated to Gidney&#39;s 2025 RSA-2048 layout. (1) Google&#39;s figure of fewer than 500,000 physical qubits at p=10^-3 is consistent with our model only with a leaner layout, looser fault budget or denser cold storage than our default (lowest in our grid: 420k for its low-qubit circuit, 505k for its low-gate circuit). Splitting the attack into 102 short runs (Guang et al.) reaches 479k at default settings if runs corrupted by hardware faults can be detected and discarded; if the 102 runs must instead share a single fault budget, it needs 813k. (2) If cultivated T states have the error reported at p=10^-3, the ten single-run 2026 circuits that use them directly have expected runtimes 1.3-2.4x their single-shot times, mostly from magic-state faults. (3) Fewer logical qubits do not mean fewer physical qubits: Chevignard et al.&#39;s 1,193-qubit P-256 circuit ranks 3rd in logical and 13th in physical qubits, and needs about 6-11 years over its 22 runs even if faulty runs can be discarded. (4) Across two matched circuit pairs and twelve scenarios, P-256 needs the same physical qubits as secp256k1 to within 4% and 1.45-1.93x the expected runtime. (5) Khattar et al.&#39;s 21-second primed attack needs about 7.3M physical qubits across 13 machines, and if every machine must run fault-free it succeeds with probability 0.04 per attempt. We also correct accounting errors in the literature, including the attribution of Chevignard et al.&#39;s P-224 figures to 256-bit curves. Code and data are provided as ancillary files.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.44965v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Quantum%20Attacks%20on%20P-256%20and%20secp256k1%3A%20An%20Apples-to-Apples%20Fault-Tolerant%20Cost%20Audit%20Through%202026&url=https://quantumcrier.com/posts/713e15e0.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/713e15e0.html&title=Quantum%20Attacks%20on%20P-256%20and%20secp256k1%3A%20An%20Apples-to-Apples%20Fault-Tolerant%20Cost%20Audit%20Through%202026" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

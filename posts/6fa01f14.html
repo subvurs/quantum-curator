@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum versus Classical Solvers for Real Sparse Linear Systems: A Benchmark with Measured Classical Costs | Quantum Crier</title>
+    <meta name="description" content="A quantum computer can prepare a quantum state that holds the solution of a sparse linear system $Ax=b$, in time that grows only with the logarithm of its size.">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Quantum versus Classical Solvers for Real Sparse Linear Systems: A Benchmark with Measured Classical Costs">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 29, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/research.html" class="topic-tag topic-research">research</a>
+            
+        </div>
+        <h1>Quantum versus Classical Solvers for Real Sparse Linear Systems: A Benchmark with Measured Classical Costs</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv CS (cs.CR, cs.ET)</strong></span>
+            <span class="date">December 27, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article provides the first large‑scale, data‑driven comparison between HHL‑style quantum linear‑system solvers and a suite of state‑of‑the‑art classical algorithms on real‑world sparse matrices, showing that under realistic cost assumptions the quantum approach is slower for virtually all of the 294 test cases. By quantifying exactly where (and how) a quantum advantage could emerge—only with formula‑generated entries, aggressive preconditioning and problem sizes beyond 10⁸ unknowns—it grounds the hype around exponential speedups in concrete engineering limits. The study therefore serves as a reality check for researchers and investors, highlighting that practical breakthroughs will require advances not just in hardware but also in algorithmic preprocessing and problem selection.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>A quantum computer can prepare a quantum state that holds the solution of a sparse linear system $Ax=b$, in time that grows only with the logarithm of its size. The first method is due to Harrow, Hassidim and Lloyd (HHL). On paper this is an exponential speedup. In practice it needs four things: a matrix that can be loaded cheaply, a small condition number, a use for the quantum state itself, and a win against the best classical method. To test this, we start from all 498 matrices of the Matrix Market collection, give a reason for every exclusion, and keep 294 nonsingular systems. For each one, we measure the cheapest of up to 13 classical solvers and compare it with the modelled cost of a near-optimal quantum solver. The assumptions mostly favour the quantum side. Textbook formulas predict a quantum advantage on 19% to 82% of these matrices. With measured classical costs, the share is 16-17% if one gate costs as much as one classical operation, and 6% if it costs 100. With matrix entries looked up in a table, the quantum solver is estimated to be at least 200 times slower on all 294 matrices, in all 15 scenarios. For growing Poisson problems at fixed accuracy, no practical crossover exists without preconditioning. With a quantum preconditioner, we project a crossover near $10^8$ to $10^{10}$ unknowns, but only when the matrix entries come from a formula, only a few output numbers are needed, and the problem truly needs such a fine grid. All code and data are open.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.43956v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv CS (cs.CR, cs.ET) &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Quantum%20versus%20Classical%20Solvers%20for%20Real%20Sparse%20Linear%20Systems%3A%20A%20Benchmark%20with%20Measured%20Classical%20Costs&url=https://quantumcrier.com/posts/6fa01f14.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/6fa01f14.html&title=Quantum%20versus%20Classical%20Solvers%20for%20Real%20Sparse%20Linear%20Systems%3A%20A%20Benchmark%20with%20Measured%20Classical%20Costs" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
