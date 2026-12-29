@@ -32,7 +32,7 @@ def load_corpus(path: Path) -> list:
     return arts
 
 
-def review_sheet(report: dict, corpus_label: str) -> str:
+def review_sheet(report: dict, corpus_label: str, provisional: dict | None = None) -> str:
     p = report["primary"]
     lines = [
         f"# Opportunity gate backtest — {corpus_label}",
@@ -54,8 +54,8 @@ def review_sheet(report: dict, corpus_label: str) -> str:
         "overall cosine ≥ 0.35 — on Corpus A that marked one story told twice (paper + its",
         "write-up, vendor blog + press release). Judge those too; they are listed last.",
         "",
-        "| # | Fired | Trigger | Echo hint | Articles (date · source · kind · title) | Evidence | Verdict |",
-        "|---|---|---|---|---|---|---|",
+        "| # | Fired | Trigger | Echo hint | Articles (date · source · kind · title) | Evidence | Claude (provisional) | Verdict |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     ordered = sorted(report["fires"], key=lambda f: (bool(f["evidence"].get("echo_hint")), f["fired_at"]))
     for i, f in enumerate(ordered, 1):
@@ -76,7 +76,9 @@ def review_sheet(report: dict, corpus_label: str) -> str:
         else:
             rp = ev["rare_pairs"][0]
             evs = f"rare pair {rp['terms'][0]} + {rp['terms'][1]} (baseline {rp['baseline_docs_180d']} docs/180 d); pair cosine {ev.get('pair_cosine', '?')}; shared: {', '.join(ev['shared_terms'][:6])}"
-        lines.append(f"| {i} | {f['fired_at']} | {f['trigger']} | {hint} | {arts} | {evs} |  |")
+        prov = (provisional or {}).get(f["key"])
+        ptxt = f"{prov['read']} — {prov['why']}" if prov else ""
+        lines.append(f"| {i} | {f['fired_at']} | {f['trigger']} | {hint} | {arts} | {evs} | {ptxt} |  |")
     lines += ["", "## Weekly fire counts", "", "| week | fires |", "|---|---|"]
     lines += [f"| {w} | {c} |" for w, c in report["weekly"].items()]
     lines += ["", "## Sensitivity sweep (reported, never chosen from)", "", "| trigger | params | fires | suppressed/echoes |", "|---|---|---|---|"]
@@ -95,13 +97,15 @@ def main() -> int:
     ap.add_argument("corpus", type=Path)
     ap.add_argument("--out", type=Path, required=True, help="Output path stem (writes .json and .md)")
     ap.add_argument("--label", default=None)
+    ap.add_argument("--provisional", type=Path, default=None, help="JSON {fire key: {read, why}} merged into a 'Claude (provisional)' column; never a filter")
     args = ap.parse_args()
     arts = load_corpus(args.corpus)
     report = run_backtest(arts)
     report["corpus"] = str(args.corpus)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     Path(str(args.out) + ".json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    Path(str(args.out) + ".md").write_text(review_sheet(report, args.label or args.corpus.name), encoding="utf-8")
+    provisional = json.loads(args.provisional.read_text(encoding="utf-8")) if args.provisional else None
+    Path(str(args.out) + ".md").write_text(review_sheet(report, args.label or args.corpus.name, provisional), encoding="utf-8")
     p = report["primary"]
     print(
         f"{len(arts)} articles, {report['weeks']} weeks: GAP {p['gap_fires']} (+{p['gap_suppressed_by_supply']} suppressed), "
