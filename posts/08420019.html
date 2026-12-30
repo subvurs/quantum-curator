@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Quantum and Chaotic Cryptographic Random Number Generator: KURNAZ-32 | Quantum Crier</title>
+    <meta name="description" content="Quantum Random Number Generators (QRNGs) provide physical unpredictability and true randomness; in this study, we took measurements of uniform superposition sta">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Hybrid Quantum and Chaotic Cryptographic Random Number Generator: KURNAZ-32">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 30, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+            <a href="/topics/research.html" class="topic-tag topic-research">research</a>
+            
+        </div>
+        <h1>Hybrid Quantum and Chaotic Cryptographic Random Number Generator: KURNAZ-32</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv CS (cs.CR, cs.ET)</strong></span>
+            <span class="date">December 29, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article demonstrates a practical way to sidestep the noise‑induced entropy loss that plagues QRNGs on today’s NISQ processors by feeding quantum‑generated seed bits into a high‑dimensional chaotic map, thereby amplifying raw randomness without additional quantum measurements. By implementing the hybrid KURNAZ‑32 scheme on an IBM heavy‑hex device and passing both NIST SP 800‑90B entropy tests and SP 800‑22 statistical suites, the authors show that even modestly sized quantum circuits can produce cryptographically strong streams suitable for secure key generation or Monte‑Carlo simulations. The work highlights a promising blueprint for integrating noisy quantum hardware with classical chaos to meet real‑world security demands while acknowledging that residual non‑IID behavior still requires careful post‑processing.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>Quantum Random Number Generators (QRNGs) provide physical unpredictability and true randomness; in this study, we took measurements of uniform superposition states on Quantum Processing Units (QPUs) to generate quantum seeds. However, QPUs face hardware restrictions, such as decoherence, one- and two-qubit gate errors, and readout errors, that degrade quantum behavior in the Noisy Intermediate-Scale Quantum (NISQ) era. Conversely, chaotic systems are deterministic sources that offer rapid statistical mixing but lose physical unpredictability if initial conditions are known. To resolve both limitations simultaneously, this paper presents a quantum-chaotic hybrid framework, KURNAZ-32, on an IBM heavy-hex processor. The quantum circuit consists of eight physically connected Hadamard-Controlled-NOT (CNOT) pairs, each separated by at least one passive qubit. This study is part of a broader project and the CNOT gate measurements belong to another experiment on the same circuit. To avoid additional quantum measurement costs, CNOT measurements are included in the circuit but excluded in this paper. These seed chunks were then fed into a 4D chaotic map, expanding each 1 MiB stream to 32 MiB. Evaluations were conducted via NIST SP 800-90B for independent and identically distributed (IID)/non-IID track decision and entropy estimation, and NIST SP 800-22 Rev. 1a for statistical randomness. Raw data were shown to be non-IID in two of the four samples with a Min-Entropy estimate sample mean of 7.3396 bits/byte (worst-case 7.3301 bits/byte). After the chaotic layer, the data passed IID tests in 125/128 chunks and achieved a Most Common Value estimate sample mean of 7.8811 bits/byte, a sufficient estimate for IID sources, providing high-entropy IID random numbers.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.46345v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv CS (cs.CR, cs.ET) &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Hybrid%20Quantum%20and%20Chaotic%20Cryptographic%20Random%20Number%20Generator%3A%20KURNAZ-32&url=https://quantumcrier.com/posts/08420019.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/08420019.html&title=Hybrid%20Quantum%20and%20Chaotic%20Cryptographic%20Random%20Number%20Generator%3A%20KURNAZ-32" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
