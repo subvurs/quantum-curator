@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallel, information-efficient characterization of qubit coherence, frequency offset and gate error with calibrated uncertainties and drift detection | Quantum Crier</title>
+    <meta name="description" content="Quantum computer performance is strongly dependent on the properties of individual qubits. Providers typically publish calibration data describing such properti">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Parallel, information-efficient characterization of qubit coherence, frequency offset and gate error with calibrated uncertainties and drift detection">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 31, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/simulation.html" class="topic-tag topic-simulation">simulation</a>
+            
+        </div>
+        <h1>Parallel, information-efficient characterization of qubit coherence, frequency offset and gate error with calibrated uncertainties and drift detection</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 30, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article introduces Quantum Canary, an open‑source framework that extracts T₁, T₂, T₂*, frequency offset and single‑qubit gate error with calibrated uncertainties in a single job using only 8,640 shots per qubit—an order of magnitude fewer resources than IBM’s standard Qiskit Experiments. By providing rapid drift detection and health status for every qubit, it addresses the pressing need for up‑to‑date calibration data on noisy intermediate‑scale devices, enabling more frequent error‑mitigation updates without monopolising device time. The results show comparable or better accuracy across most parameters, though a 10–14 % discrepancy in gate‑error estimates highlights that further cross‑validation will be important as the method moves toward routine use.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>Quantum computer performance is strongly dependent on the properties of individual qubits. Providers typically publish calibration data describing such properties at a set point in time, but qubits have been observed to drift over minutes or hours, meaning published values may no longer reflect the device&#39;s current state. Quantifying and verifying these changes is important for characterization and for experiments that rely on a stable noise model, but many characterization methods remain resource intensive. We introduce Quantum Canary, an open-source framework that uses 74 circuits and 8,640 shots per qubit to estimate $T_1$, $T_2$, $T_2^*$, frequency offset $Δω$, and single-qubit gate error $\varepsilon$. It reports an uncertainty for each estimate and a health status per qubit, while executing in one job on an IBM QPU. In simulations with realistic noise, its $2σ$ intervals contained the true values for 91.6-97.8% of qubits across nearly all tested parameters. Canary matched or outperformed IBM&#39;s Qiskit Experiments (QE) for seven of eight parameter-platform comparisons, with QE as configured in IBM&#39;s tutorial and QE&#39;s documentation using 92,000 shots per qubit. Across all 154 operational qubits of an IBM Heron r2 processor, Canary&#39;s $T_1$ agreed with QE&#39;s estimate once QE&#39;s decay floor was fixed, and on average Canary&#39;s $T_2$ and $Δω$ estimates agreed with QE&#39;s. However, Canary&#39;s and fixed-floor QE&#39;s $\varepsilon$ differed by 10-14%. With its default randomized benchmarking analysis, QE&#39;s estimated gate error was 3.9 times IBM&#39;s calibrated value; with the decay floor fixed it was 1.1 times, and Canary&#39;s estimate was 0.96 times. Canary used 15 s of QPU time compared with QE&#39;s 63 s. On IonQ Forte-1, Canary&#39;s median gate-error estimate was consistent with IonQ&#39;s published value, and per-ion estimates revealed a fourfold difference between ions.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.48607v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Parallel%2C%20information-efficient%20characterization%20of%20qubit%20coherence%2C%20frequency%20offset%20and%20gate%20error%20with%20calibrated%20uncertainties%20and%20drift%20detection&url=https://quantumcrier.com/posts/f344aee8.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/f344aee8.html&title=Parallel%2C%20information-efficient%20characterization%20of%20qubit%20coherence%2C%20frequency%20offset%20and%20gate%20error%20with%20calibrated%20uncertainties%20and%20drift%20detection" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

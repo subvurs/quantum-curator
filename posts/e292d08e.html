@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Exponential Memory Hierarchy in Quantum Learning: Causal Limits on Qubit Reuse | Quantum Crier</title>
+    <meta name="description" content="Quantum learning can benefit exponentially from quantum memory, measured by the total number of working qubits in the processor. Yet many analyses of this advan">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="An Exponential Memory Hierarchy in Quantum Learning: Causal Limits on Qubit Reuse">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 31, 2026</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+        </div>
+        <h1>An Exponential Memory Hierarchy in Quantum Learning: Causal Limits on Qubit Reuse</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 30, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article shows that even when a quantum processor can reset registers, the amount of working qubits still creates an exponential gap in how many copies are needed to learn multipartite‑entanglement properties. The result ties together three hot topics—quantum memory, learning algorithms, and causal information flow—and explains why scaling up coherent memory is more than just adding raw qubits; it can collapse sample complexity from exponential to constant for a broad class of tasks. For hardware designers and sensor developers, the work provides a clear quantitative incentive to build processors with larger, non‑volatile quantum registers rather than relying on frequent resets, while also warning that causality constraints will limit any shortcut that ignores memory bandwidth.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>Quantum learning can benefit exponentially from quantum memory, measured by the total number of working qubits in the processor. Yet many analyses of this advantage limit the number of copies per joint measurement, leaving the processor size implicit. By resetting some registers while preserving others, a processor of fixed width can coherently process arbitrarily many copies. We show that an exponential hierarchy in quantum memory persists even with unlimited state resets. For every fixed integer $k\geq3$, we construct a multipartite entanglement monotone of $n$-qubit pure states whose estimation at fixed accuracy and confidence requires only a constant number of copies with $kn$ working qubits, but $2^{Θ_k(ηn)}$ copies with $\lfloor(k-η)n\rfloor$ qubits for any fixed $0&lt;η\leq1$. We trace this hierarchy to causality, which requires all quantum information needed to compare earlier and later copies to pass through the limited memory retained between arrivals. To isolate the role of causality, we keep the input sequence fixed and show that coherent control of the reset order alone reduces the sample complexity from exponential to constant with just $n+1$ working qubits accessible to the learner. With causality restrictions, the exponential memory hierarchy extends beyond estimating a single monotone to recognizing multipartite entanglement structure. Quantum memory thus provides a quantitative link among multipartite entanglement, quantum learning, and causality.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.48722v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=An%20Exponential%20Memory%20Hierarchy%20in%20Quantum%20Learning%3A%20Causal%20Limits%20on%20Qubit%20Reuse&url=https://quantumcrier.com/posts/e292d08e.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/e292d08e.html&title=An%20Exponential%20Memory%20Hierarchy%20in%20Quantum%20Learning%3A%20Causal%20Limits%20on%20Qubit%20Reuse" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
