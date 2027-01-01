@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Quantum Memory for Low-Weight Pauli Estimation | Quantum Crier</title>
+    <meta name="description" content="To estimate all $M = 3^w \binom{n}{w}$ weight-$w$ Pauli expectations of an $n$-qubit state to error $ε$, classical shadows use $Θ(3^w \ln M / ε^2)$ copies with ">
+    <meta name="author" content="Mark Eatherly">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Linear Quantum Memory for Low-Weight Pauli Estimation">
+    <meta property="og:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantumcrier.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Quantum Crier">
+    <meta name="twitter:description" content="Daily curated quantum computing news and insights by Mark Eatherly">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="Quantum Crier RSS Feed" href="/feed.xml">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    
+
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="site-logo">
+                    <span class="logo-text">Quantum Crier</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; January 01, 2027</span>
+                </a>
+                <nav class="main-nav">
+                    <a href="/">Home</a>
+                    <a href="/topics/">Topics</a>
+                    <a href="/archive/">Archive</a>
+                    <a href="/digests/">Summaries</a>
+                    <a href="/search.html">Search</a>
+                    <a href="/about.html">About</a>
+                    <a href="/feed.xml" class="rss-link" title="RSS Feed">RSS</a>
+                    <a href="https://subvurs.github.io/qrater" title="Interactive Dashboard">Qrater</a>
+                    <a href="https://icqubit.com" title="Q-day Clock — a reading of public CRQC evidence">Q-day Clock</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            
+<article class="post-full">
+    <header class="post-header">
+        <div class="post-topics">
+            
+            <a href="/topics/hardware.html" class="topic-tag topic-hardware">hardware</a>
+            
+            <a href="/topics/sensing.html" class="topic-tag topic-sensing">sensing</a>
+            
+        </div>
+        <h1>Linear Quantum Memory for Low-Weight Pauli Estimation</h1>
+        <div class="post-meta-full">
+            <span class="source">Source: <strong>arXiv Quantum Physics</strong></span>
+            <span class="date">December 31, 2026</span>
+            <span class="curator">Curated by <strong>Mark Eatherly</strong></span>
+        </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <section class="curator-take">
+            <h2>Curator's Take</h2>
+            <p class="ai-kicker">AI Commentary</p>
+            <blockquote class="commentary">
+                This article closes a long‑standing gap between zero‑memory classical‑shadow methods and full‑memory Bell sampling by showing how a modest quantum register can dramatically cut the number of state copies needed for low‑weight Pauli estimation. By introducing “partial Bell sampling” and proving matching upper and lower bounds—including a noisy Hausdorff‑Young inequality—the authors demonstrate that sublinear memory (as small as Θ((n/w)·ln 1/ε)) already yields constant‑factor savings, and larger registers give polynomial improvements, which is highly relevant for near‑term devices with limited qubit storage. The results reshape the trade‑off landscape for quantum tomography and sensing, suggesting practical protocols that approach optimal sample complexity without requiring full‑scale quantum memory, though the asymptotic gains still depend on the weight w remaining logarithmic in n.
+            </blockquote>
+            <p class="curator-attr">&mdash; Mark Eatherly</p>
+        </section>
+
+        <section class="article-summary">
+            <h2>Summary</h2>
+            <p>To estimate all $M = 3^w \binom{n}{w}$ weight-$w$ Pauli expectations of an $n$-qubit state to error $ε$, classical shadows use $Θ(3^w \ln M / ε^2)$ copies with zero memory, whereas Bell sampling uses $O(\ln M / ε^4)$ copies with a full $n$-qubit memory. Between these extremes, the memory threshold for $w = O(\ln n)$ has remained open. We introduce partial Bell sampling, a two-copy reset protocol with $k$ memory qubits that stores a random $k$-qubit subset of one copy for Bell measurement against the next and measures the remaining qubits of both copies in the same random local basis. Matching these local bases yields $O(3^w \ln M / (G(k)ε^4))$ copies with $G(k) \approx (1 + 2k/n)^w$, giving constant-factor savings at $k = Θ((n/w)\ln(1/ε))$ and polynomial savings at $k = Θ(n)$. In the two-copy reset model, we prove a noisy Hausdorff-Young inequality, $\mathbb{E}_Σ|\langle T, ΣT Σ\rangle_n|^2 \le \|T\|_{p(q)}^4$, yielding a matching lower bound $Ω(3^w \min\{ε^{-2}, ε^{-4} G(k)^{-1}\})$ and settling two-copy reset complexity up to $\ln M$. For indefinitely persistent memory with arbitrary adaptive instruments and unlimited classical storage, prior resolvent bounds stall at a Gram wall $2^k \approx \binom{n}{w}$. We bypass this wall via an undamped midpoint backward potential, a purified Schatten-$L_1$ transfer bound, and a sharp quantum spectral-ball inequality. For $w = Θ(\ln n)$ and fixed or polynomially small $ε$, every sublinear persistent memory $k = o(n)$ requires at least $3^w n^{-o(1)}/ε^2$ copies, so polynomial savings require linear memory $k = Θ(n)$. We also give explicit constant-factor bounds up to $k \asymp (n\ln w)/w^2$ and show via Hamming-ball states that this scale is the limit of single-step linear-profile bounds.</p>
+        </section>
+
+        <div class="read-original">
+            <a href="https://arxiv.org/abs/2612.50492v1" class="btn btn-primary" target="_blank" rel="noopener">
+                Read Full Article at arXiv Quantum Physics &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-section">
+            <h3>Share This Article</h3>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=Linear%20Quantum%20Memory%20for%20Low-Weight%20Pauli%20Estimation&url=https://quantumcrier.com/posts/28d98ab6.html" target="_blank" rel="noopener" class="share-btn twitter">Twitter</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://quantumcrier.com/posts/28d98ab6.html&title=Linear%20Quantum%20Memory%20for%20Low-Weight%20Pauli%20Estimation" target="_blank" rel="noopener" class="share-btn linkedin">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">&larr; Back to Home</a>
+        </div>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Curated by <strong>Mark Eatherly</strong></p>
+                    <p class="footer-tagline">Daily curated quantum computing news and insights by Mark Eatherly</p>
+                </div>
+                <div class="footer-links">
+                    
+                    <div class="social-links">
+                        
+                        <a href="https://bsky.app/profile/markeatherly.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+                        
+                    </div>
+                    
+                    <p class="copyright">&copy; 2027 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Broken images collapse their reserved photo space entirely
+        // (2026-07-17): hide the container and fix layout classes so the
+        // text column reflows to full width.
+        document.querySelectorAll('.hero-image img, .featured-image img, .compact-thumbnail img, .post-hero-image img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                this.parentElement.style.display = 'none';
+                var hero = this.closest('.hero-article');
+                if (hero) { hero.classList.remove('has-image'); }
+                var card = this.closest('.featured-card');
+                if (card) { card.classList.add('no-image'); }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

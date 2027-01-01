@@ -32,7 +32,7 @@
             <div class="header-content">
                 <a href="/" class="site-logo">
                     <span class="logo-text">Quantum Crier</span>
-                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; December 31, 2026</span>
+                    <span class="masthead-dateline">Daily curated quantum computing news and insights by Mark Eatherly &middot; January 01, 2027</span>
                 </a>
                 <nav class="main-nav">
                     <a href="/">Home</a>
@@ -58,30 +58,25 @@
             <a href="/">Home</a> &raquo; <a href="/topics/">Topics</a> &raquo;
         </nav>
         <h1>research</h1>
-        <p class="page-subtitle">289 curated articles</p>
+        <p class="page-subtitle">288 curated articles</p>
     </header>
 
     
     
-    <article class="featured-card featured-card--wide" style="margin-bottom: var(--space-xl);">
-        
-        <div class="featured-image">
-            <img src="https://eprint.iacr.org/img/iacrlogo.png" alt="" loading="eager"
-                 onerror="this.closest('.featured-card').classList.add('no-image');this.parentElement.style.display='none'">
-        </div>
+    <article class="featured-card featured-card--wide no-image" style="margin-bottom: var(--space-xl);">
         
         <div class="featured-content">
             <h3 class="post-title">
-                <a href="/posts/f5098167.html">SoK: Post-Quantum Electronic Voting</a>
+                <a href="/posts/2f5a6812.html">Logarithmic-depth quantum circuits for symmetric functions on a tree</a>
             </h3>
-            <p class="post-summary">Ballots published today may be decrypted by a quantum computer in the future, so electronic voting needs post-quantum privacy long before such a computer exists. While post-quantum cryptography is now being standardized and deployed, post-quantum electronic voting remains a research topic, but it ha...</p>
+            <p class="post-summary">With all-to-all connectivity, unitary circuits can evaluate any symmetric Boolean function exactly in logarithmic depth. On a nearest-neighbor chain or square grid, propagation delays rule out this depth for every nonconstant function. This paper shows that a perfect binary tree retains logarithmic ...</p>
             <div class="post-commentary">
-                <blockquote>This Systematization of Knowledge paper shines a light on an emerging gap: as post‑quantum cryptography moves toward standardisation, the voting infrastructure that underpins democratic societies still lacks vetted, quantum‑resistant protocols. By cataloguing 55 works, classifying them by hardness assumption, tally method and trust model, and benchmarking six lattice‑based implementations, the authors expose both promising candidates and hidden flaws in current designs. The focus on lattice schemes—by far the most mature post‑quantum building blocks for e‑voting—gives developers concrete reference code and a clearer picture of realistic performance costs. Readers should keep in mind that many protocols remain prototype‑level and their scalability or security under real‑world election pressures is still an open question.</blockquote>
+                <blockquote>This article shows that a perfect binary‑tree layout—common in many modular quantum processors—can evaluate any nontrivial symmetric Boolean function in optimal O(log n) depth using only nearest‑neighbor two‑qubit gates, closing the gap between the all‑to‑all ideal and the grid’s linear‑depth limitation. By leveraging a Fourier‑based construction with modest ancilla overhead, the authors achieve asymptotically minimal size and depth while remaining compatible with Clifford+T fault‑tolerant gate sets, making the result immediately relevant for near‑term architectures that favor tree‑like routing. The breakthrough paves the way for faster implementations of subroutines such as majority voting, error‑detecting checks, and certain amplitude‑amplification steps, which often dominate runtime in larger algorithms. Readers should note, however, that the depth advantage comes with a linear‑size trade‑off and requires careful management of borrowed qubits during routing and uncomputation.</blockquote>
             </div>
             <div class="post-meta">
-                <span class="post-source">IACR ePrint</span>
-                <span class="post-date">December 30, 2026</span>
-                <a href="https://eprint.iacr.org/2026/3709" class="post-link" target="_blank" rel="noopener">Read Original &rarr;</a>
+                <span class="post-source">arXiv Quantum Physics</span>
+                <span class="post-date">December 31, 2026</span>
+                <a href="https://arxiv.org/abs/2612.50751v1" class="post-link" target="_blank" rel="noopener">Read Original &rarr;</a>
             </div>
         </div>
     </article>
@@ -90,6 +85,25 @@
     
     
     <div class="compact-list">
+        
+        <article class="compact-article">
+            
+            <div class="compact-thumbnail">
+                <img src="https://eprint.iacr.org/img/iacrlogo.png" alt="" loading="lazy"
+                     onerror="this.parentElement.style.display='none'">
+            </div>
+            
+            <div class="compact-content">
+                <h4 class="compact-title">
+                    <a href="/posts/f5098167.html">SoK: Post-Quantum Electronic Voting</a>
+                </h4>
+                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Ballots published today may be decrypted by a quantum computer in the future, so electronic voting needs post-quantum privacy long before such a compu...</p>
+                <div class="compact-meta">
+                    <span class="post-source">IACR ePrint</span>
+                    <span class="post-date">December 30, 2026</span>
+                </div>
+            </div>
+        </article>
         
         <article class="compact-article">
             
@@ -4930,34 +4944,6 @@
             </div>
         </article>
         
-        <article class="compact-article">
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/60ad0b7d.html">Reimagining computational quantum research with AI scientists</a>
-                </h4>
-                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">AI scientists are expanding automated research across scientific domains, yet their ability to turn the scientific record into a foundation for autono...</p>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 02, 2026</span>
-                </div>
-            </div>
-        </article>
-        
-        <article class="compact-article">
-            
-            <div class="compact-content">
-                <h4 class="compact-title">
-                    <a href="/posts/5ad519fb.html">MBUndo: Sound, Automatic, and Efficient Measurement-Based Uncomputation for Quantum Circuits</a>
-                </h4>
-                <p class="post-summary" style="font-size: 0.8125rem; margin-bottom: var(--space-xs);">Quantum programs that use temporary values, known as \emph{ancilla} qubits, must explicitly \emph{uncompute} each ancilla back to zero to ensure that ...</p>
-                <div class="compact-meta">
-                    <span class="post-source">arXiv Quantum Physics</span>
-                    <span class="post-date">November 02, 2026</span>
-                </div>
-            </div>
-        </article>
-        
     </div>
     
 
@@ -4984,7 +4970,7 @@
                         
                     </div>
                     
-                    <p class="copyright">&copy; 2026 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
+                    <p class="copyright">&copy; 2027 <a href="https://markeatherly.com">Mark Eatherly</a>. All rights reserved.</p>
                     <p class="footer-powered">A <a href="https://subvurs.com">Subvurs</a> Project &mdash; <a href="https://qrater.org">Qrater</a></p>
                 </div>
             </div>
